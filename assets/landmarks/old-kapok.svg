@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 288" width="256" height="288">
+  <title>Old Kapok</title>
+  <!-- ground shadow at the ground point (128,248) -->
+  <ellipse cx="128" cy="248" rx="100" ry="35" fill="#12181B" fill-opacity=".25"/>
+  <!-- lower, darker foliage tier hanging behind the limbs -->
+  <g fill="#1F4D33" stroke="#0F2A1D" stroke-width="2" stroke-linejoin="round">
+    <path d="M10 100 C4 120 18 138 36 132 C44 146 68 144 72 128 C84 132 92 120 86 108 L24 92 Z"/>
+    <path d="M246 100 C252 120 238 138 220 132 C212 146 188 144 184 128 C172 132 164 120 170 108 L232 92 Z"/>
+  </g>
+  <path d="M16 112 C16 124 24 130 34 128 M222 128 C232 130 240 124 240 112" stroke="#2F7D4F" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <!-- great limbs reaching into the canopy -->
+  <g stroke="#3B2A1E" stroke-width="17" stroke-linecap="round" fill="none">
+    <path d="M106 132 C92 120 76 112 58 106"/>
+    <path d="M150 132 C164 120 180 112 198 106"/>
+  </g>
+  <g stroke="#6B4A32" stroke-width="13" stroke-linecap="round" fill="none">
+    <path d="M106 132 C92 120 76 112 58 106"/>
+    <path d="M150 132 C164 120 180 112 198 106"/>
+  </g>
+  <path d="M104 126 C92 116 78 109 62 104" stroke="#9C7350" stroke-opacity=".6" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M152 137 C166 126 182 118 198 112" stroke="#3B2A1E" stroke-opacity=".5" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <!-- colossal trunk with five buttress roots -->
+  <path d="M94 104 C96 150 92 190 84 210 C72 232 46 248 16 257 C34 262 52 258 64 250 C68 260 74 267 82 271 C90 268 98 262 104 254 C110 264 118 272 128 276 C138 272 146 264 152 254 C158 262 166 268 176 271 C182 267 188 260 192 250 C204 258 222 262 240 257 C210 248 184 232 172 210 C164 190 160 150 162 104 Z" fill="#6B4A32" stroke="#3B2A1E" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- shadow side: right -->
+  <path d="M150 106 L162 104 C160 150 164 190 172 210 C184 232 210 248 240 257 C222 262 204 258 192 250 C188 260 182 267 176 271 C166 268 158 262 152 254 C150 260 146 266 142 270 C150 240 153 180 150 106 Z" fill="#3B2A1E" fill-opacity=".5"/>
+  <!-- right flanks of the front roots -->
+  <path d="M82 271 C90 268 98 262 104 254 C104 244 101 236 97 230 C95 246 90 260 82 271 Z" fill="#3B2A1E" fill-opacity=".35"/>
+  <path d="M128 276 C138 272 146 264 152 254 C151 246 148 240 144 234 C142 250 137 266 128 276 Z" fill="#3B2A1E" fill-opacity=".3"/>
+  <!-- lit side: left -->
+  <path d="M96 108 C98 150 94 190 86 211 C76 230 54 244 30 253 L46 254 C68 244 86 230 95 212 C103 190 105 150 104 108 Z" fill="#9C7350" fill-opacity=".55"/>
+  <path d="M70 256 C74 262 78 266 82 268 C80 260 80 254 82 246 Z M112 260 C116 266 122 271 127 273 C122 262 121 254 122 246 Z" fill="#9C7350" fill-opacity=".4"/>
+  <!-- root creases and bark ticks -->
+  <g stroke="#3B2A1E" stroke-width="2" stroke-linecap="round" fill="none">
+    <path d="M64 250 C74 240 84 226 90 208"/>
+    <path d="M104 254 C106 244 107 236 107 228"/>
+    <path d="M152 254 C150 244 149 236 149 228"/>
+    <path d="M192 250 C182 240 172 226 166 208"/>
+  </g>
+  <path d="M100 122 h6 M98 178 h6 M150 118 h7 M154 196 h5 M112 132 h5 M140 128 h5" stroke="#3B2A1E" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  <!-- the face: long nose ridge that runs up between the brows -->
+  <path d="M128 130 C125 137 123.5 146 123 153 C122.5 165 120 177 116 187 C113 196 120 201 128 201 C136 201 143 196 140 187 C136 177 133.5 165 133 153 C132.5 146 131 137 128 130 Z" fill="#6B4A32"/>
+  <path d="M128 130 C125 137 123.5 146 123 153 C122.5 165 120 177 116 187 C114 194 118 199 124 200.5 C122 190 126 170 128 130 Z" fill="#9C7350" fill-opacity=".8"/>
+  <path d="M128 130 C131 137 132.5 146 133 153 C133.5 165 136 177 140 187 C142 194 138 199 132 200.5 C136 190 131 170 128 130 Z" fill="#3B2A1E" fill-opacity=".45"/>
+  <path d="M123 153 C122.5 165 120 177 116 187 C113 196 120 201 128 201 C136 201 143 196 140 187 C136 177 133.5 165 133 153" fill="none" stroke="#3B2A1E" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M119 194 q3 3 6 1 M131 195 q3 2 6 -1" stroke="#3B2A1E" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  <!-- shadow under the brows -->
+  <path d="M101 163 C104 156 112 152 121 152 C123 156 121 159 118 159 C112 159 107 161 104 165 Z M155 163 C152 156 144 152 135 152 C133 156 135 159 138 159 C144 159 149 161 152 165 Z" fill="#3B2A1E" fill-opacity=".55"/>
+  <!-- heavy brow ridges, inner ends raised -->
+  <path d="M95 161 C93 146 107 134 122 137 C127 141 126 149 121 152 C112 151 104 155 100 163 Z" fill="#9C7350" stroke="#3B2A1E" stroke-width="2.25" stroke-linejoin="round"/>
+  <path d="M161 161 C163 146 149 134 134 137 C129 141 130 149 135 152 C144 151 152 155 156 163 Z" fill="#9C7350" stroke="#3B2A1E" stroke-width="2.25" stroke-linejoin="round"/>
+  <path d="M161 161 C163 151 157 142 148 138 C153 144 156 152 156 163 Z" fill="#3B2A1E" fill-opacity=".35"/>
+  <path d="M103 148 q5 -5 12 -5 M141 143 q7 0 12 5" stroke="#3B2A1E" stroke-opacity=".5" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  <!-- half-closed eyes -->
+  <path d="M102 166 C104 175 120 175 123 165 Z M133 165 C136 175 152 175 154 166 Z" fill="#F4EFE3" stroke="#3B2A1E" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M109.5 166.5 C109.5 172.5 117.5 172.5 117.5 166 Z M140.5 166 C140.5 172.5 148.5 172.5 148.5 166.5 Z" fill="#12181B"/>
+  <path d="M100 167 C100 156 123 154 124 164 Z M132 164 C133 154 156 156 156 167 Z" fill="#6B4A32" stroke="#3B2A1E" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M99 167.5 Q112 163 125 164 M131 164 Q144 163 157 167.5" stroke="#3B2A1E" stroke-width="2.75" stroke-linecap="round" fill="none"/>
+  <path d="M104 177 C108 180 116 180 120 177 M136 177 C140 180 148 180 152 177" stroke="#3B2A1E" stroke-opacity=".55" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  <path d="M96 170 l-4 2 M97 174 l-3 3 M160 170 l4 2 M159 174 l3 3" stroke="#3B2A1E" stroke-opacity=".5" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+  <!-- smile lines and a gentle, slightly amused mouth -->
+  <path d="M111 191 C105 197 103 202 104 207 M145 191 C151 196 153 200 153 203" stroke="#3B2A1E" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  <path d="M104 209 C114 218 138 219 151 207 C153 205 154 203 154 201" stroke="#3B2A1E" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- moss beard -->
+  <path d="M100 216 C98 229 104 240 110 242 C110 250 116 256 122 252 C124 262 133 262 135 252 C141 256 147 250 146 242 C153 240 158 229 156 215 C150 223 140 227 128 227 C116 227 106 223 100 216 Z" fill="#7A9A3A" stroke="#4B5D3A" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M154 220 C155 229 152 238 146 242 C147 250 141 256 135 252 C133 260 127 262 124 258 C132 254 136 246 138 239 C146 235 152 227 154 220 Z" fill="#1F4D33" fill-opacity=".35"/>
+  <path d="M102 220 C101 229 105 236 110 239 C108 233 108 228 110 224 C106 223 104 222 102 220 Z" fill="#8FD694" fill-opacity=".5"/>
+  <path d="M116 230 q-1 8 2 15 M128 230 q0 12 1 22 M140 230 q1 7 -2 13" stroke="#4B5D3A" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+  <!-- glowing lichen -->
+  <g fill="#5CE1C6">
+    <circle cx="99" cy="186" r="2.4"/><circle cx="96" cy="195" r="1.7"/><circle cx="102" cy="201" r="1.4"/>
+    <circle cx="159" cy="178" r="2.2"/><circle cx="163" cy="188" r="1.5"/>
+    <circle cx="52" cy="250" r="2.2"/><circle cx="40" cy="254" r="1.5"/>
+    <circle cx="202" cy="252" r="2.2"/><circle cx="215" cy="255" r="1.5"/><circle cx="126" cy="266" r="1.6"/>
+  </g>
+  <!-- broad canopy -->
+  <path d="M12 88 C2 70 14 50 32 50 C30 30 54 16 72 24 C82 6 118 2 130 14 C144 2 178 6 188 24 C208 14 234 30 228 52 C246 54 254 76 242 90 C248 106 226 120 208 108 C198 122 168 122 160 106 C150 116 108 116 98 106 C88 122 58 122 50 108 C34 120 10 108 12 88 Z" fill="#2F7D4F" stroke="#1F4D33" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- underside and right in shadow -->
+  <path d="M242 90 C248 106 226 120 208 108 C198 122 168 122 160 106 C150 116 108 116 98 106 C88 122 58 122 50 108 C34 120 10 108 12 88 C24 100 44 100 54 90 C66 104 92 104 100 90 C112 100 146 100 156 88 C166 104 196 104 204 90 C216 96 236 88 240 74 C246 80 246 86 242 90 Z" fill="#1F4D33"/>
+  <!-- shade under the upper tier of clumps -->
+  <path d="M34 58 C46 74 70 74 80 62 C92 76 122 76 132 60 C144 76 172 76 180 62 C192 74 214 72 224 58 C214 66 194 66 184 56 C172 68 146 68 134 54 C122 68 94 68 82 56 C70 66 48 66 34 58 Z" fill="#1F4D33" fill-opacity=".6"/>
+  <!-- lit top left -->
+  <path d="M34 52 C36 34 56 22 72 28 C82 12 114 8 128 18 C112 18 96 28 90 40 C74 32 54 38 46 54 C42 52 38 51 34 52 Z" fill="#58B368"/>
+  <path d="M16 86 C12 72 20 60 32 58 C26 68 26 80 30 90 C24 90 19 89 16 86 Z" fill="#58B368" fill-opacity=".8"/>
+  <path d="M134 16 C148 8 174 10 184 26 C170 22 156 26 148 36 C146 28 140 20 134 16 Z" fill="#58B368" fill-opacity=".75"/>
+  <path d="M192 28 C208 22 226 34 224 52 C216 42 206 38 196 40 C198 35 196 31 192 28 Z" fill="#58B368" fill-opacity=".65"/>
+  <g fill="#58B368" fill-opacity=".6">
+    <ellipse cx="68" cy="80" rx="11" ry="4" transform="rotate(-16 68 80)"/>
+    <ellipse cx="121" cy="78" rx="13" ry="4" transform="rotate(-10 121 78)"/>
+    <ellipse cx="173" cy="79" rx="11" ry="3.6" transform="rotate(-6 173 79)"/>
+  </g>
+  <!-- brightest highlights -->
+  <ellipse cx="58" cy="32" rx="12" ry="4" fill="#8FD694" transform="rotate(-20 58 32)"/>
+  <ellipse cx="104" cy="16" rx="14" ry="4" fill="#8FD694" transform="rotate(-8 104 16)"/>
+  <ellipse cx="158" cy="15" rx="10" ry="3.2" fill="#8FD694" fill-opacity=".85" transform="rotate(6 158 15)"/>
+  <ellipse cx="21" cy="70" rx="4" ry="7" fill="#8FD694" fill-opacity=".8" transform="rotate(18 21 70)"/>
+  <!-- leaf clump creases -->
+  <g stroke="#1F4D33" stroke-opacity=".6" stroke-width="2" stroke-linecap="round" fill="none">
+    <path d="M60 46 q10 -8 22 -2"/>
+    <path d="M108 36 q12 -7 24 0"/>
+    <path d="M160 40 q10 -6 20 2"/>
+    <path d="M200 50 q9 -4 16 3"/>
+    <path d="M30 76 q8 -6 16 0"/>
+    <path d="M204 80 q10 -5 18 2"/>
+  </g>
+  <!-- lantern seed pods hanging from the canopy -->
+  <path d="M40 112 V136 M72 116 V128 M188 114 V132 M218 108 V122" stroke="#1F4D33" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  <g fill="#5CE1C6" fill-opacity=".22">
+    <circle cx="40" cy="143" r="13"/><circle cx="72" cy="134" r="11"/><circle cx="188" cy="139" r="13"/><circle cx="218" cy="128" r="11"/>
+  </g>
+  <g fill="#5CE1C6" stroke="#145C73" stroke-width="1.5">
+    <ellipse cx="40" cy="143" rx="4.5" ry="7"/><ellipse cx="72" cy="134" rx="4" ry="6"/>
+    <ellipse cx="188" cy="139" rx="4.5" ry="7"/><ellipse cx="218" cy="128" rx="4" ry="6"/>
+  </g>
+  <g fill="#F4EFE3" fill-opacity=".85">
+    <ellipse cx="38.6" cy="140.5" rx="1.3" ry="2.6"/><ellipse cx="70.8" cy="132" rx="1.2" ry="2.2"/>
+    <ellipse cx="186.6" cy="136.5" rx="1.3" ry="2.6"/><ellipse cx="216.8" cy="126" rx="1.2" ry="2.2"/>
+  </g>
+</svg>

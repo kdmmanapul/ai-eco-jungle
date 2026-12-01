@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>Hunger</title>
+  <!-- bone handle with two knobs -->
+  <path d="M17 17 L25.5 25.5" stroke="#6B4A32" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <circle cx="27.3" cy="23.8" r="3" fill="#F4EFE3" stroke="#6B4A32" stroke-width="1.5"/>
+  <circle cx="23.8" cy="27.3" r="3" fill="#F4EFE3" stroke="#6B4A32" stroke-width="1.5"/>
+  <path d="M17 17 L25.5 25.5" stroke="#F4EFE3" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <!-- meat -->
+  <path d="M4 12 C4 6 9 2.5 14 3 C20 3.5 24.5 9 23 15 C21.8 20 17 23.5 11.5 22.5 C6.5 21.5 4 17 4 12 Z" fill="#9C7350" stroke="#3B2A1E" stroke-width="2" stroke-linejoin="round"/>
+  <!-- shadow side: lower right -->
+  <path d="M22.6 9.5 C24 13 23 18 19 21 C16.5 22.8 13 23 10 21.8 C16 21.5 21.5 16.5 22.6 9.5 Z" fill="#3B2A1E" fill-opacity=".4"/>
+  <!-- highlight: upper left -->
+  <path d="M7.5 11 C8 8 10.5 6.3 13.5 6.3" stroke="#D9C08A" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  <!-- seared stripes -->
+  <path d="M10 15.5 L14.5 11 M13.5 18.5 L18.5 13.5" stroke="#E4572E" stroke-opacity=".8" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+</svg>

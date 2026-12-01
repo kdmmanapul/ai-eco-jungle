@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 96" width="128" height="96">
+  <title>Grass tile, variant 2: clover and flowers</title>
+  <!-- side faces: left mid tone, right darkest -->
+  <polygon points="0,32 64,64 64,96 0,64" fill="#6B4A32"/>
+  <polygon points="128,32 64,64 64,96 128,64" fill="#3B2A1E"/>
+  <path d="M0 55 L64 87" stroke="#3B2A1E" stroke-opacity=".4" stroke-width="1.5" fill="none"/>
+  <path d="M128 55 L64 87" stroke="#12181B" stroke-opacity=".3" stroke-width="1.5" fill="none"/>
+  <ellipse cx="34" cy="72" rx="3" ry="1.8" fill="#9C7350" fill-opacity=".7"/>
+  <ellipse cx="108" cy="62" rx="3" ry="1.8" fill="#6B4A32" fill-opacity=".8"/>
+  <!-- turf lip with hanging blades -->
+  <path d="M0 32 L64 64 L64 72 L60 68 L56 70 L51 64 L46 66 L41 59 L35 61 L30 54 L24 55 L19 48 L13 49 L8 42 L4 44 L0 40 Z" fill="#2F7D4F"/>
+  <path d="M128 32 L64 64 L64 72 L68 68 L72 70 L77 64 L82 66 L87 59 L93 61 L98 54 L104 55 L109 48 L115 49 L120 42 L124 44 L128 40 Z" fill="#1F4D33"/>
+  <polygon points="0,32 64,64 64,66 0,34" fill="#8FD694" fill-opacity=".5"/>
+  <polygon points="128,32 64,64 64,66 128,34" fill="#58B368" fill-opacity=".35"/>
+  <!-- top face -->
+  <polygon points="64,0 128,32 64,64 0,32" fill="#58B368"/>
+  <!-- light and dark sward patches -->
+  <ellipse cx="78" cy="24.5" rx="14" ry="6" fill="#8FD694" fill-opacity=".4"/>
+  <ellipse cx="46" cy="34" rx="17" ry="7" fill="#2F7D4F" fill-opacity=".28"/>
+  <ellipse cx="76" cy="45" rx="9" ry="4" fill="#2F7D4F" fill-opacity=".22"/>
+  <!-- clover mats -->
+  <ellipse cx="44" cy="33.5" rx="11" ry="5" fill="#2F7D4F" fill-opacity=".45"/>
+  <ellipse cx="84" cy="28.5" rx="9" ry="4" fill="#2F7D4F" fill-opacity=".4"/>
+  <!-- trefoils: three round leaflets each -->
+  <g fill="#8FD694">
+    <circle cx="36.5" cy="32.6" r="1.5"/><circle cx="39.5" cy="32.6" r="1.5"/><circle cx="38" cy="30.6" r="1.5"/>
+    <circle cx="42.5" cy="31" r="1.5"/><circle cx="45.5" cy="31" r="1.5"/><circle cx="44" cy="29" r="1.5"/>
+    <circle cx="48.5" cy="33.8" r="1.5"/><circle cx="51.5" cy="33.8" r="1.5"/><circle cx="50" cy="31.8" r="1.5"/>
+    <circle cx="80.5" cy="27.6" r="1.5"/><circle cx="83.5" cy="27.6" r="1.5"/><circle cx="82" cy="25.6" r="1.5"/>
+    <circle cx="86.5" cy="30.8" r="1.5"/><circle cx="89.5" cy="30.8" r="1.5"/><circle cx="88" cy="28.8" r="1.5"/>
+  </g>
+  <g fill="#58B368">
+    <circle cx="40.5" cy="36.4" r="1.5"/><circle cx="43.5" cy="36.4" r="1.5"/><circle cx="42" cy="34.4" r="1.5"/>
+    <circle cx="46" cy="37" r="1.4"/><circle cx="48.8" cy="37" r="1.4"/><circle cx="47.4" cy="35.2" r="1.4"/>
+    <circle cx="78.6" cy="31" r="1.4"/><circle cx="81.4" cy="31" r="1.4"/><circle cx="80" cy="29.2" r="1.4"/>
+    <circle cx="86" cy="26.4" r="1.3"/><circle cx="88.6" cy="26.4" r="1.3"/><circle cx="87.3" cy="24.7" r="1.3"/>
+  </g>
+  <!-- tufts: dark blades -->
+  <g stroke="#2F7D4F" stroke-width="1.6" stroke-linecap="round" fill="none">
+    <path d="M64 27 l-3 -6 M64 27 l0 -8 M64 27 l3 -6"/>
+    <path d="M30 37 l-2 -5 M30 37 l2 -5"/>
+    <path d="M60 54 l-3 -6 M60 54 l0 -8 M60 54 l3 -6"/>
+    <path d="M100 36 l-2 -5 M100 36 l2 -5"/>
+  </g>
+  <!-- tufts: lit blades -->
+  <g stroke="#8FD694" stroke-width="1.4" stroke-linecap="round" fill="none">
+    <path d="M72 38 l-3 -5 M72 38 l0 -7 M72 38 l3 -5"/>
+    <path d="M52 22 l-2 -4 M52 22 l2 -4"/>
+    <path d="M88 44 l-2 -4 M88 44 l2 -4"/>
+    <path d="M54 46 l-2 -4 M54 46 l2 -4"/>
+  </g>
+  <!-- scatter of tiny flower dots -->
+  <g fill="#F4EFE3">
+    <circle cx="62" cy="16" r="1.5"/>
+    <circle cx="68" cy="43" r="1.6"/>
+    <circle cx="96" cy="31" r="1.4"/>
+    <circle cx="33" cy="29" r="1.4"/>
+    <circle cx="74" cy="51" r="1.4"/>
+    <circle cx="58" cy="40" r="1.3"/>
+  </g>
+  <g fill="#F5B841">
+    <circle cx="70" cy="13" r="1.3"/>
+    <circle cx="57" cy="26" r="1.4"/>
+    <circle cx="92" cy="39" r="1.3"/>
+    <circle cx="46" cy="44" r="1.3"/>
+    <circle cx="76" cy="31" r="1.2"/>
+    <circle cx="68" cy="43" r="0.7"/>
+  </g>
+</svg>

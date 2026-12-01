@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 288" width="256" height="288">
+  <title>Sunken Ruins</title>
+  <!-- ground shadow at the ground point (128,248) -->
+  <ellipse cx="128" cy="248" rx="100" ry="35" fill="#12181B" fill-opacity=".25"/>
+  <!-- broken pillar on the ground, far left -->
+  <path d="M12 236 V242 A12 6 0 0 0 36 242 V236 Z" fill="#7B828C" stroke="#4A4F57" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M15 236 V186 L20 178 L26 185 L30 174 L33 181 V236 A9 4.5 0 0 1 15 236 Z" fill="#7B828C" stroke="#4A4F57" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M16.5 237 V187 L20 181 L21.5 183 V239.5 Z" fill="#B3B9C2" fill-opacity=".7"/>
+  <path d="M28 179 L30 176 L32 181 V238 C30.5 239.5 29 240 28 240.3 Z" fill="#4A4F57" fill-opacity=".55"/>
+  <path d="M15 202 A9 4.5 0 0 0 33 202 M15 220 A9 4.5 0 0 0 33 220" stroke="#4A4F57" stroke-width="1.5" fill="none"/>
+  <!-- tier 1: left face mid, right face darkest, top lightest -->
+  <polygon points="38,195 128,240 128,282 38,237" fill="#7B828C" stroke="#4A4F57" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="218,195 128,240 128,282 218,237" fill="#4A4F57" stroke="#4A4F57" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="128,150 218,195 128,240 38,195" fill="#B3B9C2" stroke="#4A4F57" stroke-width="2" stroke-linejoin="round"/>
+  <!-- damp stain where the stone has sunk into the ground -->
+  <polygon points="38,230 128,275 128,282 38,237" fill="#4B5D3A" fill-opacity=".4"/>
+  <polygon points="218,230 128,275 128,282 218,237" fill="#12181B" fill-opacity=".22"/>
+  <!-- masonry courses -->
+  <path d="M38 209 L128 254 M38 223 L128 268 M52 202 V216 M114 261 V275 M48 228 V242" stroke="#4A4F57" stroke-opacity=".6" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  <path d="M218 209 L128 254 M218 223 L128 268 M150 229 V243 M200 218 V232 M144 260 V274" stroke="#12181B" stroke-opacity=".35" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  <polygon points="38,195 128,240 128,244 38,199" fill="#B3B9C2" fill-opacity=".45"/>
+  <!-- tier 2 -->
+  <polygon points="66,153 128,184 128,226 66,195" fill="#7B828C" stroke="#4A4F57" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="190,153 128,184 128,226 190,195" fill="#4A4F57" stroke="#4A4F57" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="128,122 190,153 128,184 66,153" fill="#B3B9C2" stroke="#4A4F57" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M66 167 L128 198 M66 181 L128 212 M120 194 V208" stroke="#4A4F57" stroke-opacity=".6" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  <path d="M190 167 L128 198 M190 181 L128 212 M148 174 V188 M172 176 V190 M140 206 V220" stroke="#12181B" stroke-opacity=".35" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  <polygon points="66,153 128,184 128,188 66,157" fill="#B3B9C2" fill-opacity=".45"/>
+  <!-- tier 3: the shrine block -->
+  <polygon points="92,107 128,125 128,171 92,153" fill="#7B828C" stroke="#4A4F57" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="164,107 128,125 128,171 164,153" fill="#4A4F57" stroke="#4A4F57" stroke-width="2" stroke-linejoin="round"/>
+  <polygon points="128,89 164,107 128,125 92,107" fill="#B3B9C2" stroke="#4A4F57" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M164 122.3 L128 140.3 M164 137.7 L128 155.7 M146 131.3 V146.7" stroke="#12181B" stroke-opacity=".35" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  <!-- dark doorway and its lintel -->
+  <polygon points="102.5,158.2 117.5,165.8 117.5,135.8 102.5,128.2" fill="#4A4F57"/>
+  <polygon points="102.5,158.2 117.5,165.8 117.5,135.8 102.5,128.2" fill="#12181B" fill-opacity=".75"/>
+  <polygon points="99.5,126.8 120.5,137.2 120.5,131.2 99.5,120.8" fill="#B3B9C2" stroke="#4A4F57" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="110" cy="119.5" r="2.4" fill="#F5B841" stroke="#6B4A32" stroke-width="1"/>
+  <!-- moss under the pillars, drawn first so the pillars stand on it -->
+  <g fill="#7A9A3A" stroke="#4B5D3A" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M38 195 L60 184 L80 194 C76 200 68 202 62 207 C62 216 56 218 54 212 C52 222 44 220 44 210 C42 214 38 212 38 205 Z"/>
+    <path d="M196 206 L218 195 V204 C214 210 210 206 208 210 C206 220 198 220 196 212 Z"/>
+  </g>
+  <path d="M196 206 L218 195 V204 C214 210 210 206 208 210 C206 220 198 220 196 212 Z" fill="#1F4D33" fill-opacity=".35"/>
+  <path d="M42 195 L60 186 L72 192 C62 194 52 198 46 202 Z" fill="#8FD694" fill-opacity=".45"/>
+  <!-- broken pillars on the corners of the first terrace -->
+  <g fill="#7B828C" stroke="#4A4F57" stroke-width="2" stroke-linejoin="round">
+    <path d="M192 196 V154 L197 146 L202 153 L207 143 L210 150 V196 A9 4.5 0 0 1 192 196 Z"/>
+    <path d="M44 196 V180 L49 175 L54 181 L59 174 L62 179 V196 A9 4.5 0 0 1 44 196 Z"/>
+  </g>
+  <path d="M193.5 197 V155 L197 149 L198.5 151 V199.5 Z M45.5 197 V181 L49 177.5 L50.5 179 V199.5 Z" fill="#B3B9C2" fill-opacity=".7"/>
+  <path d="M205 148 L207 145.5 L209 150 V198 C207.5 199.5 206 200 205 200.3 Z M57 177.5 L59 176 L61 179.5 V198 C59.5 199.5 58 200 57 200.3 Z" fill="#4A4F57" fill-opacity=".55"/>
+  <path d="M192 168 A9 4.5 0 0 0 210 168 M192 183 A9 4.5 0 0 0 210 183 M44 187 A9 4.5 0 0 0 62 187" stroke="#4A4F57" stroke-width="1.5" fill="none"/>
+  <!-- central stair, upper flight: side wall, risers, treads -->
+  <polygon points="110,217 96,224 96,217 98.3,215.8 98.3,208.8 100.7,207.7 100.7,200.7 103,199.5 103,192.5 105.3,191.3 105.3,184.3 107.7,183.2 107.7,176.2 110,175" fill="#4A4F57" stroke="#4A4F57" stroke-width="1.2" stroke-linejoin="round"/>
+  <g fill="#7B828C" stroke="#4A4F57" stroke-width="1.2" stroke-linejoin="round">
+    <polygon points="70,211 96,224 96,217 70,204"/>
+    <polygon points="72.3,202.8 98.3,215.8 98.3,208.8 72.3,195.8"/>
+    <polygon points="74.7,194.7 100.7,207.7 100.7,200.7 74.7,187.7"/>
+    <polygon points="77,186.5 103,199.5 103,192.5 77,179.5"/>
+    <polygon points="79.3,178.3 105.3,191.3 105.3,184.3 79.3,171.3"/>
+    <polygon points="81.7,170.2 107.7,183.2 107.7,176.2 81.7,163.2"/>
+  </g>
+  <g fill="#B3B9C2" stroke="#4A4F57" stroke-width="1.2" stroke-linejoin="round">
+    <polygon points="70,204 96,217 98.3,215.8 72.3,202.8"/>
+    <polygon points="72.3,195.8 98.3,208.8 100.7,207.7 74.7,194.7"/>
+    <polygon points="74.7,187.7 100.7,200.7 103,199.5 77,186.5"/>
+    <polygon points="77,179.5 103,192.5 105.3,191.3 79.3,178.3"/>
+    <polygon points="79.3,171.3 105.3,184.3 107.7,183.2 81.7,170.2"/>
+    <polygon points="81.7,163.2 107.7,176.2 110,175 84,162"/>
+  </g>
+  <!-- central stair, lower flight -->
+  <polygon points="96,266 82,273 82,266 84.3,264.8 84.3,257.8 86.7,256.7 86.7,249.7 89,248.5 89,241.5 91.3,240.3 91.3,233.3 93.7,232.2 93.7,225.2 96,224" fill="#4A4F57" stroke="#4A4F57" stroke-width="1.2" stroke-linejoin="round"/>
+  <g fill="#7B828C" stroke="#4A4F57" stroke-width="1.2" stroke-linejoin="round">
+    <polygon points="56,260 82,273 82,266 56,253"/>
+    <polygon points="58.3,251.8 84.3,264.8 84.3,257.8 58.3,244.8"/>
+    <polygon points="60.7,243.7 86.7,256.7 86.7,249.7 60.7,236.7"/>
+    <polygon points="63,235.5 89,248.5 89,241.5 63,228.5"/>
+    <polygon points="65.3,227.3 91.3,240.3 91.3,233.3 65.3,220.3"/>
+    <polygon points="67.7,219.2 93.7,232.2 93.7,225.2 67.7,212.2"/>
+  </g>
+  <g fill="#B3B9C2" stroke="#4A4F57" stroke-width="1.2" stroke-linejoin="round">
+    <polygon points="56,253 82,266 84.3,264.8 58.3,251.8"/>
+    <polygon points="58.3,244.8 84.3,257.8 86.7,256.7 60.7,243.7"/>
+    <polygon points="60.7,236.7 86.7,249.7 89,248.5 63,235.5"/>
+    <polygon points="63,228.5 89,241.5 91.3,240.3 65.3,227.3"/>
+    <polygon points="65.3,220.3 91.3,233.3 93.7,232.2 67.7,219.2"/>
+    <polygon points="67.7,212.2 93.7,225.2 96,224 70,211"/>
+  </g>
+  <!-- carved sun glyph on the front face, drawn in the plane of the wall -->
+  <g transform="matrix(1 -0.5 0 1 173 240)" fill="none" stroke-linecap="round">
+    <g stroke="#12181B" stroke-opacity=".5" stroke-width="6">
+      <circle r="7"/>
+      <path d="M11.5 0 H15.5 M-11.5 0 H-15.5 M0 11.5 V15.5 M0 -11.5 V-15.5 M8.1 8.1 L11 11 M-8.1 -8.1 L-11 -11 M8.1 -8.1 L11 -11 M-8.1 8.1 L-11 11"/>
+    </g>
+    <g stroke="#F5B841" stroke-width="3">
+      <circle r="7"/>
+      <path d="M11.5 0 H15.5 M-11.5 0 H-15.5 M0 11.5 V15.5 M0 -11.5 V-15.5 M8.1 8.1 L11 11 M-8.1 -8.1 L-11 -11 M8.1 -8.1 L11 -11 M-8.1 8.1 L-11 11"/>
+    </g>
+    <circle r="2.2" fill="#F5B841"/>
+  </g>
+  <!-- cracks -->
+  <g stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M108 246 l3 8 l-4 6 l2 9 M46 210 l5 6 l-2 7" stroke="#4A4F57"/>
+    <path d="M206 208 l-4 8 l3 7 l-3 8 M136 250 l5 9 l-2 8 M142 136 l4 7 l-3 6 l4 8 M180 162 l-4 7 l3 6" stroke="#12181B" stroke-opacity=".45"/>
+  </g>
+  <!-- moss on the terraces, spilling over the edges -->
+  <g fill="#7A9A3A" stroke="#4B5D3A" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M160 168 L190 153 V161 C186 168 182 163 180 168 C178 177 170 177 168 170 C164 179 158 178 160 168 Z"/>
+    <path d="M66 153 L86 143 L100 150 C94 156 88 160 84 162 C82 170 76 170 76 164 C72 168 66 166 66 160 Z"/>
+    <path d="M92 107 L128 89 L164 107 V114 C160 121 155 116 153 121 C149 130 142 128 140 123 L128 129 C126 137 117 137 117 129 C113 132 108 130 108 124 C103 126 96 122 92 114 Z"/>
+    <path d="M128 240 L152 228 C152 238 146 240 144 235 C142 246 132 248 128 248 Z"/>
+  </g>
+  <path d="M98 107 L128 92 L144 100 C132 100 118 104 106 112 Z M70 153 L86 145 L94 149 C86 150 78 154 74 158 Z" fill="#8FD694" fill-opacity=".45"/>
+  <path d="M128 129 L140 123 C142 128 149 130 153 121 C155 116 160 121 164 114 V107 L128 125 Z M128 248 V240 L152 228 C152 238 146 240 144 235 C142 246 132 248 128 248 Z M160 168 L190 153 V161 C186 168 182 163 180 168 C178 177 170 177 168 170 C164 179 158 178 160 168 Z" fill="#1F4D33" fill-opacity=".35"/>
+  <!-- hanging vines with leaves -->
+  <g stroke="#1F4D33" stroke-width="2.2" stroke-linecap="round" fill="none">
+    <path d="M200 212 C202 223 198 231 201 243"/>
+    <path d="M174 174 C176 184 172 192 174 202"/>
+    <path d="M156 118 C158 128 155 136 157 146"/>
+    <path d="M50 216 C52 226 48 234 50 244"/>
+  </g>
+  <g fill="#58B368" stroke="#1F4D33" stroke-width="1.2">
+    <ellipse cx="203.5" cy="225" rx="4" ry="2.2" transform="rotate(30 203.5 225)"/>
+    <ellipse cx="197.5" cy="235" rx="4" ry="2.2" transform="rotate(-30 197.5 235)"/>
+    <ellipse cx="202" cy="245" rx="3.6" ry="2.2" transform="rotate(40 202 245)"/>
+    <ellipse cx="177" cy="186" rx="4" ry="2.2" transform="rotate(30 177 186)"/>
+    <ellipse cx="172" cy="198" rx="4" ry="2.2" transform="rotate(-30 172 198)"/>
+    <ellipse cx="159.5" cy="132" rx="3.6" ry="2" transform="rotate(30 159.5 132)"/>
+    <ellipse cx="155" cy="144" rx="3.6" ry="2" transform="rotate(-30 155 144)"/>
+    <ellipse cx="53" cy="228" rx="4" ry="2.2" transform="rotate(30 53 228)"/>
+    <ellipse cx="48" cy="240" rx="4" ry="2.2" transform="rotate(-30 48 240)"/>
+  </g>
+  <!-- bush that has taken root on the shrine roof -->
+  <path d="M130 98 C123 87 132 76 143 78 C147 67 165 69 167 80 C178 82 178 98 167 100 C160 109 139 109 130 98 Z" fill="#2F7D4F" stroke="#1F4D33" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M167 100 C160 109 139 109 130 98 C139 103 152 101 159 94 C165 96 171 92 173 87 C176 94 173 99 167 100 Z" fill="#1F4D33"/>
+  <path d="M133 91 C132 84 138 79 145 81 C149 74 158 73 163 78 C154 78 148 83 146 89 C141 87 137 88 133 91 Z" fill="#58B368"/>
+  <ellipse cx="151" cy="77" rx="5.5" ry="2.2" fill="#8FD694" transform="rotate(-10 151 77)"/>
+  <!-- fallen blocks -->
+  <g stroke="#4A4F57" stroke-width="1.6" stroke-linejoin="round">
+    <polygon points="228,249 241,255.5 228,262 215,255.5" fill="#B3B9C2"/>
+    <polygon points="215,255.5 228,262 228,273 215,266.5" fill="#7B828C"/>
+    <polygon points="241,255.5 228,262 228,273 241,266.5" fill="#4A4F57"/>
+    <polygon points="38,258 47,262.5 38,267 29,262.5" fill="#B3B9C2"/>
+    <polygon points="29,262.5 38,267 38,274 29,269.5" fill="#7B828C"/>
+    <polygon points="47,262.5 38,267 38,274 47,269.5" fill="#4A4F57"/>
+  </g>
+  <path d="M221 255.5 L228 259 L235 255.5" stroke="#7A9A3A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- grass where the stone meets the ground -->
+  <g stroke="#2F7D4F" stroke-width="2.2" stroke-linecap="round" fill="none">
+    <path d="M123 285 l-3 -8 M128 286 l0 -10 M133 285 l3 -8"/>
+    <path d="M196 252 l-2 -8 M201 250 l2 -8"/>
+    <path d="M10 250 l-3 -8 M15 252 l1 -9"/>
+    <path d="M160 270 l-2 -8 M165 268 l2 -8"/>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Drop crate</title>
+  <ellipse cx="32" cy="56" rx="16" ry="4.5" fill="#12181B" fill-opacity="0.25"/>
+  <!-- vines from the leaf parachute to the crate -->
+  <path d="M9 21 L20 38 M23 24 L32 32 M41 24 L32 32 M55 21 L44 38" fill="none" stroke="#4B5D3A" stroke-width="1.3" stroke-linecap="round"/>
+  <!-- leaf parachute -->
+  <path d="M6 22 C8 10 19 4 32 4 C45 4 56 10 58 22 C54.6 19.6 51 19.6 48.6 22.6 C46 19.6 42.6 19.6 40.4 23 C38 20 34 20 32 23.6 C30 20 26 20 23.6 23 C21.4 19.6 18 19.6 15.4 22.6 C13 19.6 9.4 19.6 6 22 Z" fill="#58B368" stroke="#1F4D33" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M40.4 23 C42 16 40 9 36 4.4 C46 5.4 55.6 11 58 22 C54.6 19.6 51 19.6 48.6 22.6 C46 19.6 42.6 19.6 40.4 23 Z" fill="#2F7D4F" fill-opacity="0.7"/>
+  <path d="M8.6 18.6 C11 11.6 18 7 26 6 C19 9.6 15 15 15.4 21 C13.4 19.4 11 18.6 8.6 18.6 Z" fill="#8FD694" fill-opacity="0.8"/>
+  <path d="M32 4 L32 23 M32 4 C27 9 24.4 16 23.6 22.6 M32 4 C37 9 39.6 16 40.4 22.6 M32 4 C22 8 17 15 15.4 22 M32 4 C42 8 47 15 48.6 22" fill="none" stroke="#1F4D33" stroke-opacity="0.75" stroke-width="1" stroke-linecap="round"/>
+  <!-- crate: right face (darkest), left face (mid), top (lightest) -->
+  <path d="M44 38 L32 44 L32 56 L44 50 Z" fill="#6B4A32" stroke="#3B2A1E" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M20 38 L32 44 L32 56 L20 50 Z" fill="#9C7350" stroke="#3B2A1E" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M32 32 L44 38 L32 44 L20 38 Z" fill="#D9C08A" stroke="#3B2A1E" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M20 42 L32 48 L44 42 M20 46 L32 52 L44 46" fill="none" stroke="#3B2A1E" stroke-opacity="0.75" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M26 35 L38 41 M38 35 L26 41" fill="none" stroke="#9C7350" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- seed mark -->
+  <path d="M26 44.6 C27.6 45.6 28.4 47.6 27.6 50.4 C25.6 49.4 24.6 47.4 26 44.6 Z" fill="#F5B841" stroke="#3B2A1E" stroke-width="0.7" stroke-linejoin="round"/>
+  <!-- knot -->
+  <circle cx="32" cy="32" r="1.8" fill="#4B5D3A" stroke="#1F4D33" stroke-width="0.8"/>
+</svg>

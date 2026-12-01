@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Berry bush</title>
+  <!-- ground shadow at the ground point (32,56) -->
+  <ellipse cx="32" cy="56" rx="22" ry="6" fill="#12181B" fill-opacity=".25"/>
+  <!-- stem stubs at the base -->
+  <path d="M32 57 L30 48 M32 57 L36 49" stroke="#3B2A1E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <!-- leafy mound -->
+  <path d="M12 54 C5 46 9 35 18 34 C17 23 30 19 36 25 C44 19 55 27 52 38 C59 44 57 54 50 55 C40 58 22 58 12 54 Z" fill="#2F7D4F" stroke="#1F4D33" stroke-width="2" stroke-linejoin="round"/>
+  <!-- shadow: lower right -->
+  <path d="M52 38 C59 44 57 54 50 55 C40 58 22 58 12 54 C22 55 32 52 36 46 C42 48 50 44 52 38 Z" fill="#1F4D33"/>
+  <!-- light: upper left -->
+  <path d="M18 36 C18 26 29 21 35 27 C28 27 24 31 23 37 C21 36 19 36 18 36 Z" fill="#58B368"/>
+  <path d="M11 50 C8 44 11 38 17 37 C15 42 15 46 17 50 C15 51 12 51 11 50 Z" fill="#58B368" fill-opacity=".8"/>
+  <path d="M38 27 C44 23 51 28 50 36 C47 31 43 30 39 31 C40 29 39 28 38 27 Z" fill="#58B368" fill-opacity=".7"/>
+  <ellipse cx="25" cy="27" rx="4.5" ry="2" fill="#8FD694" transform="rotate(-25 25 27)"/>
+  <!-- leaf creases -->
+  <path d="M26 44 q4 -4 9 -1 M40 38 q4 -2 7 1" stroke="#1F4D33" stroke-opacity=".6" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+  <!-- berries -->
+  <g fill="#2396B0" stroke="#1B2440" stroke-width="1.5">
+    <circle cx="21" cy="43" r="3.4"/>
+    <circle cx="30" cy="34" r="3.4"/>
+    <circle cx="35.5" cy="37.5" r="3"/>
+    <circle cx="44" cy="45" r="3.4"/>
+    <circle cx="29" cy="50" r="3"/>
+    <circle cx="39" cy="51" r="3.2"/>
+    <circle cx="16.5" cy="48" r="2.8"/>
+    <circle cx="46" cy="34" r="2.8"/>
+  </g>
+  <!-- berry glints, upper left of each -->
+  <g fill="#F4EFE3">
+    <circle cx="19.9" cy="41.9" r="1"/>
+    <circle cx="28.9" cy="32.9" r="1"/>
+    <circle cx="34.5" cy="36.5" r="0.9"/>
+    <circle cx="42.9" cy="43.9" r="1"/>
+    <circle cx="28" cy="49" r="0.9"/>
+    <circle cx="38" cy="50" r="0.9"/>
+    <circle cx="15.7" cy="47.2" r="0.8"/>
+    <circle cx="45.2" cy="33.2" r="0.8"/>
+  </g>
+</svg>

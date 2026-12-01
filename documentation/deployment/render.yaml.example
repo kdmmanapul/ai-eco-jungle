@@ -1,0 +1,146 @@
+# DRAFT Render Blueprint for EcoFight.
+#
+# This file is a draft. At first deploy (Phase 2), copy it to the repository
+# root as `render.yaml` (Render only reads a Blueprint from the root) and
+# validate it against Render's current Blueprint specification before use:
+# https://render.com/docs/blueprint-spec
+#
+# Things to check when validating:
+#   - plan identifiers and prices (https://render.com/pricing)
+#   - region
+#   - the four cross-service URLs marked "REPLACE" below
+#   - that `pnpm` is available to preDeployCommand and startCommand
+#
+# Background and step-by-step instructions: documentation/deployment/render.md
+# Every variable is described in:           documentation/deployment/env-vars.md
+#
+# The repository root is `ecofight/`; the pnpm workspace is `web-app/`.
+# No `rootDir` is set on purpose: commands run from the repository root and
+# use `pnpm -C web-app`, so `assets/` and the shared packages stay reachable.
+# The Node version comes from the root `.node-version` file (24).
+
+services:
+  # --------------------------------------------------------------------------
+  # ecofight-web: Next.js site. Pages, auth, share images, issues game tokens.
+  # --------------------------------------------------------------------------
+  - type: web
+    name: ecofight-web
+    runtime: node
+    region: frankfurt            # choose once; all three resources must share it
+    plan: 0.5c-512mb             # smallest PAID instance; verify the identifier.
+                                 # Not `free`: free instances spin down when idle.
+    buildCommand: corepack enable && pnpm -C web-app install --frozen-lockfile && pnpm -C web-app --filter @ecofight/web build
+    startCommand: pnpm -C web-app --filter @ecofight/web start
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit    # or `checksPass` once CI exists
+    buildFilter:                 # paths are relative to the repository root
+      paths:
+        - web-app/apps/web/**
+        - web-app/packages/shared/**
+        - web-app/packages/db/**
+        - web-app/package.json
+        - web-app/pnpm-lock.yaml
+        - web-app/pnpm-workspace.yaml
+        - assets/**
+        - .node-version
+        - render.yaml
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ecofight-db
+          property: connectionString   # internal, direct connection
+      - key: BETTER_AUTH_SECRET
+        generateValue: true            # created once, kept on later syncs
+      - key: BETTER_AUTH_URL
+        value: https://ecofight-web.onrender.com        # REPLACE with the real web origin
+      - key: NEXT_PUBLIC_GAME_WS_URL
+        # Compiled into the browser bundle at BUILD time. After changing it,
+        # rebuild the web app; a restart is not enough.
+        value: https://ecofight-game.onrender.com       # REPLACE with the real game address
+      # PORT and NODE_ENV are provided by Render (PORT defaults to 10000,
+      # NODE_ENV=production at runtime). Do not set them here.
+
+  # --------------------------------------------------------------------------
+  # ecofight-game: the authoritative game server. EXACTLY ONE instance.
+  # Simulation tick loop, drops, markets, Seeds ledger, narrator and director.
+  # --------------------------------------------------------------------------
+  - type: web
+    name: ecofight-game
+    runtime: node
+    region: frankfurt
+    plan: 0.5c-512mb             # must be PAID: a sleeping instance freezes the
+                                 # world, and preDeployCommand needs a paid plan.
+                                 # Move up one size if tick-time alerts fire.
+    numInstances: 1              # never raise; never enable autoscaling.
+                                 # A second instance would wait in standby forever.
+    buildCommand: corepack enable && pnpm -C web-app install --frozen-lockfile && pnpm -C web-app --filter @ecofight/game-server build
+    # Migrations run here and only here, after the build and before the new
+    # version starts. They must be backward-compatible with the running release.
+    preDeployCommand: pnpm -C web-app --filter @ecofight/db migrate
+    startCommand: pnpm -C web-app --filter @ecofight/game-server start
+    # Must return 200 in standby too (before the advisory lock is held),
+    # otherwise the deploy can never complete. See render.md section 4.
+    healthCheckPath: /health
+    # Time between SIGTERM and SIGKILL. The server needs it to finish the tick,
+    # save the final snapshot and release the advisory lock. Default is 30.
+    maxShutdownDelaySeconds: 60
+    autoDeployTrigger: commit
+    buildFilter:
+      paths:
+        - web-app/apps/game-server/**
+        - web-app/packages/sim/**
+        - web-app/packages/shared/**
+        - web-app/packages/db/**
+        - web-app/package.json
+        - web-app/pnpm-lock.yaml
+        - web-app/pnpm-workspace.yaml
+        - .node-version
+        - render.yaml
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ecofight-db
+          # Use the direct connection string, NOT connectionPoolString:
+          # the advisory lock needs a real session that stays open.
+          property: connectionString
+      - key: WEB_ORIGIN
+        value: https://ecofight-web.onrender.com        # REPLACE; exact origin, no trailing slash
+      - key: GAME_JWKS_URL
+        # Public keys of the web app, used to verify game tokens. The path is
+        # the Better Auth JWT plugin's JWKS route; confirm it at scaffold time.
+        value: https://ecofight-web.onrender.com/api/auth/jwks   # REPLACE host
+      - key: ANTHROPIC_API_KEY
+        sync: false              # secret: entered in the Dashboard when the
+                                 # Blueprint is first created, never committed
+      - key: NARRATOR_MODEL
+        value: claude-opus-5-5   # canon default; changing it is the owner's call
+      - key: NARRATOR_INTERVAL_SECONDS
+        value: "60"
+      - key: DIRECTOR_INTERVAL_SECONDS
+        value: "300"
+      - key: WORLD_SEED
+        value: season-one        # any string; used when a new season is created
+      - key: SEASON_LENGTH_HOURS
+        value: "120"
+      # PORT and NODE_ENV are provided by Render. Do not set them here.
+
+databases:
+  # --------------------------------------------------------------------------
+  # ecofight-db: Postgres for accounts, the Seeds ledger, markets, snapshots.
+  # --------------------------------------------------------------------------
+  - name: ecofight-db
+    region: frankfurt
+    plan: 0.1c-256mb             # smallest PAID plan; verify the identifier.
+                                 # Not `free`: free databases expire after 30
+                                 # days and have no backups.
+    databaseName: ecofight
+    user: ecofight
+    postgresMajorVersion: "18"   # pin; cannot be changed after creation
+    # Empty list = reachable only from Render's private network. To run admin
+    # SQL from a workstation, add that IP address here temporarily.
+    ipAllowList: []
+
+# Later (Phase 5), not part of the MVP:
+#   - type: keyvalue
+#     name: ecofight-kv
+#     ...used by the Socket.IO Redis adapter for spectator fan-out.

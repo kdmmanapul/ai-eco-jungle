@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>Thirst</title>
+  <!-- water drop -->
+  <path d="M16 3 C13 8 6 15 6 20 C6 25.5 10.5 29 16 29 C21.5 29 26 25.5 26 20 C26 15 19 8 16 3 Z" fill="#2396B0" stroke="#145C73" stroke-width="2" stroke-linejoin="round"/>
+  <!-- shadow side: lower right -->
+  <path d="M22.5 12.5 C24.5 15.5 26 18 26 20 C26 25.5 21.5 29 16 29 C13.5 29 11.3 28.3 9.6 27 C17.5 27.5 23.5 21.5 22.5 12.5 Z" fill="#145C73" fill-opacity=".55"/>
+  <!-- highlight: upper left -->
+  <path d="M10 20.5 C10 17.5 11.8 14.8 13.8 12.4" stroke="#7FD1DE" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  <circle cx="11.6" cy="23.6" r="1.2" fill="#F4EFE3" fill-opacity=".9"/>
+</svg>

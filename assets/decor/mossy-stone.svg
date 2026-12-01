@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Mossy stone</title>
+  <!-- ground shadow at the ground point (32,56) -->
+  <ellipse cx="32" cy="56" rx="21" ry="5.5" fill="#12181B" fill-opacity=".25"/>
+  <!-- boulder -->
+  <path d="M14 52 Q12 42 18 36 Q24 30.5 33 31 Q43 31 48 38 Q52 44 50 52 Q47 57.5 32 57.5 Q17 57.5 14 52 Z" fill="#7B828C" stroke="#4A4F57" stroke-width="1.75" stroke-linejoin="round"/>
+  <!-- shadow side: lower right -->
+  <path d="M50 52 Q47 57.5 32 57.5 Q20 57.5 15.5 54 Q28 55 38 50.5 Q46 46.5 48.6 40 Q51.5 45 50 52 Z" fill="#4A4F57" fill-opacity=".55"/>
+  <!-- lit flank: left -->
+  <path d="M15.4 49.5 Q14.6 44 18 40 Q21 41.5 20 46 Q18.6 49.6 15.4 49.5 Z" fill="#B3B9C2"/>
+  <!-- cracks -->
+  <path d="M29 46.5 l3 3.5 l-1 4 M40.5 45 l2 4" stroke="#4A4F57" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- moss cap draped over the top -->
+  <path d="M16.5 39.5 Q23 30 33 30.5 Q43.5 30.5 48.5 38.5 Q49 42 46 42.5 Q44.5 39.5 42 41.5 Q41 45.5 37.5 44.5 Q36 41 33 42 Q31.5 46.5 27.5 45 Q26.5 41 23.5 42 Q22 45 19 44 Q16 43 16.5 39.5 Z" fill="#7A9A3A" stroke="#1F4D33" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- moss in shade: right -->
+  <path d="M48.5 38.5 Q49 42 46 42.5 Q44.5 39.5 42 41.5 Q41 45.5 37.5 44.5 Q40.5 41 41 37 Q42.5 34 44 33.4 Q47 35.5 48.5 38.5 Z" fill="#1F4D33" fill-opacity=".4"/>
+  <!-- moss in light: upper left -->
+  <path d="M19 39 Q24 32.5 32 32.4 Q26.5 34.4 23.4 39.4 Q21 40.4 19 39 Z" fill="#58B368"/>
+  <circle cx="29" cy="36" r="1" fill="#8FD694"/>
+  <circle cx="34.5" cy="34.2" r="0.9" fill="#8FD694"/>
+  <circle cx="31" cy="39.2" r="0.8" fill="#8FD694"/>
+  <circle cx="38" cy="37.5" r="0.9" fill="#1F4D33" fill-opacity=".6"/>
+  <!-- grass at the foot -->
+  <path d="M15 56 l-2 -5 M16.5 56.5 l0.5 -6 M18 56.5 l2.5 -4" stroke="#2F7D4F" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+</svg>

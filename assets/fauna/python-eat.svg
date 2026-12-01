@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <title>Python, striking</title>
+  <ellipse cx="46" cy="84" rx="34" ry="7" fill="#12181B" fill-opacity="0.25"/>
+  <!-- tail tip -->
+  <path d="M22 72 C14 74 9 78 6 82 C12 83 20 82 26 79 Z" fill="#7A9A3A" stroke="#4B5D3A" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- bottom coil -->
+  <ellipse cx="46" cy="73" rx="30" ry="11" fill="#7A9A3A" stroke="#4B5D3A" stroke-width="1.75"/>
+  <path d="M75 73 A29 10 0 0 1 46 83" fill="none" stroke="#4B5D3A" stroke-opacity="0.55" stroke-width="3"/>
+  <g id="python-eat-pattern-a" fill="#3B2A1E" stroke="#D9C08A" stroke-width="0.8">
+    <ellipse cx="22" cy="75.5" rx="4" ry="2.4"/>
+    <ellipse cx="33" cy="79" rx="4" ry="2.4"/>
+    <ellipse cx="46" cy="80.3" rx="4.2" ry="2.4"/>
+    <ellipse cx="59" cy="79" rx="4" ry="2.4"/>
+    <ellipse cx="70" cy="75.5" rx="4" ry="2.4"/>
+  </g>
+  <!-- middle coil -->
+  <ellipse cx="45" cy="63" rx="23" ry="9" fill="#7A9A3A" stroke="#4B5D3A" stroke-width="1.75"/>
+  <path d="M67 63 A22 8 0 0 1 45 71" fill="none" stroke="#4B5D3A" stroke-opacity="0.55" stroke-width="3"/>
+  <g id="python-eat-pattern-b" fill="#3B2A1E" stroke="#D9C08A" stroke-width="0.8">
+    <ellipse cx="28" cy="65.5" rx="3.4" ry="2"/>
+    <ellipse cx="38" cy="68.6" rx="3.5" ry="2"/>
+    <ellipse cx="52" cy="68.6" rx="3.5" ry="2"/>
+    <ellipse cx="62" cy="65.5" rx="3.4" ry="2"/>
+  </g>
+  <!-- top coil -->
+  <ellipse cx="46" cy="54" rx="16" ry="7" fill="#7A9A3A" stroke="#4B5D3A" stroke-width="1.75"/>
+  <path d="M33 52 C36 48.5 42 47.5 48 48" fill="none" stroke="#8FD694" stroke-opacity="0.6" stroke-width="2" stroke-linecap="round"/>
+  <g id="python-eat-pattern-c" fill="#3B2A1E" stroke="#D9C08A" stroke-width="0.8">
+    <ellipse cx="36" cy="56.3" rx="3" ry="1.6"/>
+    <ellipse cx="46" cy="58" rx="3" ry="1.6"/>
+  </g>
+  <path d="M24 60 C27 56 33 55 37 55" fill="none" stroke="#8FD694" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round"/>
+  <path d="M18 70 C21 65 27 63 32 63" fill="none" stroke="#8FD694" stroke-opacity="0.5" stroke-width="2" stroke-linecap="round"/>
+  <!-- neck, thrown forward and low -->
+  <path d="M47 54 C44 40 60 38 67 52" fill="none" stroke="#4B5D3A" stroke-width="12.5" stroke-linecap="round"/>
+  <path d="M47 54 C44 40 60 38 67 52" fill="none" stroke="#7A9A3A" stroke-width="9.5" stroke-linecap="round"/>
+  <path d="M51 54 C49.5 44.5 59 43 63.5 53" fill="none" stroke="#D9C08A" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="45.5" cy="44.3" rx="2.6" ry="1.8" fill="#3B2A1E" transform="rotate(-58 45.5 44.3)"/>
+  <ellipse cx="56.6" cy="39.8" rx="2.6" ry="1.8" fill="#3B2A1E" transform="rotate(11 56.6 39.8)"/>
+  <!-- head, lunging, mouth open -->
+  <g transform="translate(5 22)">
+    <!-- lower jaw, dropped -->
+    <path d="M59.5 36 C61 44 67 51.5 74.5 56 C77 57.3 79.4 55 78 53 C74 48.5 70 44 66.5 39 Z" fill="#7A9A3A" stroke="#4B5D3A" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- inside of the mouth -->
+    <path d="M63 38.5 C70 41.8 77 43.4 83.5 43 C80.5 45.5 78.8 49 78 53 C74 48.5 70 44 66.5 39 Z" fill="#3B2A1E"/>
+    <path d="M68 41.2 C72 42.8 76 43.8 80 44.2 C78.4 45.8 77.4 47.6 76.8 49.6 C73.6 47 70.6 44.2 68 41.2 Z" fill="#C8324B" fill-opacity="0.85"/>
+    <!-- upper head -->
+    <path d="M59 26 C67 23 80 30 85 39 C86 41.5 85 43 83 43 C77 43.5 70 42 64 39 C61.5 37.5 59.5 36.4 59 35.5 C57 33 57 28 59 26 Z" fill="#7A9A3A" stroke="#4B5D3A" stroke-width="1.75" stroke-linejoin="round"/>
+    <path d="M61 27.5 C67 26 75 29.5 80 34 C73 32 66 31 61 32 Z" fill="#8FD694" fill-opacity="0.55"/>
+    <!-- fangs -->
+    <path d="M76.6 43.2 L77.6 47 L79.2 43.4 Z" fill="#F4EFE3"/>
+    <path d="M80.8 43.3 L82 46.4 L83.2 43 Z" fill="#F4EFE3"/>
+    <circle cx="72" cy="33.5" r="2.1" fill="#E4572E"/>
+    <ellipse cx="72.2" cy="33.6" rx="0.7" ry="1.5" fill="#12181B"/>
+    <circle cx="82" cy="37.6" r="0.6" fill="#3B2A1E"/>
+  </g>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <title>Jaguar, asleep</title>
+  <ellipse cx="48" cy="84" rx="38" ry="7.5" fill="#12181B" fill-opacity="0.25"/>
+  <!-- tail, curled round the front -->
+  <path d="M18 76 C10.5 77 8 83.4 16.5 85.7 C25 87.6 35 87 42 85.8 C43.6 85.5 45 85.2 46.5 84.8" fill="none" stroke="#6B4A32" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M18 76 C10.5 77 8 83.4 16.5 85.7 C25 87.6 35 87 42 85.8 C43.6 85.5 45 85.2 46.5 84.8" fill="none" stroke="#F5B841" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M42 85.8 C43.6 85.5 45 85.2 46.5 84.8" fill="none" stroke="#3B2A1E" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- far foreleg, stretched out -->
+  <path d="M66 76.5 L85.5 77.5 C88.5 78 88.5 82 85.5 82 L68 81.5 Z" fill="#9C7350" stroke="#6B4A32" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- body, lying low -->
+  <path d="M14 73 C14 64 28 61.5 44 62 C56 62.5 66 65 70 71 C73 77 67 82 57 82.5 C43 84.5 26 84 19 81 C15 79 14 76.5 14 73 Z" fill="#F5B841" stroke="#6B4A32" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M17 70 C22 64.5 34 63.2 48 64 C36 65.5 25 67 19 72.5 Z" fill="#D9C08A" fill-opacity="0.75"/>
+  <path d="M19 80.5 C30 83.3 46 83.3 58 81.5 C50 84.6 28 84.6 19 80.5 Z" fill="#6B4A32" fill-opacity="0.3"/>
+  <!-- near hind leg, folded: paw then haunch -->
+  <path d="M27 80 L40 80.5 C43 81 43 84.5 40 84.5 L27 84.5 Z" fill="#F5B841" stroke="#6B4A32" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M16 74 C16 65.5 30 63.5 34 71 C36.5 77 34 82 30 84 L22 84 C18 83 16 79 16 74 Z" fill="#F5B841" stroke="#6B4A32" stroke-width="1.75" stroke-linejoin="round"/>
+  <!-- near foreleg, stretched out under the chin -->
+  <path d="M52 78 C53 74 60 73.5 64 75.5 L82.5 79 C86 80 86 84.5 82.5 84.5 L57 84.5 C52.5 84 51.5 81 52 78 Z" fill="#F5B841" stroke="#6B4A32" stroke-width="1.75" stroke-linejoin="round"/>
+  <!-- rosettes -->
+  <g id="jaguar-sleep-spots" fill="#D9C08A" fill-opacity="0.5" stroke="#3B2A1E" stroke-width="1.3">
+    <circle cx="25" cy="72.5" r="2.3"/>
+    <circle cx="37.5" cy="67" r="2.3"/>
+    <circle cx="46.5" cy="71.5" r="2.4"/>
+    <circle cx="54" cy="67" r="2.2"/>
+    <circle cx="40.5" cy="76.5" r="2.3"/>
+    <circle cx="49.5" cy="78" r="2.1"/>
+    <circle cx="57.5" cy="73.5" r="2"/>
+  </g>
+  <g fill="#3B2A1E">
+    <circle cx="22" cy="79" r="1.1"/>
+    <circle cx="29.5" cy="79" r="1.1"/>
+    <circle cx="59" cy="80" r="1.1"/>
+    <circle cx="65.5" cy="81.5" r="1.1"/>
+    <circle cx="31" cy="66.5" r="1"/>
+    <circle cx="59.5" cy="66.5" r="0.9"/>
+  </g>
+  <!-- head, resting on the forelegs, eyes closed -->
+  <g transform="translate(-3 14)">
+    <path d="M66 51 C64 45 69 43 71 48 Z" fill="#F5B841" stroke="#6B4A32" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M76 48 C77 42 83 43 82 49 Z" fill="#F5B841" stroke="#6B4A32" stroke-width="1.5" stroke-linejoin="round"/>
+    <ellipse cx="74" cy="57" rx="10.5" ry="9.5" fill="#F5B841" stroke="#6B4A32" stroke-width="1.75"/>
+    <path d="M65 54 C67 49 73 48 78 49 C72 50 68 52 66 57 Z" fill="#D9C08A" fill-opacity="0.75"/>
+    <ellipse cx="79" cy="62" rx="6" ry="4.5" fill="#D9C08A"/>
+    <path d="M81 59 L85 59.5 L83 62 Z" fill="#3B2A1E"/>
+    <path d="M83 62 C82.5 64 80.5 65 78.5 64" fill="none" stroke="#3B2A1E" stroke-width="1" stroke-linecap="round"/>
+    <path d="M70.3 55 Q72.5 57.3 74.7 55.2" fill="none" stroke="#3B2A1E" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M78.1 54.6 Q80 56.7 82 54.8" fill="none" stroke="#3B2A1E" stroke-width="1.3" stroke-linecap="round"/>
+    <circle cx="69" cy="61" r="0.9" fill="#3B2A1E"/>
+    <circle cx="67" cy="57" r="0.8" fill="#3B2A1E"/>
+  </g>
+</svg>

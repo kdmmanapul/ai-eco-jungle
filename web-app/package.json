@@ -1,0 +1,25 @@
+{
+  "name": "ecofight",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=23"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r --no-bail typecheck",
+    "test": "vitest run",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "sim:harness": "tsx tools/sim-harness/src/cli.ts",
+    "dev:game": "pnpm --filter @ecofight/game-server dev",
+    "dev:web": "pnpm --filter @ecofight/web dev"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@types/node": "26.6.11",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

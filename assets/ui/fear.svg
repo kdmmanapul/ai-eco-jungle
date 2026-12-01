@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>Fear</title>
+  <!-- startle marks -->
+  <path d="M16 1.8 L16 6 M6.5 4 L8.6 7.6 M25.5 4 L23.4 7.6" stroke="#F5B841" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  <!-- wide open eye -->
+  <path d="M2 19.5 C8 8.5 24 8.5 30 19.5 C24 30 8 30 2 19.5 Z" fill="#F4EFE3" stroke="#1B2440" stroke-width="2" stroke-linejoin="round"/>
+  <!-- lid shadow at the top -->
+  <path d="M4 18 C9 10.2 23 10.2 28 18 C22 13.8 10 13.8 4 18 Z" fill="#1B2440" fill-opacity=".25"/>
+  <!-- iris and pinprick pupil -->
+  <circle cx="16" cy="19.5" r="6.6" fill="#E4572E" stroke="#1B2440" stroke-width="1.5"/>
+  <circle cx="16" cy="19.5" r="2.4" fill="#12181B"/>
+  <circle cx="13.6" cy="17" r="1.5" fill="#F4EFE3"/>
+</svg>

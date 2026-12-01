@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Fertilizer</title>
+  <ellipse cx="32" cy="56" rx="22" ry="5.5" fill="#12181B" fill-opacity="0.25"/>
+  <!-- gathered top of the sack -->
+  <path d="M24 21 C20 17 20 12 23 9.6 C26 12 29 12.6 32 11 C35 12.6 38.6 12 41.6 9.6 C44 13 43.6 17.6 40 21 Z" fill="#D9C08A" stroke="#9C7350" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M28 12.6 L29 20 M36 12.6 L35.4 20" fill="none" stroke="#9C7350" stroke-width="1" stroke-linecap="round"/>
+  <!-- sack -->
+  <path d="M15 53 C10.6 43 14.6 30 24 21 L40 21 C49.6 30 53.4 43 49 53 C41 57.6 23 57.6 15 53 Z" fill="#D9C08A" stroke="#9C7350" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M40 23 C47.6 31 51 43 47.6 52.4 C44 54.6 40 55.6 36 56 C42.6 47 43.6 34 40 23 Z" fill="#9C7350" fill-opacity="0.45"/>
+  <path d="M17.6 44 C16.6 36.6 20 29 25.6 23.6" fill="none" stroke="#F4EFE3" stroke-opacity="0.8" stroke-width="2" stroke-linecap="round"/>
+  <!-- tie -->
+  <path d="M23 21.4 C29 23.6 35.6 23.6 41 21.4" fill="none" stroke="#3B2A1E" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M23 21.4 C29 23.6 35.6 23.6 41 21.4" fill="none" stroke="#6B4A32" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- sprout mark -->
+  <circle cx="31" cy="40" r="10.6" fill="#F4EFE3" fill-opacity="0.55" stroke="#2F7D4F" stroke-width="1.5"/>
+  <path d="M31 48 L31 38.6" fill="none" stroke="#2F7D4F" stroke-width="2" stroke-linecap="round"/>
+  <path d="M31 40 C26 40 23.4 37 23.6 33 C28 32.6 31 35.4 31 40 Z" fill="#58B368" stroke="#2F7D4F" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M31 38 C31 33.4 34 30.6 38.6 31 C38.8 35.4 36 38.2 31 38 Z" fill="#8FD694" stroke="#2F7D4F" stroke-width="1.1" stroke-linejoin="round"/>
+  <!-- spilled soil with a seedling -->
+  <path d="M43 56.6 C45 52 53 51.6 57 56 C53.6 58.8 46.6 58.8 43 56.6 Z" fill="#3B2A1E"/>
+  <path d="M50 53.6 L50 49.6 M50 50.6 C48 50.4 47 49 47.2 47.4 M50 50 C52 49.8 53.2 48.4 53 46.8" fill="none" stroke="#58B368" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="45.6" cy="55.6" r="0.8" fill="#9C7350"/>
+  <circle cx="54" cy="56" r="0.8" fill="#9C7350"/>
+</svg>

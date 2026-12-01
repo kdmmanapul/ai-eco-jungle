@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Tree frog, tongue out</title>
+  <ellipse cx="32" cy="56" rx="22" ry="5" fill="#12181B" fill-opacity="0.25"/>
+  <!-- far front leg -->
+  <path d="M49 45 C50 49 51 51 52 54" fill="none" stroke="#2F7D4F" stroke-width="4.6" stroke-linecap="round"/>
+  <path d="M49 45 C50 49 51 51 52 54" fill="none" stroke="#58B368" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="51" cy="55.4" r="1.5" fill="#F5B841"/>
+  <circle cx="54.4" cy="54.6" r="1.5" fill="#F5B841"/>
+  <!-- body -->
+  <path d="M13 43 C13 33 25 27 36 30 C46 31 54 37 53 45 C52 52 42 55.5 32 55.5 C20 55.5 13 51 13 43 Z" fill="#58B368" stroke="#2F7D4F" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M17 39 C21 32.5 29 30.5 36 31.5 C30 33.5 24 36.5 20 43 Z" fill="#8FD694" fill-opacity="0.85"/>
+  <path d="M33 46.5 C39 49.5 48 48.5 52.4 44 C52.4 51 44 54.6 34 54.6 C30 52.6 30.4 48.6 33 46.5 Z" fill="#D9C08A"/>
+  <path d="M22 50 C28 53.5 36 54.5 44 53 C38 56 26 56 20 52 Z" fill="#2F7D4F" fill-opacity="0.35"/>
+  <!-- folded back leg -->
+  <path d="M9.6 50.6 C8 52.6 7.4 54.6 9 56 L22 56 C23.4 54 20 52 16 51 Z" fill="#58B368" stroke="#2F7D4F" stroke-width="1.5" stroke-linejoin="round"/>
+  <ellipse cx="19" cy="45.6" rx="9" ry="6.4" fill="#58B368" stroke="#2F7D4F" stroke-width="1.75" transform="rotate(-24 19 45.6)"/>
+  <path d="M12.6 45 C14.6 41.4 19 39.6 23 40.4" fill="none" stroke="#8FD694" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="9" cy="56" r="1.6" fill="#F5B841"/>
+  <circle cx="15" cy="56.6" r="1.6" fill="#F5B841"/>
+  <circle cx="21.4" cy="56" r="1.6" fill="#F5B841"/>
+  <!-- near front leg -->
+  <path d="M39.6 46 C39.6 50 41 52.6 42.4 54.6" fill="none" stroke="#2F7D4F" stroke-width="5" stroke-linecap="round"/>
+  <path d="M39.6 46 C39.6 50 41 52.6 42.4 54.6" fill="none" stroke="#58B368" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="40" cy="56.2" r="1.6" fill="#F5B841"/>
+  <circle cx="43.6" cy="56.6" r="1.6" fill="#F5B841"/>
+  <circle cx="46.6" cy="55.2" r="1.6" fill="#F5B841"/>
+  <!-- wide mouth, open at the front -->
+  <path d="M38 44.6 C43 45.6 49 44.4 53 40.6 C54 44.6 51.4 49.6 46.6 49.8 C42.6 49.8 39.4 47.4 38 44.6 Z" fill="#1F4D33" stroke="#1F4D33" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M32 42.4 C39 46 48 45 53 40.6" fill="none" stroke="#1F4D33" stroke-width="1.2" stroke-linecap="round"/>
+  <circle cx="50.6" cy="38.6" r="0.6" fill="#1F4D33"/>
+  <!-- tongue flicked straight out toward the lower right -->
+  <path d="M47 46 L58.4 52.4" fill="none" stroke="#C8324B" stroke-width="4" stroke-linecap="round"/>
+  <path d="M47 46 L58.4 52.4" fill="none" stroke="#12181B" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="58.6" cy="52.5" r="2.9" fill="#C8324B"/>
+  <circle cx="58.6" cy="52.5" r="2.9" fill="#12181B" fill-opacity="0.45"/>
+  <path d="M47 46 L58.4 52.4" fill="none" stroke="#C8324B" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="58.6" cy="52.5" r="2.1" fill="#C8324B"/>
+  <circle cx="58" cy="51.7" r="0.6" fill="#F4EFE3" fill-opacity="0.8"/>
+  <!-- big eyes -->
+  <circle cx="34.4" cy="28.6" r="6.6" fill="#58B368" stroke="#2F7D4F" stroke-width="1.75"/>
+  <circle cx="47" cy="31.6" r="6" fill="#58B368" stroke="#2F7D4F" stroke-width="1.75"/>
+  <circle cx="35.4" cy="28.8" r="4.5" fill="#F5B841"/>
+  <circle cx="48" cy="31.8" r="4.1" fill="#F5B841"/>
+  <ellipse cx="36" cy="29" rx="1.5" ry="3.1" fill="#12181B"/>
+  <ellipse cx="48.6" cy="32" rx="1.4" ry="2.8" fill="#12181B"/>
+  <circle cx="34" cy="27" r="1" fill="#F4EFE3"/>
+  <circle cx="46.8" cy="30.2" r="0.9" fill="#F4EFE3"/>
+</svg>

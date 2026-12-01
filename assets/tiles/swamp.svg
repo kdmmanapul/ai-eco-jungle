@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 96" width="128" height="96">
+  <title>Swamp tile</title>
+  <!-- side faces: left mid tone, right darkest -->
+  <polygon points="0,32 64,64 64,96 0,64" fill="#4B5D3A"/>
+  <polygon points="128,32 64,64 64,96 128,64" fill="#4B5D3A"/>
+  <polygon points="128,32 64,64 64,96 128,64" fill="#12181B" fill-opacity=".42"/>
+  <!-- waterlogged peat layers -->
+  <polygon points="0,46 64,78 64,96 0,64" fill="#3B2A1E" fill-opacity=".4"/>
+  <polygon points="128,46 64,78 64,96 128,64" fill="#3B2A1E" fill-opacity=".35"/>
+  <path d="M0 56 L64 88" stroke="#12181B" stroke-opacity=".3" stroke-width="1.5" fill="none"/>
+  <path d="M128 56 L64 88" stroke="#12181B" stroke-opacity=".3" stroke-width="1.5" fill="none"/>
+  <!-- slime drips over the lip -->
+  <path d="M0 32 L64 64 L64 70 Q60 72 58 66 L50 62 Q47 68 44 60 L34 55 Q31 60 28 52 L18 47 Q15 51 12 44 L0 38 Z" fill="#76875A" fill-opacity=".85"/>
+  <path d="M128 32 L64 64 L64 70 Q68 72 70 66 L78 62 Q81 68 84 60 L94 55 Q97 60 100 52 L110 47 Q113 51 116 44 L128 38 Z" fill="#76875A" fill-opacity=".4"/>
+  <!-- top face -->
+  <polygon points="64,0 128,32 64,64 0,32" fill="#76875A"/>
+  <!-- murky pools -->
+  <path d="M30 32 C30 24 48 18 62 22 C76 18 92 24 94 32 C100 40 86 48 72 46 C62 54 44 50 42 42 C34 42 30 38 30 32 Z" fill="#4B5D3A"/>
+  <path d="M38 32 C40 27 52 24 62 27 C74 24 86 28 87 33 C90 39 80 43 70 41 C62 46 50 44 49 39 C42 39 38 36 38 32 Z" fill="#145C73" fill-opacity=".5"/>
+  <ellipse cx="66" cy="12" rx="9" ry="3.5" fill="#4B5D3A" fill-opacity=".6"/>
+  <ellipse cx="70" cy="54" rx="7" ry="2.8" fill="#4B5D3A" fill-opacity=".6"/>
+  <!-- scum streaks -->
+  <path d="M46 30 q6 -3 12 0 M70 36 q5 -2.5 10 0" stroke="#8FD694" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+  <!-- lily pads with a notch, lit on the upper left -->
+  <path d="M52 37 L57.2 35.5 A6 3 0 1 0 57.2 38.5 Z" fill="#58B368" stroke="#1F4D33" stroke-width="1"/>
+  <path d="M48 35.5 q3 -1.6 6 -1" stroke="#8FD694" stroke-width="1" stroke-linecap="round" fill="none"/>
+  <path d="M76 30 L82 28.3 A7 3.5 0 1 0 82 31.7 Z" fill="#58B368" stroke="#1F4D33" stroke-width="1"/>
+  <path d="M71 28.5 q3.5 -2 7 -1.2" stroke="#8FD694" stroke-width="1" stroke-linecap="round" fill="none"/>
+  <path d="M66 42 L69.5 41 A4 2 0 1 0 69.5 43 Z" fill="#2F7D4F" stroke="#1F4D33" stroke-width="0.9"/>
+  <!-- lily flower -->
+  <circle cx="74" cy="29" r="2.4" fill="#F4EFE3"/>
+  <circle cx="74" cy="29" r="1" fill="#F5B841"/>
+  <!-- bubbles -->
+  <circle cx="60" cy="31" r="1.5" fill="none" stroke="#7FD1DE" stroke-opacity=".8" stroke-width="0.9"/>
+  <circle cx="63.5" cy="28.5" r="1" fill="none" stroke="#7FD1DE" stroke-opacity=".8" stroke-width="0.8"/>
+  <circle cx="82" cy="38" r="1.2" fill="none" stroke="#7FD1DE" stroke-opacity=".7" stroke-width="0.8"/>
+  <!-- reed stubs on the firm ground -->
+  <path d="M34 26 l-1 -6 M36.5 27 l0.5 -7 M39 26.5 l2 -5" stroke="#4B5D3A" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  <path d="M96 40 l-1 -6 M98.5 40.5 l1 -6" stroke="#4B5D3A" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  <circle cx="33" cy="19.5" r="1.4" fill="#3B2A1E"/>
+  <circle cx="37" cy="19.5" r="1.4" fill="#3B2A1E"/>
+</svg>

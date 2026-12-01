@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <title>Tapir</title>
+  <ellipse cx="48" cy="84" rx="33" ry="7" fill="#12181B" fill-opacity="0.25"/>
+  <!-- far legs -->
+  <path d="M33 66 L34 81 C34 84 41 84 41 81 L41 66 Z" fill="#3B2A1E" stroke="#3B2A1E" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M50 66 L51 81 C51 84 58 84 58 81 L57 66 Z" fill="#3B2A1E" stroke="#3B2A1E" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M33 66 L34 81 C34 84 41 84 41 81 L41 66 Z M50 66 L51 81 C51 84 58 84 58 81 L57 66 Z" fill="#12181B" fill-opacity="0.35"/>
+  <!-- body with a round rump -->
+  <path d="M13 54 C12 41 27 36 44 38 C56 38 65 43 67 52 L67 64 C63 73 29 75 19 70 C14 66 13 60 13 54 Z" fill="#3B2A1E" stroke="#3B2A1E" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M16 51 C19 42 32 39 48 40.5 C36 42.5 25 45 19 55 Z" fill="#6B4A32" fill-opacity="0.85"/>
+  <path d="M19 68 C31 72.5 54 71.5 66 65 C62 73 29 75 19 70 Z" fill="#12181B" fill-opacity="0.35"/>
+  <!-- near legs -->
+  <path d="M19 64 L21 81 C21 84 29 84 29 81 L30 67 Z" fill="#3B2A1E" stroke="#3B2A1E" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M58 65 L60 81 C60 84 68 84 68 81 L67 62 Z" fill="#3B2A1E" stroke="#3B2A1E" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M20.5 67 L22 79 M59.5 67 L61 79" fill="none" stroke="#6B4A32" stroke-opacity="0.8" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M22.5 82 L27.5 82 M61.5 82 L66.5 82" fill="none" stroke="#9C7350" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- short mane -->
+  <path d="M50 38 L53 34 L55 37.5 L58 33.5 L60 38 L63 35 L64 41 Z" fill="#3B2A1E" stroke="#3B2A1E" stroke-width="1" stroke-linejoin="round"/>
+  <!-- head with drooping snout -->
+  <path d="M58 44 C63 37 73 37 78 42 C83 46 88 53 90 61 C91 66 88.5 69.5 86 68.5 C83.5 67.5 84 63.5 82 61.5 C78 62 74 63 70 62 C64 61 59 55 58 50 Z" fill="#3B2A1E" stroke="#3B2A1E" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M61 44.5 C65 40 72 40 76.5 43.5 C80.5 46.5 84.5 51.5 87 57 C82 52 76 47 70 46 C66 45.5 63 47 61 49 Z" fill="#6B4A32" fill-opacity="0.85"/>
+  <path d="M85 61 C86 63 86.5 65 86.5 67" fill="none" stroke="#6B4A32" stroke-opacity="0.8" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M72 61.8 C75 61.8 79 61 82 60" fill="none" stroke="#12181B" stroke-opacity="0.6" stroke-width="1.1" stroke-linecap="round"/>
+  <!-- ears with pale tips -->
+  <ellipse cx="62" cy="39" rx="3.2" ry="4.6" fill="#3B2A1E" stroke="#3B2A1E" stroke-width="1.5" transform="rotate(-20 62 39)"/>
+  <path d="M58.6 37.4 C59 34.6 61.4 33.6 62.8 35" fill="none" stroke="#D9C08A" stroke-width="1.1" stroke-linecap="round"/>
+  <ellipse cx="69.5" cy="37.5" rx="2.8" ry="4" fill="#3B2A1E" stroke="#3B2A1E" stroke-width="1.5" transform="rotate(10 69.5 37.5)"/>
+  <path d="M68 34.6 C69 33.2 70.8 33.4 71.4 35" fill="none" stroke="#D9C08A" stroke-width="1.1" stroke-linecap="round"/>
+  <!-- eye -->
+  <circle cx="73.5" cy="48" r="1.9" fill="#F4EFE3"/>
+  <circle cx="73.9" cy="48.2" r="1.1" fill="#12181B"/>
+</svg>

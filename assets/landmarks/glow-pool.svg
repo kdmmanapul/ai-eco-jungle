@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 288" width="256" height="288">
+  <title>Glow Pool</title>
+  <defs>
+    <radialGradient id="glow-pool-halo-grad" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#5CE1C6" stop-opacity=".5"/>
+      <stop offset=".55" stop-color="#5CE1C6" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#5CE1C6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- ground shadow at the ground point (128,248), with a pool of cast light -->
+  <ellipse cx="128" cy="248" rx="100" ry="35" fill="#12181B" fill-opacity=".25"/>
+  <ellipse cx="128" cy="246" rx="92" ry="32" fill="#5CE1C6" fill-opacity=".2"/>
+  <!-- standing stone, left -->
+  <path d="M48 222 C46 192 48 160 53 140 C56 128 68 124 76 132 C82 140 84 164 84 190 C86 204 86 214 85 222 Z" fill="#7B828C" stroke="#4A4F57" stroke-width="2.25" stroke-linejoin="round"/>
+  <path d="M49.5 220 C48 192 50 160 54.5 141 C56 134 61 130 66 130 C60 138 58 160 58 190 C58 204 58 214 58 221 Z" fill="#B3B9C2" fill-opacity=".7"/>
+  <path d="M76 132 C82 140 84 164 84 190 C86 204 86 214 85 222 L75 222 C76 204 76 180 75 160 C75 148 76 138 76 132 Z" fill="#4A4F57" fill-opacity=".5"/>
+  <path d="M52 146 C54 130 66 122 76 130 C80 134 81 140 81 147 C76 143 72 147 68 143 C64 149 58 147 56 143 C55 147 53 148 52 146 Z" fill="#7A9A3A" stroke="#4B5D3A" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- standing stone, centre, the tallest -->
+  <path d="M104 214 C102 172 104 130 110 102 C114 86 128 78 138 86 C146 94 148 130 149 166 C151 188 151 202 150 214 Z" fill="#7B828C" stroke="#4A4F57" stroke-width="2.25" stroke-linejoin="round"/>
+  <path d="M105.5 212 C104 172 106 130 111.5 103 C114 92 120 86 126 85 C118 96 116 130 116 166 C116 188 116 202 116 213 Z" fill="#B3B9C2" fill-opacity=".7"/>
+  <path d="M138 86 C146 94 148 130 149 166 C151 188 151 202 150 214 L137 214 C139 190 138 150 137 120 C137 104 138 92 138 86 Z" fill="#4A4F57" fill-opacity=".5"/>
+  <path d="M108 114 C110 92 124 78 138 86 C143 90 145 98 146 107 C140 103 136 107 132 103 C128 111 120 109 118 103 C116 109 110 116 108 114 Z" fill="#7A9A3A" stroke="#4B5D3A" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M112 106 C114 94 124 84 134 86 C126 90 120 96 117 104 C115 107 113 108 112 106 Z" fill="#8FD694" fill-opacity=".5"/>
+  <path d="M143 150 l-4 10 l3 8 l-3 10" stroke="#4A4F57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- standing stone, right, short and leaning -->
+  <g transform="rotate(8 190 222)">
+    <path d="M174 222 C173 200 176 178 182 164 C188 152 202 152 206 164 C210 178 209 200 207 222 Z" fill="#7B828C" stroke="#4A4F57" stroke-width="2.25" stroke-linejoin="round"/>
+    <path d="M175.5 220 C175 200 178 180 183 166 C185 161 189 158 193 157 C187 166 185 184 185 204 V221 Z" fill="#B3B9C2" fill-opacity=".7"/>
+    <path d="M200 157 C204 159 206 162 206 164 C210 178 209 200 207 222 L198 222 C200 204 200 180 200 157 Z" fill="#4A4F57" fill-opacity=".5"/>
+    <path d="M180 170 C184 156 200 152 206 164 C206 166 207 168 207 170 C202 167 198 171 194 167 C190 172 184 171 180 170 Z" fill="#7A9A3A" stroke="#4B5D3A" stroke-width="1.6" stroke-linejoin="round"/>
+  </g>
+  <!-- soft glow halo rising off the water, washing over the feet of the stones -->
+  <circle cx="128" cy="200" r="84" fill="url(#glow-pool-halo-grad)"/>
+  <!-- glowing carvings: spiral on the left stone, tree on the centre stone -->
+  <g fill="none" stroke="#145C73" stroke-opacity=".8" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M66 172 a2 2 0 0 1 0 4 a4 4 0 0 1 0 -8 a6 6 0 0 1 0 12"/>
+    <path d="M127 136 V164 M127 146 l-7 -6 M127 146 l7 -6 M127 156 l-7 -6 M127 156 l7 -6"/>
+    <circle cx="127" cy="126" r="5"/>
+  </g>
+  <g fill="none" stroke="#5CE1C6" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M66 172 a2 2 0 0 1 0 4 a4 4 0 0 1 0 -8 a6 6 0 0 1 0 12"/>
+    <path d="M127 136 V164 M127 146 l-7 -6 M127 146 l7 -6 M127 156 l-7 -6 M127 156 l7 -6"/>
+    <circle cx="127" cy="126" r="5"/>
+  </g>
+  <g transform="rotate(8 190 222)">
+    <path d="M184 190 q4 -6 8 0 t8 0" fill="none" stroke="#145C73" stroke-opacity=".8" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M184 190 q4 -6 8 0 t8 0" fill="none" stroke="#5CE1C6" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="192" cy="179" r="2.6" fill="#5CE1C6" stroke="#145C73" stroke-width="1"/>
+  </g>
+  <!-- small mushrooms between the standing stones -->
+  <g fill="#F4EFE3" stroke="#145C73" stroke-width="1.3" stroke-linejoin="round">
+    <path d="M90.5 200 L90 211 H95 L94.5 200 Z"/><path d="M164.5 198 L164 209 H169 L168.5 198 Z"/>
+  </g>
+  <g fill="#5CE1C6" stroke="#145C73" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M85 202 C85 191 100 191 100 202 C96 204.5 89 204.5 85 202 Z"/>
+    <path d="M159 200 C159 189 174 189 174 200 C170 202.5 163 202.5 159 200 Z"/>
+  </g>
+  <!-- the spring: deep rim, water, then the glow -->
+  <ellipse cx="128" cy="242" rx="72" ry="28" fill="#2396B0" stroke="#145C73" stroke-width="2.5"/>
+  <path d="M56 242 C56 226 88 214 128 214 C168 214 200 226 200 242 C194 230 164 222 128 222 C92 222 62 230 56 242 Z" fill="#145C73" fill-opacity=".55"/>
+  <ellipse cx="128" cy="245" rx="56" ry="20" fill="#5CE1C6" fill-opacity=".55"/>
+  <ellipse cx="128" cy="246" rx="38" ry="13" fill="#5CE1C6" fill-opacity=".9"/>
+  <ellipse cx="126" cy="246" rx="17" ry="5.5" fill="#F4EFE3" fill-opacity=".75"/>
+  <!-- ripples and glints -->
+  <g fill="none" stroke="#F4EFE3" stroke-opacity=".8" stroke-width="1.6" stroke-linecap="round">
+    <path d="M84 240 C90 235 100 232 110 231"/>
+    <path d="M150 259 C160 258 170 254 176 249"/>
+    <path d="M92 256 C98 259 106 261 114 261.5"/>
+  </g>
+  <path d="M146 232 C158 233 170 237 178 243" fill="none" stroke="#7FD1DE" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- ring of stones: far side -->
+  <g fill="#7B828C" stroke="#4A4F57" stroke-width="2">
+    <ellipse cx="54.7" cy="231" rx="11" ry="8"/><ellipse cx="73" cy="219.5" rx="12" ry="9"/>
+    <ellipse cx="101" cy="212" rx="13" ry="9"/><ellipse cx="135" cy="210" rx="12" ry="8"/>
+    <ellipse cx="167" cy="214.5" rx="13" ry="9"/><ellipse cx="192" cy="223.5" rx="12" ry="9"/>
+    <ellipse cx="205" cy="236.5" rx="11" ry="8"/>
+  </g>
+  <g fill="#B3B9C2">
+    <ellipse cx="51" cy="227.5" rx="5" ry="2.6"/><ellipse cx="69" cy="215.5" rx="5.5" ry="2.8"/>
+    <ellipse cx="97" cy="208" rx="6" ry="2.8"/><ellipse cx="131" cy="206.5" rx="5.5" ry="2.6"/>
+    <ellipse cx="163" cy="210.5" rx="6" ry="2.8"/><ellipse cx="188" cy="219.5" rx="5.5" ry="2.8"/>
+    <ellipse cx="201.5" cy="233" rx="5" ry="2.6"/>
+  </g>
+  <!-- the water lights the undersides of the far stones -->
+  <g fill="none" stroke="#5CE1C6" stroke-opacity=".6" stroke-width="2.2" stroke-linecap="round">
+    <path d="M52 236.5 q5 2 10 -1"/><path d="M68 225.5 q7 3 13 -1"/><path d="M94 218 q8 3 15 0"/>
+    <path d="M128 215.5 q8 2.5 14 0"/><path d="M160 220.5 q8 3 14 -1"/><path d="M186 229.5 q6 3 12 0"/>
+  </g>
+  <!-- ring of stones: near side -->
+  <g fill="#7B828C" stroke="#4A4F57" stroke-width="2">
+    <ellipse cx="203" cy="250.5" rx="12" ry="9"/><ellipse cx="52.7" cy="250.5" rx="12" ry="9"/>
+    <ellipse cx="188" cy="262.5" rx="13" ry="9"/><ellipse cx="68" cy="262.5" rx="13" ry="9"/>
+    <ellipse cx="161" cy="271" rx="14" ry="9"/><ellipse cx="95" cy="271" rx="14" ry="9"/>
+    <ellipse cx="128" cy="274" rx="13" ry="8"/>
+  </g>
+  <g fill="#4A4F57" fill-opacity=".45">
+    <path d="M214 254 C212 258 207 260 202 259.5 C207 258 210 254 211 248 C213 250 214 252 214 254 Z"/>
+    <path d="M200 266 C197 270 192 272 187 271.5 C193 270 196 265 197 259 C199 261 200 264 200 266 Z"/>
+    <path d="M174 275 C171 278.5 165 280 160 280 C166 278 169 273 170 267 C172 269 174 272 174 275 Z"/>
+    <path d="M140 277 C137 280.5 132 282 127 282 C133 280 136 276 137 270 C139 272 140 274.5 140 277 Z"/>
+    <path d="M108 275 C105 278.5 99 280 94 280 C100 278 103 273 104 267 C106 269 108 272 108 275 Z"/>
+    <path d="M80 266 C77 270 72 272 67 271.5 C73 270 76 265 77 259 C79 261 80 264 80 266 Z"/>
+    <path d="M64 254 C62 258 57 260 52 259.5 C57 258 60 254 61 248 C63 250 64 252 64 254 Z"/>
+  </g>
+  <g fill="#B3B9C2">
+    <ellipse cx="199" cy="246.5" rx="5.5" ry="2.8"/><ellipse cx="49" cy="246.5" rx="5.5" ry="2.8"/>
+    <ellipse cx="184" cy="258.5" rx="6" ry="2.8"/><ellipse cx="64" cy="258.5" rx="6" ry="2.8"/>
+    <ellipse cx="157" cy="267" rx="6.5" ry="2.8"/><ellipse cx="91" cy="267" rx="6.5" ry="2.8"/>
+    <ellipse cx="124" cy="270.5" rx="6" ry="2.6"/>
+  </g>
+  <!-- glowcap mushrooms beside the ring -->
+  <g fill="#F4EFE3" stroke="#145C73" stroke-width="1.4" stroke-linejoin="round">
+    <path d="M30 246 L29 262 H38 L37 246 Z"/><path d="M42.5 266 L42 276 H47.5 L47 266 Z"/>
+    <path d="M221 236 L220 252 H229 L228 236 Z"/><path d="M214.5 264 L214 274 H219.5 L219 264 Z"/>
+  </g>
+  <g fill="#5CE1C6" stroke="#145C73" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M19 248 C19 229 48 229 48 248 C41 252.5 26 252.5 19 248 Z"/>
+    <path d="M37 268 C37 256 53 256 53 268 C49 270.5 41 270.5 37 268 Z"/>
+    <path d="M210 238 C210 219 239 219 239 238 C232 242.5 217 242.5 210 238 Z"/>
+    <path d="M209 266 C209 254 225 254 225 266 C221 268.5 213 268.5 209 266 Z"/>
+  </g>
+  <g fill="#2396B0" fill-opacity=".45">
+    <path d="M48 248 C41 252.5 26 252.5 19 248 C28 249 39 247 43 239 C46.5 242 48 245 48 248 Z"/>
+    <path d="M53 268 C49 270.5 41 270.5 37 268 C42 268.5 48 267 50 262 C52 264 53 266 53 268 Z"/>
+    <path d="M239 238 C232 242.5 217 242.5 210 238 C219 239 230 237 234 229 C237.5 232 239 235 239 238 Z"/>
+    <path d="M225 266 C221 268.5 213 268.5 209 266 C214 266.5 220 265 222 260 C224 262 225 264 225 266 Z"/>
+  </g>
+  <path d="M23 244 C24 238 28 234.5 33 234 M40 265 C41 262 43 260 45.5 260 M214 234 C215 228 219 224.5 224 224 M212 263 C213 260 215 258 217.5 258 M88 199.5 C89 196.5 91 195 93 195 M162 197.5 C163 194.5 165 193 167 193" stroke="#F4EFE3" stroke-opacity=".85" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+  <g fill="#F4EFE3" fill-opacity=".7">
+    <ellipse cx="38" cy="240" rx="2.6" ry="1.8"/><ellipse cx="229" cy="230" rx="2.6" ry="1.8"/>
+  </g>
+  <!-- wisps of light rising from the water -->
+  <path d="M116 226 c-5 -7 5 -12 0 -19 c-5 -7 5 -12 0 -19 M144 222 c4 -6 -4 -10 0 -16 c4 -6 -4 -10 0 -16" fill="none" stroke="#5CE1C6" stroke-opacity=".75" stroke-width="2.2" stroke-linecap="round"/>
+  <g fill="#5CE1C6">
+    <circle cx="116" cy="178" r="3.2"/><circle cx="145" cy="180" r="2.6"/><circle cx="158" cy="146" r="2.2"/>
+    <circle cx="96" cy="160" r="2"/><circle cx="170" cy="112" r="1.6"/><circle cx="92" cy="110" r="1.5"/>
+    <circle cx="150" cy="70" r="1.4"/>
+  </g>
+  <g fill="#F4EFE3" fill-opacity=".9">
+    <circle cx="134" cy="200" r="2"/><circle cx="104" cy="134" r="1.8"/><circle cx="160" cy="172" r="1.6"/>
+    <circle cx="118" cy="64" r="1.3"/><circle cx="176" cy="136" r="1.2"/><circle cx="88" cy="182" r="1.3"/>
+  </g>
+</svg>

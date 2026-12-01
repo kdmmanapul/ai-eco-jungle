@@ -1,0 +1,27 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build output
+.next/
+dist/
+out/
+coverage/
+*.tsbuildinfo
+
+# secrets and local env (keep the example files)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# simulation harness output
+reports/
+
+# logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# personal Claude Code settings (the shared ones in .claude/settings.json are committed)
+.claude/settings.local.json

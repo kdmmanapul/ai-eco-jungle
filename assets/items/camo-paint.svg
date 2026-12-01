@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Camo paint</title>
+  <ellipse cx="32" cy="56" rx="22" ry="5.5" fill="#12181B" fill-opacity="0.25"/>
+  <!-- leaf-shaped smears on the ground -->
+  <path d="M6 54 C9 49.6 15 49 19 52 C15.6 56.4 9.6 57 6 54 Z" fill="#2F7D4F"/>
+  <path d="M46 55.6 C49.6 51.6 55.6 51.6 59 54.6 C55.4 58.6 49.6 58.6 46 55.6 Z" fill="#6B4A32"/>
+  <path d="M8 54 L17 52.4 M48 55.6 L57 54.6" fill="none" stroke="#12181B" stroke-opacity="0.35" stroke-width="0.9" stroke-linecap="round"/>
+  <!-- wire handle -->
+  <path d="M18.4 30 C16 14 48 14 45.6 30" fill="none" stroke="#4A4F57" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- pot -->
+  <path d="M18 29 L18 50 C18 57.6 46 57.6 46 50 L46 29 Z" fill="#B3B9C2" stroke="#4A4F57" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M38 33.6 L38 55 C43 54 46 52.4 46 50 L46 29.6 C44 31.4 41.4 32.8 38 33.6 Z" fill="#4A4F57" fill-opacity="0.45"/>
+  <path d="M20.6 33 L20.6 52" fill="none" stroke="#F4EFE3" stroke-opacity="0.8" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- camouflage label with leaf blotches -->
+  <path d="M18 37 C24 41.4 40 41.4 46 37 L46 47 C40 51.6 24 51.6 18 47 Z" fill="#7A9A3A"/>
+  <g id="camo-paint-blotches">
+    <path d="M20 41.6 C23 39.6 27 40.6 28.6 43.6 C25.6 46 21.6 45 20 41.6 Z" fill="#1F4D33"/>
+    <path d="M29 47.4 C31.6 44.6 36 44.6 38.6 47 C36 50 31.4 50 29 47.4 Z" fill="#6B4A32"/>
+    <path d="M36 41.6 C38.6 39.6 42.6 40 44.6 42.4 C42 44.8 38 44.6 36 41.6 Z" fill="#2F7D4F"/>
+    <path d="M19.4 47.4 C21.4 46.4 24 47 25 48.8 C23 50 20.6 49.4 19.4 47.4 Z" fill="#D9C08A"/>
+  </g>
+  <!-- rim and wet paint -->
+  <ellipse cx="32" cy="29" rx="14" ry="5" fill="#7B828C" stroke="#4A4F57" stroke-width="1.75"/>
+  <ellipse cx="32" cy="29.4" rx="11.4" ry="3.7" fill="#2F7D4F"/>
+  <path d="M22.6 28.6 C26 26.6 33 26 38 27" fill="none" stroke="#58B368" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- drip over the rim -->
+  <path d="M24 32.4 C24 36 23.4 39 25.4 39.6 C27.6 39.6 27.4 36 27.6 33.4 Z" fill="#2F7D4F" stroke="#1F4D33" stroke-width="0.9" stroke-linejoin="round"/>
+  <!-- brush resting in the pot -->
+  <path d="M35 29 L49 12" fill="none" stroke="#3B2A1E" stroke-width="4.6" stroke-linecap="round"/>
+  <path d="M35 29 L49 12" fill="none" stroke="#9C7350" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Fruit crate</title>
+  <ellipse cx="32" cy="56" rx="24" ry="6" fill="#12181B" fill-opacity="0.25"/>
+  <!-- inside of the open crate -->
+  <path d="M32 22 L54 33 L32 44 L10 33 Z" fill="#3B2A1E" stroke="#3B2A1E" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- figs and berries heaped inside -->
+  <g id="fruit-crate-fruit" stroke="#3B2A1E" stroke-width="1.1">
+    <circle cx="22" cy="30" r="5" fill="#C8324B"/>
+    <circle cx="42" cy="30" r="4.6" fill="#E4572E"/>
+    <path d="M32 15 C36.6 19 39 23 39 26.6 C39 30.6 36 33 32 33 C28 33 25 30.6 25 26.6 C25 23 27.4 19 32 15 Z" fill="#1B2440"/>
+    <path d="M32 15 C36.6 19 39 23 39 26.6 C39 30.6 36 33 32 33 C28 33 25 30.6 25 26.6 C25 23 27.4 19 32 15 Z" fill="#C8324B" fill-opacity="0.45" stroke="none"/>
+    <circle cx="27" cy="36" r="4.4" fill="#E4572E"/>
+    <circle cx="37.6" cy="36.4" r="4.6" fill="#C8324B"/>
+    <path d="M45 27 C48.6 30 50 33 50 35.4 C50 38.4 47.8 40 45 40 C42.2 40 40 38.4 40 35.4 C40 33 41.4 30 45 27 Z" fill="#1B2440"/>
+    <path d="M45 27 C48.6 30 50 33 50 35.4 C50 38.4 47.8 40 45 40 C42.2 40 40 38.4 40 35.4 C40 33 41.4 30 45 27 Z" fill="#C8324B" fill-opacity="0.45" stroke="none"/>
+    <circle cx="18" cy="35.6" r="3.6" fill="#C8324B"/>
+    <circle cx="32" cy="39.6" r="3.4" fill="#E4572E"/>
+  </g>
+  <g fill="#F4EFE3" fill-opacity="0.8">
+    <circle cx="20.4" cy="28.4" r="1.2"/>
+    <circle cx="40.6" cy="28.4" r="1.1"/>
+    <circle cx="25.6" cy="34.6" r="1"/>
+    <circle cx="36" cy="34.8" r="1.1"/>
+    <circle cx="29.4" cy="22.6" r="1.2"/>
+    <circle cx="43.2" cy="32.2" r="0.9"/>
+  </g>
+  <!-- leaf -->
+  <path d="M32 16 C27 10 20 10 15 13.6 C19 19 26 20 32 16 Z" fill="#58B368" stroke="#2F7D4F" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M31 16 C26 14 21 13.6 17 14" fill="none" stroke="#2F7D4F" stroke-width="0.9" stroke-linecap="round"/>
+  <!-- crate faces: left lit, right in shadow -->
+  <path d="M10 33 L32 44 L32 56 L10 45 Z" fill="#9C7350" stroke="#3B2A1E" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M54 33 L32 44 L32 56 L54 45 Z" fill="#6B4A32" stroke="#3B2A1E" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M10 37 L32 48 L54 37 M10 41 L32 52 L54 41" fill="none" stroke="#3B2A1E" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M17 36.5 L17 48.5 M25 40.5 L25 52.5 M39 40.5 L39 52.5 M47 36.5 L47 48.5" fill="none" stroke="#3B2A1E" stroke-opacity="0.6" stroke-width="1"/>
+  <path d="M11 34.6 L31 44.6" fill="none" stroke="#D9C08A" stroke-opacity="0.8" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

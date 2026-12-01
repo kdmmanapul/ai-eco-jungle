@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 120" width="480" height="120">
+  <title>EcoFight logo</title>
+  <!-- the mark (same drawing as logo-mark.svg), scaled into a 112px square -->
+  <g id="logo-mark" transform="translate(4 4) scale(0.875)">
+    <polygon points="14,97 64,122 64,127 14,102" fill="#6B4A32"/>
+    <polygon points="114,97 64,122 64,127 114,102" fill="#3B2A1E"/>
+    <polygon points="64,72 114,97 64,122 14,97" fill="#58B368"/>
+    <polygon points="64,72 114,97 64,122 14,97" fill="none" stroke="#8FD694" stroke-opacity=".6" stroke-width="1.5" stroke-linejoin="round"/>
+    <ellipse cx="66" cy="98" rx="30" ry="11" fill="#12181B" fill-opacity=".25"/>
+    <path d="M57 60 C58 80 56 88 46 99 L59 96 L64 102 L69 96 L82 99 C72 88 70 80 71 60 Z" fill="#6B4A32" stroke="#3B2A1E" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M65 60 L71 60 C70 80 72 88 82 99 L69 96 L66 99 C67 86 65 74 65 60 Z" fill="#3B2A1E" fill-opacity=".55"/>
+    <path d="M14 44 C8 28 22 14 38 16 C44 4 68 0 80 10 C98 6 118 22 112 40 C120 52 108 68 92 64 C84 72 64 72 58 64 C44 72 22 66 14 44 Z" fill="#2F7D4F" stroke="#1F4D33" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M112 40 C120 52 108 68 92 64 C84 72 64 72 58 64 C44 72 22 66 14 44 C24 58 44 60 56 54 C66 62 84 60 90 52 C100 54 110 48 112 40 Z" fill="#1F4D33"/>
+    <path d="M19 37 C17 27 27 19 40 21 C46 10 64 6 76 12 C62 12 52 16 46 26 C36 24 26 28 19 37 Z" fill="#58B368"/>
+    <ellipse cx="52" cy="13" rx="9" ry="3" fill="#8FD694" transform="rotate(-14 52 13)"/>
+    <path d="M34 39 C46 21 82 21 94 39 C82 56 46 56 34 39 Z" fill="#F5B841" stroke="#0F2A1D" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M38 37.5 C48 25 80 25 90 37.5 C78 30.5 50 30.5 38 37.5 Z" fill="#E4572E" fill-opacity=".45"/>
+    <ellipse cx="64" cy="39" rx="5.5" ry="13" fill="#12181B"/>
+    <circle cx="57" cy="32.5" r="3.2" fill="#F4EFE3"/>
+  </g>
+  <!-- wordmark: "Eco" in bone, "Fight" in amber; transparent background, made for canopy-900 -->
+  <text id="logo-wordmark" x="130" y="82" font-family="'Arial Black', 'Segoe UI Black', Impact, system-ui, sans-serif" font-weight="900" font-size="64" letter-spacing="-1" fill="#F4EFE3">Eco<tspan fill="#F5B841">Fight</tspan></text>
+  <!-- claw slash under the wordmark -->
+  <g id="logo-claws" stroke="#E4572E" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M132 108 L400 102"/>
+    <path d="M412 102 L438 101"/>
+  </g>
+</svg>

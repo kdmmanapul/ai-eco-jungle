@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Ant colony</title>
+  <ellipse cx="32" cy="56" rx="24" ry="5" fill="#12181B" fill-opacity="0.25"/>
+  <!-- earth mound -->
+  <path d="M9 54 C13 41 23 30 32 30 C41 30 50 41 54 54 C46 58.5 18 58.5 9 54 Z" fill="#6B4A32" stroke="#3B2A1E" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M11 53 C15 42 24 32 31 31.4 C25 38 22 47 22 56 C17 55.6 13.6 54.6 11 53 Z" fill="#9C7350" fill-opacity="0.8"/>
+  <path d="M40 34.6 C46 40 50 47 52.6 53.6 C48 55.8 43 56.6 38 57 C41 50 41.6 42 40 34.6 Z" fill="#3B2A1E" fill-opacity="0.35"/>
+  <!-- entrance -->
+  <ellipse cx="32" cy="33.4" rx="4.6" ry="2.2" fill="#3B2A1E"/>
+  <path d="M27.6 33 C29 30.6 35 30.6 36.4 33" fill="none" stroke="#9C7350" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- loose grains -->
+  <g fill="#9C7350">
+    <circle cx="18" cy="48" r="1.1"/>
+    <circle cx="27" cy="42" r="1"/>
+    <circle cx="24" cy="52" r="0.9"/>
+    <circle cx="35" cy="52.6" r="1"/>
+    <circle cx="7" cy="57" r="1.1"/>
+    <circle cx="13" cy="58.6" r="0.9"/>
+  </g>
+  <!-- worn trail -->
+  <path d="M34 36 C40 40 43 47 47 52 C50 55.4 54 57.6 58 59" fill="none" stroke="#3B2A1E" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="1.5 2.5" stroke-linecap="round"/>
+  <!-- ants walking the trail, some carrying leaf pieces -->
+  <g id="ant-colony-ants" fill="#12181B" stroke="#12181B" stroke-width="0.6" stroke-linecap="round">
+    <path d="M36.3 39.7 L38.7 37.3" fill="none"/>
+    <circle cx="36.2" cy="37.2" r="1.4"/>
+    <circle cx="37.5" cy="38.5" r="0.9"/>
+    <circle cx="38.7" cy="39.7" r="1.1"/>
+    <path d="M42.1 47.5 L44.9 45.5" fill="none"/>
+    <circle cx="42.4" cy="45" r="1.4"/>
+    <circle cx="43.5" cy="46.5" r="0.9"/>
+    <circle cx="44.5" cy="47.9" r="1.1"/>
+    <path d="M48.3 54.8 L50.7 52.4" fill="none"/>
+    <circle cx="48.2" cy="52.3" r="1.4"/>
+    <circle cx="49.5" cy="53.6" r="0.9"/>
+    <circle cx="50.7" cy="54.8" r="1.1"/>
+    <path d="M55.9 59.9 L57.3 56.9" fill="none"/>
+    <circle cx="54.9" cy="57.6" r="1.4"/>
+    <circle cx="56.6" cy="58.4" r="0.9"/>
+    <circle cx="58.1" cy="59.1" r="1.1"/>
+    <path d="M20.6 43 L18.2 40.6" fill="none"/>
+    <circle cx="18.1" cy="43.1" r="1.4"/>
+    <circle cx="19.4" cy="41.8" r="0.9"/>
+    <circle cx="20.6" cy="40.6" r="1.1"/>
+    <path d="M27.4 37.4 L25.4 34.6" fill="none"/>
+    <circle cx="24.9" cy="37.1" r="1.4"/>
+    <circle cx="26.4" cy="36" r="0.9"/>
+    <circle cx="27.8" cy="35" r="1.1"/>
+  </g>
+  <!-- leaf pieces -->
+  <path d="M43 45.4 L46.2 40 L49.4 44.6 L46.4 47 Z" fill="#58B368" stroke="#2F7D4F" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M49.4 52.4 L52.2 47 L55.6 50.8 L52.8 53.6 Z" fill="#8FD694" stroke="#2F7D4F" stroke-width="0.8" stroke-linejoin="round"/>
+  <path d="M18.4 41.4 L18.6 36.4 L22.6 38.4 Z" fill="#58B368" stroke="#2F7D4F" stroke-width="0.8" stroke-linejoin="round"/>
+</svg>

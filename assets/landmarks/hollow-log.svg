@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 288" width="256" height="288">
+  <title>Hollow Log</title>
+  <!-- ground shadow at the ground point (128,248) -->
+  <ellipse cx="128" cy="248" rx="100" ry="35" fill="#12181B" fill-opacity=".25"/>
+  <!-- trunk lying along the diagonal, far end up and to the right -->
+  <path d="M30.3 166.5 L166.2 98.6 A62 38 63.4 0 1 221.7 209.5 L85.7 277.5 Z" fill="#6B4A32" stroke="#3B2A1E" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- lit top of the trunk -->
+  <path d="M32.1 170.1 L180.1 96.1 A62 38 63.4 0 1 202.1 105.2 L40.1 186.2 Z" fill="#9C7350" fill-opacity=".6"/>
+  <!-- shadow side: the underside, lower right -->
+  <path d="M61.6 229.2 L231.3 144.3 A62 38 63.4 0 1 221.7 209.5 L85.7 277.5 Z" fill="#3B2A1E" fill-opacity=".45"/>
+  <path d="M75 255.9 L237.8 174.6 A62 38 63.4 0 1 221.7 209.5 L85.7 277.5 Z" fill="#3B2A1E" fill-opacity=".35"/>
+  <!-- bark ridges running the length of the trunk -->
+  <g stroke="#3B2A1E" stroke-opacity=".65" stroke-width="2" stroke-linecap="round" fill="none">
+    <path d="M111.7 141.5 L170.7 112 M143.9 143.3 L195.7 117.3"/>
+    <path d="M77.7 194.3 L122.4 171.9 M136.7 164.7 L185 140.6"/>
+    <path d="M111.7 195.2 L165.3 168.3 M177.8 162.1 L219 141.5"/>
+    <path d="M101.8 220.2 L151.9 195.2 M164.4 188.9 L209.2 166.5"/>
+    <path d="M100.9 240.8 L154.6 213.9 M167.1 207.7 L208.3 187.1"/>
+    <path d="M98.3 257.8 L143 235.4 M155.5 229.1 L196.6 208.6"/>
+  </g>
+  <!-- splits in the broken far end -->
+  <path d="M206 108 L192 115 L198 118 M226 134 L210 142 M236 166 L222 173 L228 176 M232 192 L220 198" stroke="#3B2A1E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- knot -->
+  <ellipse cx="172" cy="180" rx="8" ry="5.5" fill="#3B2A1E" fill-opacity=".6" transform="rotate(-27 172 180)"/>
+  <ellipse cx="172" cy="180" rx="4" ry="2.5" fill="#3B2A1E" transform="rotate(-27 172 180)"/>
+  <!-- broken branch stub on top -->
+  <path d="M110 138 L101 108 L115 103 L124 132 Z" fill="#6B4A32" stroke="#3B2A1E" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M117 106 L124 132 L118 135 L111 108 Z" fill="#3B2A1E" fill-opacity=".45"/>
+  <ellipse cx="108" cy="105.5" rx="7.5" ry="4" fill="#D9C08A" stroke="#3B2A1E" stroke-width="1.8" transform="rotate(-18 108 105.5)"/>
+  <ellipse cx="108" cy="105.5" rx="3" ry="1.5" fill="#9C7350" transform="rotate(-18 108 105.5)"/>
+  <!-- short snag near the far end, with a sprout -->
+  <path d="M184 104 L190 84 L201 88 L198 110 Z" fill="#6B4A32" stroke="#3B2A1E" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M196 87 L201 88 L198 110 L193 108 Z" fill="#3B2A1E" fill-opacity=".45"/>
+  <path d="M190 84 L193 79 L196 85 L199 81 L201 88 Z" fill="#D9C08A" stroke="#3B2A1E" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M194 92 C200 86 206 80 208 70" stroke="#1F4D33" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+  <path d="M208 70 C202 66 196 68 195 74 C200 76 205 74 208 70 Z M208 70 C214 68 219 72 218 78 C213 79 209 76 208 70 Z" fill="#58B368" stroke="#1F4D33" stroke-width="1.4" stroke-linejoin="round"/>
+  <!-- moss draped over the top -->
+  <path d="M62.5 150.4 L64.7 146 Q76 136 82.6 137 Q92 128 100.5 128.1 Q110 119 118.4 119.1 Q128 110 136.3 110.2 L141.2 111 L145.6 133.4 C147 140 145 143 142.1 144.1 C136 146 130 142 126.9 136.1 C131 146 131 153 127.8 155.7 C122 158 114 154 111.7 145.9 C113 153 111 158 107.2 159.3 C100 161 94 157 92.1 151.3 C94 159 92 165 88.4 166.5 C82 167 76 163 74.2 155.7 C70 156 65 154 62.5 150.4 Z" fill="#7A9A3A" stroke="#4B5D3A" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M66 147 Q76 138 82.6 139 Q92 130 100.5 130 Q110 121 118.4 121 Q128 112 136 112.5 L130 119 L72 149 Z" fill="#8FD694" fill-opacity=".5"/>
+  <path d="M141.2 111 L145.6 133.4 C147 140 145 143 142.1 144.1 C137 145.5 132 143 128.5 139 C134 136 138 126 141.2 111 Z M127.8 155.7 C122 158 114 154 111.7 145.9 C118 150 124 150 129 147 C130 151 129.5 154 127.8 155.7 Z M107.2 159.3 C100 161 94 157 92.1 151.3 C98 155 104 155 109 152 C109.5 155.5 109 158 107.2 159.3 Z" fill="#1F4D33" fill-opacity=".3"/>
+  <!-- fern growing on the trunk -->
+  <g fill="#58B368" stroke="#1F4D33" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M152 116 C140 112 130 102 124 90 C136 94 148 104 154 114 Z"/>
+    <path d="M152 116 C146 104 144 90 146 76 C154 88 158 102 156 115 Z"/>
+    <path d="M153 116 C156 102 164 90 176 82 C174 96 166 108 157 117 Z"/>
+    <path d="M154 117 C162 108 174 104 188 104 C180 114 168 120 156 120 Z"/>
+  </g>
+  <path d="M150 112 C142 108 134 100 128 93 M153 110 C150 100 148 90 147.5 81 M156 112 C160 102 166 94 173 86 M158 116 C166 111 174 108 183 106" stroke="#8FD694" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  <!-- cut end: bark rim, pale wood, growth ring -->
+  <ellipse cx="58" cy="222" rx="62" ry="38" fill="#6B4A32" stroke="#3B2A1E" stroke-width="2.5" transform="rotate(63.4 58 222)"/>
+  <ellipse cx="58" cy="222" rx="56.5" ry="33.5" fill="#D9C08A" stroke="#6B4A32" stroke-width="1.5" transform="rotate(63.4 58 222)"/>
+  <ellipse cx="58" cy="222" rx="51.5" ry="30.5" fill="none" stroke="#9C7350" stroke-width="1.6" transform="rotate(63.4 58 222)"/>
+  <path d="M89.1 252 L94.4 257.1 M75 195.5 L77.9 191 M29.4 186.9 L24.6 180.9 M28.9 227.4 L24 228.2 M57.6 262.5 L57.4 269.4" stroke="#6B4A32" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  <!-- the hollow: big enough to walk into -->
+  <ellipse cx="58" cy="222" rx="46.5" ry="28" fill="#3B2A1E" stroke="#3B2A1E" stroke-width="2" transform="rotate(63.4 58 222)"/>
+  <ellipse cx="64" cy="218" rx="39" ry="22.5" fill="#12181B" fill-opacity=".6" transform="rotate(63.4 64 218)"/>
+  <ellipse cx="69" cy="214" rx="30" ry="16.5" fill="#12181B" fill-opacity=".45" transform="rotate(63.4 69 214)"/>
+  <!-- moss strands hanging in the opening -->
+  <path d="M38 190 v11 M46 183 v17 M55 180 v10" stroke="#7A9A3A" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  <!-- glowing mushrooms on the trunk -->
+  <g fill="#5CE1C6" fill-opacity=".2">
+    <circle cx="52" cy="140" r="17"/><circle cx="182" cy="234" r="15"/>
+  </g>
+  <g fill="#F4EFE3" stroke="#145C73" stroke-width="1.4" stroke-linejoin="round">
+    <path d="M41 150 L40.5 163 H46 L45.5 150 Z"/>
+    <path d="M52 138 L51 158 H58 L57 138 Z"/>
+    <path d="M174 240 L173.5 250 H178.5 L178 240 Z"/>
+    <path d="M187.5 232 L187 243 H193 L192.5 232 Z"/>
+  </g>
+  <g fill="#5CE1C6" stroke="#145C73" stroke-width="1.7" stroke-linejoin="round">
+    <path d="M35 152 C35 141 51 141 51 152 C47 154.5 39 154.5 35 152 Z"/>
+    <path d="M43 140 C43 125 66 125 66 140 C60 143.5 49 143.5 43 140 Z"/>
+    <path d="M168 242 C168 232 184 232 184 242 C180 244.5 172 244.5 168 242 Z"/>
+    <path d="M181 234 C181 222 199 222 199 234 C194.5 237 185.5 237 181 234 Z"/>
+  </g>
+  <g fill="#2396B0" fill-opacity=".45">
+    <path d="M51 152 C47 154.5 39 154.5 35 152 C40 152.5 46 151 48 146 C50 148 51 150 51 152 Z"/>
+    <path d="M66 140 C60 143.5 49 143.5 43 140 C50 141 59 139 62 132 C65 134.5 66 137 66 140 Z"/>
+    <path d="M184 242 C180 244.5 172 244.5 168 242 C173 242.5 179 241 181 236 C183 238 184 240 184 242 Z"/>
+    <path d="M199 234 C194.5 237 185.5 237 181 234 C186.5 234.5 193 233 195.5 227 C198 229 199 231.5 199 234 Z"/>
+  </g>
+  <path d="M38 149 C39 146 41 144.5 43 144.5 M46.5 137 C47.5 132.5 50.5 130 54 130 M171 239 C172 236.5 174 235 176 235 M184 231 C185 227.5 187.5 225.5 190 225.5" stroke="#F4EFE3" stroke-opacity=".85" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+  <!-- grass along the base -->
+  <g stroke="#2F7D4F" stroke-width="2.4" stroke-linecap="round" fill="none">
+    <path d="M100 276 l-2 -9 M106 274 l1 -10 M112 271 l4 -8"/>
+    <path d="M206 222 l-1 -9 M212 220 l3 -9"/>
+    <path d="M16 262 l-3 -9 M22 266 l0 -10"/>
+  </g>
+</svg>

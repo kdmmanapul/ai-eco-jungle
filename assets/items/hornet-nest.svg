@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Hornet nest</title>
+  <ellipse cx="32" cy="56" rx="19" ry="5" fill="#12181B" fill-opacity="0.25"/>
+  <!-- broken twig -->
+  <path d="M24 9 L32 14 L41 8" fill="none" stroke="#3B2A1E" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M24 9 L32 14 L41 8" fill="none" stroke="#6B4A32" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- papery nest -->
+  <path d="M32 13 C43 14 50 27 48 40 C46.4 50 40 56.4 32 56.4 C24 56.4 17.6 50 16 40 C14 27 21 14 32 13 Z" fill="#D9C08A" stroke="#6B4A32" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M41 19 C47 25 49 33 47.4 41 C45.6 49.4 40 55 33 56 C40 48 43.6 33 41 19 Z" fill="#6B4A32" fill-opacity="0.35"/>
+  <!-- scalloped paper stripes -->
+  <path d="M21.6 22 C24.6 25 27.6 25 30 22.6 C32.6 25.4 36 25.4 38.6 22.6 C40 24.4 41.6 25 43.4 24.6" fill="none" stroke="#9C7350" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M17 31 C20 34.4 24 34.4 26.6 31.6 C29.4 34.8 34 34.8 36.8 31.6 C39.6 34.6 44 34.4 47.6 31" fill="none" stroke="#9C7350" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M16.4 40.6 C20 44 24 44 27 41 C30 44.4 35 44.4 38 41 C41 44 45 43.6 47.8 40.6" fill="none" stroke="#9C7350" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M20.4 49.6 C23.4 52 27 51.6 29 49.6 C31.6 52 35.6 52 38 49.6 C40 51.4 42.6 51.4 44.4 49.6" fill="none" stroke="#9C7350" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M19.4 36 C18.6 28 22.6 20 28.6 16" fill="none" stroke="#F4EFE3" stroke-opacity="0.75" stroke-width="2" stroke-linecap="round"/>
+  <!-- entrance -->
+  <ellipse cx="33" cy="46.4" rx="3.8" ry="3.2" fill="#3B2A1E"/>
+  <!-- hornets -->
+  <g id="hornet-nest-hornets">
+    <g transform="translate(52 20) rotate(30)">
+      <ellipse cx="-1.4" cy="-3.2" rx="3.2" ry="1.7" fill="#F4EFE3" fill-opacity="0.9" stroke="#B3B9C2" stroke-width="0.6"/>
+      <path d="M-4.6 0 C-4.6 -3 2 -3 4.4 -1 L7.6 0 L4.4 1 C2 3 -4.6 3 -4.6 0 Z" fill="#F5B841" stroke="#3B2A1E" stroke-width="0.9" stroke-linejoin="round"/>
+      <path d="M-0.6 -2.4 L-0.6 2.4 M1.8 -2.2 L1.8 2.2" stroke="#12181B" stroke-width="1.1"/>
+      <circle cx="-4.4" cy="0" r="1.9" fill="#E4572E" stroke="#3B2A1E" stroke-width="0.8"/>
+    </g>
+    <g transform="translate(11 27) rotate(-150)">
+      <ellipse cx="-1.4" cy="3.2" rx="3.2" ry="1.7" fill="#F4EFE3" fill-opacity="0.9" stroke="#B3B9C2" stroke-width="0.6"/>
+      <path d="M-4.6 0 C-4.6 -3 2 -3 4.4 -1 L7.6 0 L4.4 1 C2 3 -4.6 3 -4.6 0 Z" fill="#F5B841" stroke="#3B2A1E" stroke-width="0.9" stroke-linejoin="round"/>
+      <path d="M-0.6 -2.4 L-0.6 2.4 M1.8 -2.2 L1.8 2.2" stroke="#12181B" stroke-width="1.1"/>
+      <circle cx="-4.4" cy="0" r="1.9" fill="#E4572E" stroke="#3B2A1E" stroke-width="0.8"/>
+    </g>
+    <g transform="translate(51 44) rotate(160)">
+      <ellipse cx="-1.4" cy="3.2" rx="3.2" ry="1.7" fill="#F4EFE3" fill-opacity="0.9" stroke="#B3B9C2" stroke-width="0.6"/>
+      <path d="M-4.6 0 C-4.6 -3 2 -3 4.4 -1 L7.6 0 L4.4 1 C2 3 -4.6 3 -4.6 0 Z" fill="#F5B841" stroke="#3B2A1E" stroke-width="0.9" stroke-linejoin="round"/>
+      <path d="M-0.6 -2.4 L-0.6 2.4 M1.8 -2.2 L1.8 2.2" stroke="#12181B" stroke-width="1.1"/>
+      <circle cx="-4.4" cy="0" r="1.9" fill="#E4572E" stroke="#3B2A1E" stroke-width="0.8"/>
+    </g>
+    <g transform="translate(33 46) rotate(100) scale(0.8)">
+      <path d="M-4.6 0 C-4.6 -3 2 -3 4.4 -1 L7.6 0 L4.4 1 C2 3 -4.6 3 -4.6 0 Z" fill="#F5B841" stroke="#3B2A1E" stroke-width="0.9" stroke-linejoin="round"/>
+      <path d="M-0.6 -2.4 L-0.6 2.4 M1.8 -2.2 L1.8 2.2" stroke="#12181B" stroke-width="1.1"/>
+    </g>
+  </g>
+</svg>

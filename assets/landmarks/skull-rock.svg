@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 288" width="256" height="288">
+  <title>Skull Rock</title>
+  <!-- ground shadow at the ground point (128,248) -->
+  <ellipse cx="128" cy="248" rx="100" ry="35" fill="#12181B" fill-opacity=".25"/>
+  <!-- boulders tucked behind the base -->
+  <ellipse cx="24" cy="236" rx="13" ry="9" fill="#7B828C" stroke="#4A4F57" stroke-width="2"/>
+  <ellipse cx="236" cy="240" rx="11" ry="8" fill="#4A4F57" stroke="#4A4F57" stroke-width="2"/>
+  <!-- skull mass: cranium bulging back to the left, face turned to the right -->
+  <path d="M46 238 C26 222 14 190 16 150 C18 96 56 44 116 38 C172 32 222 66 234 118 C238 138 236 154 230 166 C237 176 234 190 224 198 C226 212 227 228 225 246 L100 254 C98 246 98 238 100 230 C92 234 84 238 76 241 C66 244 54 242 46 238 Z" fill="#B3B9C2" stroke="#4A4F57" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- shadow side: right temple, cheek and jaw -->
+  <path d="M210 74 C228 96 238 136 230 166 C236 178 232 190 224 198 C226 212 226 228 224 246 L206 247 C210 226 212 206 212 186 C220 152 220 110 210 74 Z" fill="#4A4F57" fill-opacity=".45"/>
+  <!-- underside of the cranium, darkest in the hollow beside the jaw -->
+  <path d="M46 238 C26 222 14 190 16 150 C24 188 44 210 72 216 C84 218 94 214 100 208 L100 254 C98 246 98 238 100 230 C92 234 84 238 76 241 C66 244 54 242 46 238 Z" fill="#4A4F57" fill-opacity=".45"/>
+  <path d="M100 208 C96 216 96 224 100 230 C92 234 84 238 76 241 C80 232 86 220 100 208 Z" fill="#4A4F57" fill-opacity=".4"/>
+  <!-- cheekbone ledge under the near eye -->
+  <path d="M56 200 C70 206 86 204 100 194" stroke="#F4EFE3" stroke-opacity=".5" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <!-- weathered facets and strata, so it stays a rock -->
+  <polygon points="150,84 176,80 186,98 160,104" fill="#7B828C" fill-opacity=".28"/>
+  <polygon points="40,160 56,154 62,178 46,184" fill="#F4EFE3" fill-opacity=".3"/>
+  <polygon points="140,196 150,214 136,222 124,210" fill="#7B828C" fill-opacity=".25"/>
+  <path d="M24 176 C34 182 46 186 58 188 M214 196 C218 200 222 202 226 202 M120 96 C132 92 146 92 158 96" stroke="#4A4F57" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  <!-- upper jaw band above the teeth -->
+  <path d="M100 216 C120 208 140 214 154 212 C172 214 200 204 224 198 C226 208 226 218 225 226 L100 232 Z" fill="#7B828C" fill-opacity=".45"/>
+  <!-- lit side: upper left of the dome -->
+  <path d="M28 132 C34 88 70 54 112 46 C86 62 58 92 50 134 C46 152 32 152 28 132 Z" fill="#F4EFE3" fill-opacity=".5"/>
+  <ellipse cx="96" cy="60" rx="20" ry="6" fill="#F4EFE3" fill-opacity=".45" transform="rotate(-24 96 60)"/>
+  <!-- brow ridges catching light -->
+  <path d="M70 132 C76 114 94 106 112 108 M168 124 C174 112 184 107 196 108" stroke="#F4EFE3" stroke-opacity=".6" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <!-- eye caves -->
+  <path d="M74 148 C72 128 88 114 108 116 C126 116 138 128 136 148 C134 166 120 178 102 176 C86 176 76 164 74 148 Z" fill="#4A4F57" stroke="#4A4F57" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M168 146 C166 128 176 114 190 114 C206 114 216 126 214 144 C212 162 202 174 188 174 C176 172 170 162 168 146 Z" fill="#4A4F57" stroke="#4A4F57" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M75 146 C74 128 89 116 107 117 C123 117 133 126 133 142 C132 158 120 170 104 170 C88 170 77 160 75 146 Z" fill="#12181B" fill-opacity=".82"/>
+  <path d="M169 144 C168 128 177 116 189 115.5 C203 115.5 211 125 210 140 C209 156 200 168 189 168 C178 167 171 158 169 144 Z" fill="#12181B" fill-opacity=".82"/>
+  <!-- nose hole -->
+  <path d="M154 176 C146 184 140 196 142 206 C144 212 150 212 154 206 C158 212 164 212 166 206 C168 196 162 184 154 176 Z" fill="#4A4F57" stroke="#4A4F57" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M153.5 179 C147 186 142.5 196 144 204 C146 209 150 208 153.5 202 C156 207 161 208 163 204 C164 196 160 186 153.5 179 Z" fill="#12181B" fill-opacity=".8"/>
+  <!-- dark mouth behind the teeth -->
+  <path d="M100 230 L224 224 L224 250 L100 256 Z" fill="#4A4F57"/>
+  <path d="M100 230 L224 224 L224 250 L100 256 Z" fill="#12181B" fill-opacity=".6"/>
+  <!-- boulder teeth, one missing -->
+  <g fill="#B3B9C2" stroke="#4A4F57" stroke-width="2.25" stroke-linejoin="round">
+    <path d="M100 230 L117 229 L118 252 C118 264 100 265 100 253 Z"/>
+    <path d="M120 229 L137 228 L138 254 C138 266 120 267 120 255 Z"/>
+    <path d="M140 228 L156 227 L157 250 C157 261 141 262 140 252 Z"/>
+    <path d="M178 226 L194 225 L195 250 C195 262 178 263 178 252 Z"/>
+    <path d="M197 225 L212 224 L213 247 C213 258 198 259 197 249 Z"/>
+    <path d="M214 224 L225 223 L226 243 C226 253 215 254 214 245 Z"/>
+  </g>
+  <!-- tooth shading: right sides dark, upper left lit -->
+  <g fill="#4A4F57" fill-opacity=".4">
+    <path d="M112 230 L117 229 L118 252 C118 258 114 262 109 262 C113 256 112 244 112 230 Z"/>
+    <path d="M132 229 L137 228 L138 254 C138 260 134 264 129 264 C133 258 132 244 132 229 Z"/>
+    <path d="M151 228 L156 227 L157 250 C157 256 153 259 149 259.5 C152 254 151 242 151 228 Z"/>
+    <path d="M189 226 L194 225 L195 250 C195 256 191 260 186 260 C190 255 189 242 189 226 Z"/>
+    <path d="M197 225 L212 224 L213 247 C213 258 198 259 197 249 Z"/>
+    <path d="M214 224 L225 223 L226 243 C226 253 215 254 214 245 Z"/>
+  </g>
+  <path d="M104 234 v12 M124 233 v13 M144 232 v11 M182 230 v12" stroke="#F4EFE3" stroke-opacity=".7" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <!-- gum line -->
+  <path d="M98 231 C120 226 190 226 226 222" stroke="#4A4F57" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <!-- cracks -->
+  <g stroke="#4A4F57" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M146 62 l-5 12 l7 9 l-3 12 l5 8"/>
+    <path d="M38 112 l10 5 l2 10 l8 4"/>
+    <path d="M222 176 l-8 4 l-2 8"/>
+    <path d="M196 206 l5 6 l-2 7" stroke-opacity=".7"/>
+  </g>
+  <!-- moss on the crown -->
+  <path d="M50 74 C66 48 96 36 122 34 C150 32 180 42 198 58 C192 66 184 60 178 64 C174 72 164 68 160 62 C152 68 142 68 138 60 C130 68 118 66 114 60 C106 68 94 68 90 64 C82 74 72 72 68 70 C62 80 52 80 50 74 Z" fill="#7A9A3A" stroke="#4B5D3A" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M58 68 C72 50 96 40 120 38 C100 44 80 54 68 68 C64 70 60 70 58 68 Z" fill="#8FD694" fill-opacity=".5"/>
+  <path d="M150 38 C170 40 186 48 196 58 C190 62 184 58 178 62 C174 68 166 66 162 60 C160 50 156 44 150 38 Z" fill="#1F4D33" fill-opacity=".3"/>
+  <path d="M84 42 l-2 -9 M90 40 l1 -10 M96 38 l4 -8 M134 33 l-1 -9 M140 33 l3 -8" stroke="#58B368" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  <!-- vine hanging over the far eye -->
+  <path d="M184 58 C191 80 182 100 188 122 C192 140 184 158 190 178 C192 186 189 192 190 198" stroke="#1F4D33" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M184 58 C191 80 182 100 188 122 C192 140 184 158 190 178 C192 186 189 192 190 198" stroke="#2F7D4F" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <path d="M202 62 C207 78 200 90 204 106" stroke="#1F4D33" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="M202 62 C207 78 200 90 204 106" stroke="#2F7D4F" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <g fill="#58B368" stroke="#1F4D33" stroke-width="1.3">
+    <ellipse cx="180" cy="84" rx="6" ry="3.2" transform="rotate(-30 180 84)"/>
+    <ellipse cx="193" cy="104" rx="6" ry="3.2" transform="rotate(28 193 104)"/>
+    <ellipse cx="182" cy="130" rx="6.5" ry="3.4" transform="rotate(-28 182 130)"/>
+    <ellipse cx="195" cy="150" rx="6.5" ry="3.4" transform="rotate(30 195 150)"/>
+    <ellipse cx="184" cy="172" rx="6" ry="3.2" transform="rotate(-26 184 172)"/>
+    <ellipse cx="194" cy="196" rx="5.5" ry="3" transform="rotate(34 194 196)"/>
+    <ellipse cx="209" cy="88" rx="5" ry="2.8" transform="rotate(30 209 88)"/>
+    <ellipse cx="200" cy="108" rx="5" ry="2.8" transform="rotate(-30 200 108)"/>
+  </g>
+  <!-- lichen in the hollows -->
+  <ellipse cx="62" cy="214" rx="8" ry="4" fill="#7A9A3A" fill-opacity=".7" transform="rotate(14 62 214)"/>
+  <ellipse cx="46" cy="204" rx="4" ry="2.4" fill="#7A9A3A" fill-opacity=".6"/>
+  <ellipse cx="216" cy="214" rx="5" ry="3" fill="#7A9A3A" fill-opacity=".55"/>
+  <!-- boulders and a fallen tooth in front of the base -->
+  <path d="M22 250 C20 240 30 232 42 233 C54 232 62 240 60 249 C58 257 26 258 22 250 Z" fill="#7B828C" stroke="#4A4F57" stroke-width="2.25" stroke-linejoin="round"/>
+  <path d="M60 249 C58 257 26 258 22 250 C32 253 48 252 54 243 C58 245 60 247 60 249 Z" fill="#4A4F57" fill-opacity=".45"/>
+  <path d="M27 242 C30 237 36 235.5 42 236" stroke="#F4EFE3" stroke-opacity=".6" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  <ellipse cx="78" cy="259" rx="10" ry="6.5" fill="#B3B9C2" stroke="#4A4F57" stroke-width="2"/>
+  <ellipse cx="75.5" cy="257" rx="4" ry="2" fill="#F4EFE3" fill-opacity=".6"/>
+  <g stroke="#2F7D4F" stroke-width="2.4" stroke-linecap="round" fill="none">
+    <path d="M58 258 l-4 -10 M64 260 l0 -11 M70 258 l4 -9"/>
+    <path d="M160 264 l-3 -8 M166 266 l1 -10 M172 264 l4 -8"/>
+    <path d="M232 250 l2 -9 M238 250 l5 -7"/>
+    <path d="M12 246 l-2 -8 M17 249 l1 -9"/>
+  </g>
+</svg>

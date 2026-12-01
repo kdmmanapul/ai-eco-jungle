@@ -1,0 +1,31 @@
+{
+  "name": "EcoFight palette",
+  "source": "documentation/canon.md section 8",
+  "colors": {
+    "canopy-900": "#0F2A1D",
+    "canopy-700": "#1F4D33",
+    "canopy-500": "#2F7D4F",
+    "leaf-400": "#58B368",
+    "leaf-300": "#8FD694",
+    "moss-500": "#7A9A3A",
+    "soil-800": "#3B2A1E",
+    "soil-600": "#6B4A32",
+    "soil-400": "#9C7350",
+    "sand-300": "#D9C08A",
+    "water-700": "#145C73",
+    "water-500": "#2396B0",
+    "water-300": "#7FD1DE",
+    "rock-700": "#4A4F57",
+    "rock-500": "#7B828C",
+    "rock-300": "#B3B9C2",
+    "swamp-600": "#4B5D3A",
+    "swamp-400": "#76875A",
+    "ember-500": "#E4572E",
+    "amber-400": "#F5B841",
+    "glow-400": "#5CE1C6",
+    "crimson-500": "#C8324B",
+    "bone-100": "#F4EFE3",
+    "ink-900": "#12181B",
+    "night-800": "#1B2440"
+  }
+}

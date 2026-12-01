@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Bee swarm</title>
+  <ellipse cx="32" cy="56" rx="17" ry="4.5" fill="#12181B" fill-opacity="0.25"/>
+  <!-- small hive -->
+  <path d="M20 55 C17.6 45 21 34 31 32 C41 34 45.4 45 43.6 55 C37 57.4 26 57.4 20 55 Z" fill="#F5B841" stroke="#6B4A32" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M21.4 53 C20 45 23 36.6 30.6 33.6 C27.4 39 26.4 48 27.6 56.4 C25 56 23 55.4 21.4 54.6 Z" fill="#F4EFE3" fill-opacity="0.45"/>
+  <path d="M38 37.6 C42 42 43.6 49 42.6 54.6 C40.6 55.6 38 56.2 35.6 56.6 C38 50 38.8 43.6 38 37.6 Z" fill="#6B4A32" fill-opacity="0.35"/>
+  <path d="M22.6 38.6 C28 41.4 35 41.4 40.4 38.6 M20 44.6 C27 48 37 48 43.4 44.6 M19.6 50.6 C27 54 37 54 43.8 50.6" fill="none" stroke="#9C7350" stroke-width="1.4" stroke-linecap="round"/>
+  <ellipse cx="33" cy="50.4" rx="3" ry="3.4" fill="#3B2A1E"/>
+  <!-- flight wisps -->
+  <path d="M8 31 C10 27 14 26 16 28 M49 40 C52 37 55 38 55 41 M26 17 C29 20 33 19 34 16" fill="none" stroke="#B3B9C2" stroke-width="1" stroke-linecap="round" stroke-dasharray="1.5 2"/>
+  <!-- loose cloud of bees -->
+  <g id="bee-swarm-bees">
+    <g transform="translate(13 22) rotate(-15)">
+      <ellipse cx="-1" cy="-3" rx="2.8" ry="1.8" fill="#F4EFE3" fill-opacity="0.9" stroke="#B3B9C2" stroke-width="0.6"/>
+      <ellipse cx="0" cy="0" rx="3.6" ry="2.5" fill="#F5B841" stroke="#3B2A1E" stroke-width="0.9"/>
+      <path d="M-0.8 -2.3 L-0.8 2.3 M1.4 -2 L1.4 2" stroke="#12181B" stroke-width="1.1"/>
+    </g>
+    <g transform="translate(24 10) rotate(10)">
+      <ellipse cx="-1" cy="-3" rx="2.8" ry="1.8" fill="#F4EFE3" fill-opacity="0.9" stroke="#B3B9C2" stroke-width="0.6"/>
+      <ellipse cx="0" cy="0" rx="3.6" ry="2.5" fill="#F5B841" stroke="#3B2A1E" stroke-width="0.9"/>
+      <path d="M-0.8 -2.3 L-0.8 2.3 M1.4 -2 L1.4 2" stroke="#12181B" stroke-width="1.1"/>
+    </g>
+    <g transform="translate(40 13) rotate(25)">
+      <ellipse cx="-1" cy="-3" rx="2.8" ry="1.8" fill="#F4EFE3" fill-opacity="0.9" stroke="#B3B9C2" stroke-width="0.6"/>
+      <ellipse cx="0" cy="0" rx="3.6" ry="2.5" fill="#F5B841" stroke="#3B2A1E" stroke-width="0.9"/>
+      <path d="M-0.8 -2.3 L-0.8 2.3 M1.4 -2 L1.4 2" stroke="#12181B" stroke-width="1.1"/>
+    </g>
+    <g transform="translate(52 25) rotate(40)">
+      <ellipse cx="-1" cy="-3" rx="2.8" ry="1.8" fill="#F4EFE3" fill-opacity="0.9" stroke="#B3B9C2" stroke-width="0.6"/>
+      <ellipse cx="0" cy="0" rx="3.6" ry="2.5" fill="#F5B841" stroke="#3B2A1E" stroke-width="0.9"/>
+      <path d="M-0.8 -2.3 L-0.8 2.3 M1.4 -2 L1.4 2" stroke="#12181B" stroke-width="1.1"/>
+    </g>
+    <g transform="translate(34 24) rotate(-5) scale(0.85)">
+      <ellipse cx="-1" cy="-3" rx="2.8" ry="1.8" fill="#F4EFE3" fill-opacity="0.9" stroke="#B3B9C2" stroke-width="0.6"/>
+      <ellipse cx="0" cy="0" rx="3.6" ry="2.5" fill="#F5B841" stroke="#3B2A1E" stroke-width="0.9"/>
+      <path d="M-0.8 -2.3 L-0.8 2.3 M1.4 -2 L1.4 2" stroke="#12181B" stroke-width="1.1"/>
+    </g>
+    <g transform="translate(9 40) rotate(20) scale(0.85)">
+      <ellipse cx="-1" cy="-3" rx="2.8" ry="1.8" fill="#F4EFE3" fill-opacity="0.9" stroke="#B3B9C2" stroke-width="0.6"/>
+      <ellipse cx="0" cy="0" rx="3.6" ry="2.5" fill="#F5B841" stroke="#3B2A1E" stroke-width="0.9"/>
+      <path d="M-0.8 -2.3 L-0.8 2.3 M1.4 -2 L1.4 2" stroke="#12181B" stroke-width="1.1"/>
+    </g>
+    <g transform="translate(54 45) rotate(-20) scale(0.85)">
+      <ellipse cx="-1" cy="-3" rx="2.8" ry="1.8" fill="#F4EFE3" fill-opacity="0.9" stroke="#B3B9C2" stroke-width="0.6"/>
+      <ellipse cx="0" cy="0" rx="3.6" ry="2.5" fill="#F5B841" stroke="#3B2A1E" stroke-width="0.9"/>
+      <path d="M-0.8 -2.3 L-0.8 2.3 M1.4 -2 L1.4 2" stroke="#12181B" stroke-width="1.1"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <title>Jaguar, eating</title>
+  <ellipse cx="48" cy="84" rx="34" ry="7" fill="#12181B" fill-opacity="0.25"/>
+  <!-- tail -->
+  <path d="M21 60 C11 60 5 52 9 44 C11 40 16 40 17 44" fill="none" stroke="#6B4A32" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M21 60 C11 60 5 52 9 44 C11 40 16 40 17 44" fill="none" stroke="#F5B841" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M14 41.4 C16 41.4 17 42.6 17 44" fill="none" stroke="#3B2A1E" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- far legs: rear as standing, front folded with the paw forward -->
+  <path d="M34 66 L33 80 C33 83 40 83 40 80 L41 66 Z" fill="#9C7350" stroke="#6B4A32" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M61 70 L67 79.5 C70 79.5 78 80 78 82 C78 84.3 68 84.3 64.5 83.5 L57 72 Z" fill="#9C7350" stroke="#6B4A32" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- body: rump up, chest dropped -->
+  <path d="M17 58 C18 47 33 45 46 49 C57 52 67 55.5 71 61.5 C74 69 68 76.5 58 77.5 C44 80 28 78.5 21 72 C17 68 16.5 62 17 58 Z" fill="#F5B841" stroke="#6B4A32" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M20 54 C26 48.5 37 47.5 50 51.5 C39 51 28 53 22 58 Z" fill="#D9C08A" fill-opacity="0.75"/>
+  <path d="M22 72.5 C33 78 50 78.5 62 75 C54 80.5 31 79.5 22 72.5 Z" fill="#6B4A32" fill-opacity="0.3"/>
+  <!-- near legs: rear as standing, front folded with the paw forward -->
+  <path d="M18 62 C18 54 30 54 32 62 C33 68 30 72 29 80 C29 83.5 21 83.5 21 80 C21 74 18 68 18 62 Z" fill="#F5B841" stroke="#6B4A32" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M51 70 C51 66 61 66 62 71 L62.5 77 C66 77.5 72 78.5 73 81 C73.5 84 62 84.5 55.5 84 C52.5 82 51 75 51 70 Z" fill="#F5B841" stroke="#6B4A32" stroke-width="1.75" stroke-linejoin="round"/>
+  <!-- rosettes -->
+  <g id="jaguar-eat-spots" fill="#D9C08A" fill-opacity="0.5" stroke="#3B2A1E" stroke-width="1.3">
+    <circle cx="25" cy="61" r="2.3"/>
+    <circle cx="36" cy="53.5" r="2.3"/>
+    <circle cx="44" cy="59.5" r="2.4"/>
+    <circle cx="52" cy="56.5" r="2.2"/>
+    <circle cx="38" cy="66" r="2.3"/>
+    <circle cx="47" cy="69.5" r="2.1"/>
+    <circle cx="61" cy="61" r="2"/>
+    <circle cx="56.5" cy="71" r="2"/>
+  </g>
+  <g fill="#3B2A1E">
+    <circle cx="25" cy="69" r="1.1"/>
+    <circle cx="24" cy="75" r="1.1"/>
+    <circle cx="56" cy="76.5" r="1.1"/>
+    <circle cx="61" cy="81" r="1.1"/>
+    <circle cx="30" cy="56" r="1"/>
+    <circle cx="58" cy="56" r="0.9"/>
+  </g>
+  <!-- head, down and forward, jaws open -->
+  <g transform="translate(2 7) rotate(16 74 57)">
+    <path d="M66 51 C64 45 69 43 71 48 Z" fill="#F5B841" stroke="#6B4A32" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M76 48 C77 42 83 43 82 49 Z" fill="#F5B841" stroke="#6B4A32" stroke-width="1.5" stroke-linejoin="round"/>
+    <ellipse cx="74" cy="57" rx="10.5" ry="9.5" fill="#F5B841" stroke="#6B4A32" stroke-width="1.75"/>
+    <path d="M65 54 C67 49 73 48 78 49 C72 50 68 52 66 57 Z" fill="#D9C08A" fill-opacity="0.75"/>
+    <!-- open mouth, tongue, lower jaw -->
+    <path d="M74.5 63 L84.8 63 L84.6 69 C82.5 72.6 76.6 72.6 74.6 69 Z" fill="#3B2A1E"/>
+    <ellipse cx="79.6" cy="69.6" rx="3" ry="1.5" fill="#C8324B" fill-opacity="0.85"/>
+    <path d="M73.6 67 C73.8 73 79 75.4 84 72.6 C86 71.2 86.2 68.6 85.6 66.6 L84.4 68.6 C82.4 71.8 77 71.8 75.2 68 Z" fill="#D9C08A" stroke="#6B4A32" stroke-width="1.2" stroke-linejoin="round"/>
+    <ellipse cx="79" cy="61.5" rx="6" ry="4.3" fill="#D9C08A"/>
+    <!-- teeth -->
+    <path d="M75.4 64.6 L76.6 68.6 L78 65.4 Z" fill="#F4EFE3"/>
+    <path d="M81 65.6 L82.4 68.8 L83.6 64.8 Z" fill="#F4EFE3"/>
+    <path d="M77.8 70.6 L78.5 68.9 L79.3 70.8 Z" fill="#F4EFE3"/>
+    <path d="M80.4 70.8 L81.1 69 L81.9 70.6 Z" fill="#F4EFE3"/>
+    <path d="M81 58.5 L85 59 L83 61.5 Z" fill="#3B2A1E"/>
+    <circle cx="72.5" cy="55" r="1.9" fill="#E4572E"/>
+    <circle cx="80" cy="54.5" r="1.8" fill="#E4572E"/>
+    <circle cx="73" cy="55.2" r="0.9" fill="#12181B"/>
+    <circle cx="80.4" cy="54.7" r="0.9" fill="#12181B"/>
+    <circle cx="69" cy="61" r="0.9" fill="#3B2A1E"/>
+    <circle cx="67" cy="57" r="0.8" fill="#3B2A1E"/>
+  </g>
+</svg>

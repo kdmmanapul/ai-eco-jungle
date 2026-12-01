@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>First aid kit</title>
+  <ellipse cx="32" cy="56" rx="24" ry="6" fill="#12181B" fill-opacity="0.25"/>
+  <!-- case: right face (darkest), left face (mid), top (lightest) -->
+  <path d="M54 29 L32 40 L32 56 L54 45 Z" fill="#F4EFE3" stroke="#9C7350" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M54 29 L32 40 L32 56 L54 45 Z" fill="#9C7350" fill-opacity="0.5"/>
+  <path d="M10 29 L32 40 L32 56 L10 45 Z" fill="#F4EFE3" stroke="#9C7350" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M10 29 L32 40 L32 56 L10 45 Z" fill="#D9C08A" fill-opacity="0.35"/>
+  <path d="M32 18 L54 29 L32 40 L10 29 Z" fill="#F4EFE3" stroke="#9C7350" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- lid seam -->
+  <path d="M10 33.5 L32 44.5 L54 33.5" fill="none" stroke="#9C7350" stroke-width="1.1" stroke-linejoin="round"/>
+  <!-- cross on the lit face -->
+  <path d="M14.4 38.3 L27.6 44.9 L27.6 48.7 L14.4 42.1 Z" fill="#C8324B"/>
+  <path d="M18.8 36.6 L23.2 38.8 L23.2 50.4 L18.8 48.2 Z" fill="#C8324B"/>
+  <!-- cross on top -->
+  <path d="M24.3 30.65 L35.3 25.15 L39.7 27.35 L28.7 32.85 Z" fill="#C8324B"/>
+  <path d="M24.3 27.35 L28.7 25.15 L39.7 30.65 L35.3 32.85 Z" fill="#C8324B"/>
+  <!-- clasp -->
+  <path d="M40.8 38.6 L45.2 36.4 L45.2 40.6 L40.8 42.8 Z" fill="#F5B841" stroke="#6B4A32" stroke-width="0.9" stroke-linejoin="round"/>
+</svg>

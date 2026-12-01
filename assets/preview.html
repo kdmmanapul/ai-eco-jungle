@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcoFight art preview</title>
+<style>
+  :root {
+    --canopy-900: #0F2A1D; --canopy-700: #1F4D33; --canopy-500: #2F7D4F;
+    --leaf-400: #58B368; --leaf-300: #8FD694; --sand-300: #D9C08A;
+    --soil-400: #9C7350; --rock-700: #4A4F57; --rock-500: #7B828C; --rock-300: #B3B9C2;
+    --ember-500: #E4572E; --amber-400: #F5B841; --crimson-500: #C8324B;
+    --bone-100: #F4EFE3; --ink-900: #12181B; --night-800: #1B2440;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--ink-900); }
+  body {
+    margin: 0; color: var(--bone-100); background: var(--ink-900);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  header {
+    background: var(--canopy-900); padding: 20px 16px 16px;
+    border-bottom: 2px solid var(--canopy-700);
+  }
+  header .inner, main { max-width: 1120px; margin: 0 auto; }
+  header img { display: block; width: 480px; max-width: 100%; height: auto; }
+  header p { margin: 8px 0 0; color: var(--leaf-300); max-width: 70ch; }
+  main { padding: 0 16px 64px; }
+  h2 { margin: 40px 0 4px; font-size: 22px; color: var(--amber-400); }
+  h3 { margin: 28px 0 10px; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--leaf-300); }
+  h3 small { text-transform: none; letter-spacing: 0; color: var(--rock-300); font-weight: 400; margin-left: 8px; }
+  p.note { margin: 0 0 14px; color: var(--rock-300); max-width: 80ch; }
+  code { font: 13px/1.4 ui-monospace, Consolas, "Cascadia Mono", monospace; }
+
+  .bar {
+    position: sticky; top: 0; z-index: 5000; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center;
+    background: var(--ink-900); border-bottom: 1px solid var(--rock-700); padding: 10px 0; margin-top: 12px;
+  }
+  .bar label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; min-height: 28px; }
+  .bar input { width: 18px; height: 18px; accent-color: var(--amber-400); }
+  #status { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--rock-300); }
+  #status.bad { color: var(--ember-500); font-weight: 600; }
+
+  /* isometric demo scene */
+  #scene-wrap {
+    position: relative; overflow: hidden; border-radius: 10px; border: 1px solid var(--canopy-700);
+    background: radial-gradient(ellipse at 50% 60%, var(--canopy-700), var(--canopy-900) 70%);
+  }
+  #scene { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  #scene img { position: absolute; display: block; max-width: none; }
+  #scene img.missing { outline: 2px dashed var(--crimson-500); outline-offset: -2px; background: rgba(200, 50, 75, .25); font-size: 10px; color: var(--bone-100); }
+  #scene .gp { position: absolute; width: 0; height: 0; display: none; z-index: 4000; }
+  body.show-ground #scene .gp { display: block; }
+
+  /* crosshair, shared by scene and catalog */
+  .gp::before, .gp::after { content: ""; position: absolute; background: var(--crimson-500); box-shadow: 0 0 0 1px var(--bone-100); }
+  .gp::before { left: -6px; top: -0.5px; width: 13px; height: 1px; }
+  .gp::after { left: -0.5px; top: -6px; width: 1px; height: 13px; }
+
+  /* catalog */
+  .grid { display: flex; flex-wrap: wrap; gap: 12px; }
+  .card {
+    background: var(--rock-700); border: 1px solid var(--rock-500); border-radius: 8px; padding: 10px;
+    max-width: 100%; display: flex; flex-direction: column; gap: 8px;
+  }
+  .card .swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sw { padding: 10px; border-radius: 6px; line-height: 0; max-width: 100%; }
+  .sw.dark { background: var(--canopy-900); }
+  .sw.light { background: var(--bone-100); }
+  .spr { position: relative; display: inline-block; max-width: 100%; }
+  .spr img { display: block; max-width: 100%; height: auto; }
+  .spr .gp { position: absolute; display: none; }
+  body.show-ground .spr .gp { display: block; }
+  body.show-box .spr img { outline: 1px dashed var(--rock-500); }
+  .card .name { font: 13px/1.3 ui-monospace, Consolas, "Cascadia Mono", monospace; color: var(--bone-100); overflow-wrap: anywhere; }
+  .card .meta { font-size: 12px; color: var(--rock-300); }
+  .card .flag { display: none; align-self: flex-start; background: var(--crimson-500); color: var(--bone-100); font-weight: 700; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; }
+  .card.missing { border: 2px dashed var(--crimson-500); background: rgba(200, 50, 75, .18); }
+  .card.missing .flag { display: inline-block; }
+  .card.missing .spr img { min-width: 48px; min-height: 48px; opacity: .5; }
+
+  /* palette */
+  .pal { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+  .chip { border-radius: 8px; overflow: hidden; border: 1px solid var(--rock-700); background: var(--rock-700); }
+  .chip .col { height: 56px; }
+  .chip .txt { padding: 6px 10px 8px; }
+  .chip .tok { font: 13px/1.3 ui-monospace, Consolas, monospace; }
+  .chip .hex { font: 12px/1.3 ui-monospace, Consolas, monospace; color: var(--amber-400); }
+  .chip .use { font-size: 12px; color: var(--rock-300); }
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <img id="logo" src="brand/logo.svg" width="480" height="120" alt="EcoFight logo (brand/logo.svg is missing)">
+    <p>Art preview. Every sprite below is loaded from this folder with a relative path; nothing comes from the network.</p>
+    <p><a href="world-demo.html" style="color:#F5B841;font-weight:600">Open the large world demo →</a> 1280 × 1280 tiles, pan and zoom, animals moving freely.</p>
+  </div>
+</header>
+<main>
+  <div class="bar">
+    <label><input type="checkbox" id="tg-ground"> Show ground points</label>
+    <label><input type="checkbox" id="tg-box"> Show viewBox outline</label>
+    <span id="status">Loading…</span>
+  </div>
+
+  <h2>Isometric demo scene</h2>
+  <p class="note">An 8 × 8 map. A tile at column c, row r is drawn at x = (c − r) × 64, y = (c + r) × 32, back to front by c + r. Each sprite is placed by putting its canon ground point on the tile's top-diamond centre (64, 32). Positions come from the size table in the script, not from hand tuning.</p>
+  <div id="scene-wrap"><div id="scene"></div></div>
+
+  <h2>Catalog</h2>
+  <p class="note">Each asset at its natural size on a dark (<code>canopy-900</code>) and a light (<code>bone-100</code>) swatch. A card with a dashed red border means the file did not load.</p>
+  <div id="catalog"></div>
+
+  <h2>Palette</h2>
+  <p class="note">Copied from <code>brand/palette.json</code> (canon section 8). Art uses only these values.</p>
+  <div class="pal" id="palette"></div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  // Canon section 8: viewBox size and ground point for each kind of asset.
+  var KIND = {
+    tile:  { w: 128, h: 96,  gx: 64, gy: 32 },
+    tree:  { w: 128, h: 192, gx: 64, gy: 176 },
+    small: { w: 64,  h: 64,  gx: 32, gy: 56 },
+    large: { w: 96,  h: 96,  gx: 48, gy: 84 },
+    ui:    { w: 32,  h: 32 },
+    logo:  { w: 480, h: 120 },
+    mark:  { w: 128, h: 128 },
+    landmark: { w: 256, h: 288, gx: 128, gy: 248 }
+  };
+
+  // Every file the page shows: folder -> [id, kind].
+  var ASSETS = [
+    { folder: 'brand', items: [['logo', 'logo'], ['logo-mark', 'mark']] },
+    { folder: 'tiles', items: [['jungle-floor', 'tile'], ['grass', 'tile'], ['water', 'tile'], ['mud', 'tile'], ['rock', 'tile'], ['swamp', 'tile']] },
+    { folder: 'tiles', title: 'tile variants', items: [['grass-2', 'tile'], ['grass-3', 'tile'], ['jungle-floor-2', 'tile'], ['jungle-floor-3', 'tile'], ['mud-2', 'tile'], ['rock-2', 'tile'], ['swamp-2', 'tile'], ['water-2', 'tile']] },
+    { folder: 'decor', items: [['flowers-amber', 'small'], ['flowers-bone', 'small'], ['flowers-ember', 'small'], ['fern', 'small'], ['tall-grass', 'small'], ['pebbles', 'small'], ['mossy-stone', 'small'], ['fallen-log', 'small'], ['tree-stump', 'small'], ['reeds', 'small'], ['lily-pad', 'small'], ['bones', 'small'], ['termite-mound', 'small'], ['driftwood', 'small']] },
+    { folder: 'landmarks', items: [['old-kapok', 'landmark'], ['skull-rock', 'landmark'], ['sunken-ruins', 'landmark'], ['stone-idol', 'landmark'], ['hollow-log', 'landmark'], ['elder-bones', 'landmark'], ['vine-arch', 'landmark'], ['glow-pool', 'landmark']] },
+    { folder: 'flora', items: [['kapok-tree', 'tree'], ['fig-tree', 'tree'], ['bamboo', 'small'], ['berry-bush', 'small'], ['glowcap', 'small'], ['crimson-cap', 'small']] },
+    { folder: 'fauna', items: [['jaguar', 'large'], ['python', 'large'], ['crocodile', 'large'], ['harpy-eagle', 'large'], ['capybara', 'large'], ['tapir', 'large'], ['monkey', 'large'], ['toucan', 'small'], ['frog', 'small'], ['ant-colony', 'small'], ['bee-swarm', 'small']] },
+    { folder: 'fauna', title: 'creature poses', items: [['jaguar-step', 'large'], ['jaguar-sleep', 'large'], ['jaguar-eat', 'large'], ['python-step', 'large'], ['python-sleep', 'large'], ['python-eat', 'large'], ['crocodile-step', 'large'], ['crocodile-sleep', 'large'], ['crocodile-eat', 'large'], ['capybara-step', 'large'], ['capybara-sleep', 'large'], ['capybara-eat', 'large'], ['tapir-step', 'large'], ['tapir-sleep', 'large'], ['tapir-eat', 'large'], ['monkey-step', 'large'], ['monkey-sleep', 'large'], ['monkey-eat', 'large'], ['frog-step', 'small'], ['frog-sleep', 'small'], ['frog-eat', 'small'], ['harpy-eagle-fly-up', 'large'], ['harpy-eagle-fly-down', 'large'], ['harpy-eagle-sleep', 'large'], ['toucan-fly-up', 'small'], ['toucan-fly-down', 'small'], ['toucan-sleep', 'small']] },
+    { folder: 'items', items: [['first-aid-kit', 'small'], ['water-canteen', 'small'], ['meat-cache', 'small'], ['fruit-crate', 'small'], ['camo-paint', 'small'], ['fertilizer', 'small'], ['rain-totem', 'small'], ['smoke-bomb', 'small'], ['hornet-nest', 'small'], ['drop-crate', 'small']] },
+    { folder: 'ui', items: [['seed-coin', 'ui'], ['health', 'ui'], ['hunger', 'ui'], ['thirst', 'ui'], ['energy', 'ui'], ['fear', 'ui'], ['map-pin', 'ui'], ['crown', 'ui']] }
+  ];
+
+  var PALETTE = [
+    ['canopy-900', '#0F2A1D', 'Deepest green, dark UI background'],
+    ['canopy-700', '#1F4D33', 'Tree shadow side'],
+    ['canopy-500', '#2F7D4F', 'Main foliage'],
+    ['leaf-400', '#58B368', 'Foliage light side, grass'],
+    ['leaf-300', '#8FD694', 'Highlights'],
+    ['moss-500', '#7A9A3A', 'Jungle floor, moss'],
+    ['soil-800', '#3B2A1E', 'Dark earth, trunks in shadow'],
+    ['soil-600', '#6B4A32', 'Earth, trunks'],
+    ['soil-400', '#9C7350', 'Mud light side'],
+    ['sand-300', '#D9C08A', 'Riverbank, fur highlights'],
+    ['water-700', '#145C73', 'Deep water'],
+    ['water-500', '#2396B0', 'Water'],
+    ['water-300', '#7FD1DE', 'Water highlights'],
+    ['rock-700', '#4A4F57', 'Rock shadow'],
+    ['rock-500', '#7B828C', 'Rock'],
+    ['rock-300', '#B3B9C2', 'Rock light side'],
+    ['swamp-600', '#4B5D3A', 'Swamp'],
+    ['swamp-400', '#76875A', 'Swamp light side'],
+    ['ember-500', '#E4572E', 'Danger, predator accents'],
+    ['amber-400', '#F5B841', 'Seeds, highlights, Contender crown'],
+    ['glow-400', '#5CE1C6', 'Glowcap, healing'],
+    ['crimson-500', '#C8324B', 'Toxic, damage'],
+    ['bone-100', '#F4EFE3', 'Light UI, teeth, eyes'],
+    ['ink-900', '#12181B', 'Text, shadows, pupils'],
+    ['night-800', '#1B2440', 'Night overlay']
+  ];
+
+  // Demo map. One letter per tile; row r is a string, column c is the index.
+  var TERRAIN = { j: 'jungle-floor', g: 'grass', w: 'water', m: 'mud', k: 'rock', s: 'swamp' };
+  var MAP = [
+    'jjjmwmgg',
+    'jjmwwmgg',
+    'jjmwmggk',
+    'sjmwmgkk',
+    'ssmwwmgk',
+    'sssmwmgg',
+    'ssjmwwmg',
+    'jsjjmwmg'
+  ];
+  var SIZE = 8;
+  var TILE_W = 128, TILE_HALF_W = 64, TILE_HALF_H = 32;
+
+  // Things standing on tiles: [folder, id, kind, column, row].
+  var OBJECTS = [
+    ['flora', 'kapok-tree', 'tree', 0, 0],
+    ['flora', 'fig-tree', 'tree', 1, 0],
+    ['fauna', 'toucan', 'small', 2, 0],
+    ['fauna', 'tapir', 'large', 6, 0],
+    ['flora', 'bamboo', 'small', 0, 1],
+    ['fauna', 'jaguar', 'large', 1, 1],
+    ['flora', 'berry-bush', 'small', 6, 1],
+    ['fauna', 'monkey', 'large', 0, 2],
+    ['flora', 'kapok-tree', 'tree', 1, 2],
+    ['fauna', 'capybara', 'large', 5, 2],
+    ['fauna', 'harpy-eagle', 'large', 7, 2],
+    ['flora', 'berry-bush', 'small', 1, 3],
+    ['fauna', 'crocodile', 'large', 2, 3],
+    ['items', 'first-aid-kit', 'small', 5, 3],
+    ['fauna', 'python', 'large', 7, 3],
+    ['flora', 'glowcap', 'small', 0, 4],
+    ['fauna', 'capybara', 'large', 6, 4],
+    ['flora', 'crimson-cap', 'small', 1, 5],
+    ['fauna', 'frog', 'small', 2, 5],
+    ['items', 'rain-totem', 'small', 5, 5],
+    ['items', 'fruit-crate', 'small', 7, 5],
+    ['flora', 'crimson-cap', 'small', 0, 6],
+    ['flora', 'glowcap', 'small', 1, 6],
+    ['flora', 'berry-bush', 'small', 2, 6],
+    ['items', 'drop-crate', 'small', 6, 6],
+    ['fauna', 'bee-swarm', 'small', 7, 6],
+    ['fauna', 'ant-colony', 'small', 0, 7],
+    ['flora', 'fig-tree', 'tree', 2, 7],
+    ['flora', 'bamboo', 'small', 3, 7],
+    ['items', 'hornet-nest', 'small', 7, 7]
+  ];
+
+  // Load tracking, so a missing file is obvious.
+  var total = 0, loaded = 0, failed = [];
+  var statusEl = document.getElementById('status');
+  function report() {
+    var done = loaded + failed.length;
+    if (failed.length) {
+      var names = failed.filter(function (n, i) { return failed.indexOf(n) === i; });
+      statusEl.className = 'bad';
+      statusEl.textContent = 'Missing: ' + names.join(', ');
+    } else {
+      statusEl.className = '';
+      statusEl.textContent = done < total ? 'Loading ' + done + ' / ' + total : 'All ' + total + ' images loaded';
+    }
+  }
+  function track(img, src, onMissing) {
+    total++;
+    img.onload = function () { loaded++; report(); };
+    img.onerror = function () { failed.push(src); if (onMissing) onMissing(); report(); };
+    img.src = src;
+  }
+
+  // The header logo is in the markup; give it the same handling.
+  (function () {
+    var logo = document.getElementById('logo');
+    total++;
+    function ok() { loaded++; report(); }
+    function bad() { failed.push('brand/logo.svg'); logo.style.outline = '2px dashed #C8324B'; report(); }
+    if (logo.complete) { if (logo.naturalWidth > 0) ok(); else bad(); }
+    else { logo.onload = ok; logo.onerror = bad; }
+  })();
+
+  // ---- Scene ----
+  var TOP_PAD = KIND.tree.gy - TILE_HALF_H + 8;            // room for a tree on the back tile
+  var ORIGIN_X = (SIZE - 1) * TILE_HALF_W;                 // shifts the leftmost tile to x = 0
+  var SCENE_W = SIZE * TILE_W;
+  var SCENE_H = TOP_PAD + (2 * (SIZE - 1)) * TILE_HALF_H + KIND.tile.h + 8;
+  var scene = document.getElementById('scene');
+  var wrap = document.getElementById('scene-wrap');
+  scene.style.width = SCENE_W + 'px';
+  scene.style.height = SCENE_H + 'px';
+
+  function tileOrigin(c, r) {
+    return { x: ORIGIN_X + (c - r) * TILE_HALF_W, y: TOP_PAD + (c + r) * TILE_HALF_H };
+  }
+  function place(folder, id, kindName, c, r, layer) {
+    var k = KIND[kindName], t = tileOrigin(c, r);
+    // Tile-centre in scene space, then back off by the sprite's own ground point.
+    var cx = t.x + KIND.tile.gx, cy = t.y + KIND.tile.gy;
+    var img = document.createElement('img');
+    img.width = k.w; img.height = k.h;
+    img.alt = folder + '/' + id + '.svg';
+    img.style.left = (cx - k.gx) + 'px';
+    img.style.top = (cy - k.gy) + 'px';
+    img.style.zIndex = String((c + r) * 10 + layer);
+    track(img, folder + '/' + id + '.svg', function () { img.className = 'missing'; });
+    scene.appendChild(img);
+    if (layer > 0) {
+      var gp = document.createElement('span');
+      gp.className = 'gp';
+      gp.style.left = cx + 'px'; gp.style.top = cy + 'px';
+      scene.appendChild(gp);
+    }
+  }
+  var r, c;
+  for (r = 0; r < SIZE; r++) {
+    for (c = 0; c < SIZE; c++) {
+      place('tiles', TERRAIN[MAP[r].charAt(c)], 'tile', c, r, 0);
+    }
+  }
+  OBJECTS.forEach(function (o) { place(o[0], o[1], o[2], o[3], o[4], 5); });
+
+  function fit() {
+    var avail = wrap.clientWidth;
+    var s = Math.min(1, avail / SCENE_W);
+    scene.style.transform = 'scale(' + s + ')';
+    scene.style.left = Math.max(0, (avail - SCENE_W * s) / 2) + 'px';
+    wrap.style.height = Math.ceil(SCENE_H * s) + 'px';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  // ---- Catalog ----
+  var catalog = document.getElementById('catalog');
+  ASSETS.forEach(function (group) {
+    var h = document.createElement('h3');
+    h.textContent = group.title || group.folder;
+    var sm = document.createElement('small');
+    sm.textContent = group.items.length + ' files';
+    h.appendChild(sm);
+    catalog.appendChild(h);
+    var grid = document.createElement('div');
+    grid.className = 'grid';
+    group.items.forEach(function (it) {
+      var id = it[0], k = KIND[it[1]], src = group.folder + '/' + id + '.svg';
+      var card = document.createElement('div');
+      card.className = 'card';
+      var sws = document.createElement('div');
+      sws.className = 'swatches';
+      ['dark', 'light'].forEach(function (tone) {
+        var sw = document.createElement('div');
+        sw.className = 'sw ' + tone;
+        var spr = document.createElement('span');
+        spr.className = 'spr';
+        var img = document.createElement('img');
+        img.width = k.w; img.height = k.h; img.alt = '';
+        track(img, src, function () { card.classList.add('missing'); });
+        spr.appendChild(img);
+        if (k.gx !== undefined) {
+          var gp = document.createElement('span');
+          gp.className = 'gp';
+          gp.style.left = (k.gx / k.w * 100) + '%';
+          gp.style.top = (k.gy / k.h * 100) + '%';
+          spr.appendChild(gp);
+        }
+        sw.appendChild(spr);
+        sws.appendChild(sw);
+      });
+      card.appendChild(sws);
+      var name = document.createElement('div');
+      name.className = 'name';
+      name.textContent = src;
+      card.appendChild(name);
+      var meta = document.createElement('div');
+      meta.className = 'meta';
+      meta.textContent = k.w + ' × ' + k.h + (k.gx !== undefined ? ' · ground (' + k.gx + ', ' + k.gy + ')' : ' · no ground point');
+      card.appendChild(meta);
+      var flag = document.createElement('div');
+      flag.className = 'flag';
+      flag.textContent = 'missing';
+      card.appendChild(flag);
+      grid.appendChild(card);
+    });
+    catalog.appendChild(grid);
+  });
+
+  // ---- Palette ----
+  var pal = document.getElementById('palette');
+  PALETTE.forEach(function (p) {
+    var chip = document.createElement('div');
+    chip.className = 'chip';
+    var col = document.createElement('div');
+    col.className = 'col';
+    col.style.background = p[1];
+    var txt = document.createElement('div');
+    txt.className = 'txt';
+    var tok = document.createElement('div'); tok.className = 'tok'; tok.textContent = p[0];
+    var hex = document.createElement('div'); hex.className = 'hex'; hex.textContent = p[1];
+    var use = document.createElement('div'); use.className = 'use'; use.textContent = p[2];
+    txt.appendChild(tok); txt.appendChild(hex); txt.appendChild(use);
+    chip.appendChild(col); chip.appendChild(txt);
+    pal.appendChild(chip);
+  });
+
+  // ---- Toggles ----
+  document.getElementById('tg-ground').addEventListener('change', function (e) {
+    document.body.classList.toggle('show-ground', e.target.checked);
+  });
+  document.getElementById('tg-box').addEventListener('change', function (e) {
+    document.body.classList.toggle('show-box', e.target.checked);
+  });
+  if (location.hash === '#ground') {
+    document.getElementById('tg-ground').checked = true;
+    document.body.classList.add('show-ground');
+  }
+  report();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 96" width="128" height="96">
+  <title>Rock tile, variant 2: cracks, lichen and two boulders</title>
+  <!-- side faces: left mid tone, right darkest -->
+  <polygon points="0,32 64,64 64,96 0,64" fill="#7B828C"/>
+  <polygon points="128,32 64,64 64,96 128,64" fill="#4A4F57"/>
+  <!-- strata bands run parallel to the top edges, so they join across tiles -->
+  <polygon points="0,42 64,74 64,79 0,47" fill="#4A4F57" fill-opacity=".4"/>
+  <polygon points="0,54 64,86 64,89 0,57" fill="#4A4F57" fill-opacity=".3"/>
+  <polygon points="0,34 64,66 64,69 0,37" fill="#B3B9C2" fill-opacity=".45"/>
+  <polygon points="128,42 64,74 64,79 128,47" fill="#12181B" fill-opacity=".3"/>
+  <polygon points="128,54 64,86 64,89 128,57" fill="#12181B" fill-opacity=".22"/>
+  <polygon points="128,34 64,66 64,69 128,37" fill="#7B828C" fill-opacity=".45"/>
+  <!-- face cracks -->
+  <path d="M22 47 l2 7 l-3 6 M46 62 l-1 6 l3 5" stroke="#4A4F57" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M96 52 l-2 7 l3 6" stroke="#12181B" stroke-opacity=".4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- top face -->
+  <polygon points="64,0 128,32 64,64 0,32" fill="#B3B9C2"/>
+  <!-- slab plates: one lit, two in shade -->
+  <polygon points="34,30 54,24 66,34 52,43 36,38" fill="#F4EFE3" fill-opacity=".35"/>
+  <polygon points="70,14 88,20 92,28 76,28 66,22" fill="#7B828C" fill-opacity=".35"/>
+  <polygon points="64,42 78,45 80,49 68,52 60,47" fill="#7B828C" fill-opacity=".28"/>
+  <!-- long crack with branches -->
+  <g stroke="#4A4F57" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M50 15 l4 9 l12 10 l-2 8 l8 7"/>
+    <path d="M66 34 l10 -6 l14 -1"/>
+    <path d="M54 24 l-14 3" stroke-opacity=".7"/>
+    <path d="M64 42 l-12 1" stroke-opacity=".7"/>
+    <path d="M76 28 l-2 -7" stroke-opacity=".7"/>
+  </g>
+  <!-- lichen patches -->
+  <ellipse cx="45" cy="33" rx="6" ry="2.6" fill="#7A9A3A" fill-opacity=".8"/>
+  <ellipse cx="50" cy="35.6" rx="3.2" ry="1.5" fill="#7A9A3A" fill-opacity=".8"/>
+  <ellipse cx="41" cy="30.6" rx="2.4" ry="1.1" fill="#7A9A3A" fill-opacity=".65"/>
+  <ellipse cx="72" cy="20" rx="5" ry="2.2" fill="#7A9A3A" fill-opacity=".75"/>
+  <ellipse cx="77.5" cy="21.8" rx="2.4" ry="1.1" fill="#7A9A3A" fill-opacity=".65"/>
+  <ellipse cx="62" cy="50.5" rx="3.4" ry="1.5" fill="#7A9A3A" fill-opacity=".7"/>
+  <g fill="#8FD694" fill-opacity=".8">
+    <circle cx="43.5" cy="32.4" r="1"/>
+    <circle cx="47.5" cy="33.6" r="0.8"/>
+    <circle cx="71" cy="19.5" r="0.9"/>
+  </g>
+  <!-- boulder one: cast shadow, body, lit facet, shaded facet -->
+  <ellipse cx="86.5" cy="41" rx="8" ry="3.2" fill="#4A4F57" fill-opacity=".5"/>
+  <polygon points="77,39 79,33 85,31 91,34 92,39 87,42 80,42" fill="#7B828C" stroke="#4A4F57" stroke-width="1.3" stroke-linejoin="round"/>
+  <polygon points="79.6,33.6 85,31.8 86,35.4 80.4,37.4" fill="#B3B9C2"/>
+  <polygon points="86,35.4 90.4,34.4 91.2,38.6 87,41.2" fill="#4A4F57" fill-opacity=".5"/>
+  <!-- boulder two, smaller -->
+  <ellipse cx="43.5" cy="42.6" rx="6" ry="2.4" fill="#4A4F57" fill-opacity=".5"/>
+  <polygon points="36,41 37.5,36.5 42,35 46.5,37 47,41 43,43.5 38,43.5" fill="#7B828C" stroke="#4A4F57" stroke-width="1.2" stroke-linejoin="round"/>
+  <polygon points="38,37 42,35.7 42.8,38.4 38.6,39.8" fill="#B3B9C2"/>
+  <polygon points="42.8,38.4 46,37.6 46.3,40.6 43,42.8" fill="#4A4F57" fill-opacity=".5"/>
+  <!-- chips -->
+  <ellipse cx="58" cy="20" rx="2.2" ry="1.3" fill="#7B828C" stroke="#4A4F57" stroke-width="0.9"/>
+  <ellipse cx="74" cy="38" rx="2" ry="1.2" fill="#7B828C" stroke="#4A4F57" stroke-width="0.9"/>
+</svg>

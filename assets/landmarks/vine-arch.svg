@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 288" width="256" height="288">
+  <title>Vine Arch</title>
+  <!-- ground shadow at the ground point (128,248) -->
+  <ellipse cx="128" cy="248" rx="100" ry="35" fill="#12181B" fill-opacity=".25"/>
+  <!-- little tree on top: trunk and roots first, canopy last -->
+  <path d="M146 82 C148 68 152 58 150 46 L160 46 C162 58 160 70 164 82 Z" fill="#6B4A32" stroke="#3B2A1E" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M156 46 L160 46 C162 58 160 70 164 82 L157 82 C158 70 157 58 156 46 Z" fill="#3B2A1E" fill-opacity=".5"/>
+  <!-- rock arch: one piece, the opening is left empty so the jungle shows through -->
+  <path d="M26 258 C22 244 30 232 28 218 L34 212 C28 196 30 176 36 160 L32 150 C32 134 40 114 52 104 C62 88 86 80 110 79 C124 72 150 72 166 78 C184 78 204 88 212 104 C222 114 228 128 226 144 L220 152 C222 172 232 192 230 210 L235 218 C237 232 234 246 232 257 L174 260 C172 230 176 200 172 176 C168 150 150 130 128 130 C106 130 94 150 92 176 C90 204 94 232 90 258 Z" fill="#7B828C" stroke="#4A4F57" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- inner wall of the far leg and the underside of the span, in deep shade -->
+  <path d="M174 260 C172 230 176 200 172 176 C168 150 150 130 128 130 C118 130 110 134 104 142 C112 128 126 120 142 120 C166 120 184 144 187 172 C190 200 186 230 188 259 Z" fill="#4A4F57"/>
+  <path d="M174 260 C172 230 176 200 172 176 C168 150 150 130 128 130 C118 130 110 134 104 142 C112 128 126 120 142 120 C166 120 184 144 187 172 C190 200 186 230 188 259 Z" fill="#12181B" fill-opacity=".3"/>
+  <!-- lit side: outer flank of the left leg and the top of the span -->
+  <path d="M26 258 C22 244 30 232 28 218 L34 212 C28 196 30 176 36 160 L32 150 C32 134 40 114 52 104 L62 112 C54 122 48 136 48 150 L52 160 C46 176 44 194 50 210 L44 218 C46 232 42 246 44 258 Z" fill="#B3B9C2" fill-opacity=".8"/>
+  <path d="M52 104 C62 88 86 80 110 79 C124 72 150 72 166 78 C184 78 204 88 212 104 C200 98 184 94 168 94 C150 88 126 88 112 94 C90 94 72 100 62 112 Z" fill="#B3B9C2" fill-opacity=".7"/>
+  <!-- shadow side: outer flank of the right leg -->
+  <path d="M212 104 C222 114 228 128 226 144 L220 152 C222 172 232 192 230 210 L235 218 C237 232 234 246 232 257 L214 258 C216 244 217 232 217 220 L212 210 C214 192 206 172 204 154 L210 144 C212 130 214 116 212 104 Z" fill="#4A4F57" fill-opacity=".5"/>
+  <!-- strata and facets -->
+  <g stroke="#4A4F57" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round" fill="none">
+    <path d="M48 152 C60 156 76 153 92 158"/>
+    <path d="M47 198 C60 202 76 199 91 204"/>
+    <path d="M46 238 C60 242 76 239 91 243"/>
+    <path d="M64 112 C92 102 150 100 204 110"/>
+    <path d="M188 152 C198 156 210 154 219 157"/>
+    <path d="M189 202 C202 206 214 203 226 208"/>
+    <path d="M188 240 C202 244 216 241 230 245"/>
+  </g>
+  <path d="M34 212 C40 215 46 215 50 210 M36 160 C42 163 48 163 52 160 M220 152 C214 156 208 156 204 154 M235 218 C228 222 220 222 217 220" stroke="#4A4F57" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  <polygon points="54,164 76,162 82,182 60,188" fill="#F4EFE3" fill-opacity=".22"/>
+  <polygon points="58,212 80,210 84,228 62,232" fill="#4A4F57" fill-opacity=".22"/>
+  <polygon points="192,164 208,166 210,186 194,188" fill="#4A4F57" fill-opacity=".28"/>
+  <g stroke="#4A4F57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M72 116 l6 10 l-4 9 l5 8"/>
+    <path d="M200 216 l-5 9 l4 8"/>
+    <path d="M40 176 l8 4 l2 9" stroke-opacity=".7"/>
+  </g>
+  <!-- moss along the top, spilling down -->
+  <path d="M44 116 C50 98 70 86 92 82 C104 76 116 76 124 74 C146 68 174 74 186 80 C200 84 212 94 216 110 C210 118 204 112 200 108 C196 118 186 118 182 110 C176 120 164 118 162 110 C156 118 146 118 142 108 C136 116 124 118 120 110 C114 120 102 120 98 112 C92 122 80 122 78 114 C72 124 62 124 60 118 C54 126 44 124 44 116 Z" fill="#7A9A3A" stroke="#4B5D3A" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M50 110 C56 98 72 90 92 86 C104 80 116 80 124 78 C108 84 84 92 70 104 C62 110 54 114 50 110 Z" fill="#8FD694" fill-opacity=".5"/>
+  <path d="M170 76 C186 80 210 92 216 110 C210 118 204 112 200 108 C196 116 188 117 183 111 C186 100 180 86 170 76 Z" fill="#1F4D33" fill-opacity=".3"/>
+  <!-- roots of the tree gripping the rock -->
+  <path d="M148 80 C142 88 138 94 138 104 M162 80 C168 88 170 94 169 102 M155 82 C155 90 153 96 154 102" stroke="#3B2A1E" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+  <path d="M148 80 C142 88 138 94 138 104 M162 80 C168 88 170 94 169 102 M155 82 C155 90 153 96 154 102" stroke="#6B4A32" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  <!-- vines hanging through the opening and down the legs -->
+  <g fill="none" stroke="#1F4D33" stroke-width="4.6" stroke-linecap="round">
+    <path d="M100 148 C103 164 97 178 101 194"/>
+    <path d="M113 136 C116 156 109 176 114 200 C116 210 112 218 114 226"/>
+    <path d="M131 130 C134 146 129 158 132 172"/>
+    <path d="M149 134 C152 154 146 172 151 192 C153 202 149 208 151 214"/>
+    <path d="M165 150 C168 162 163 172 166 184"/>
+    <path d="M58 120 C62 142 54 162 60 186"/>
+    <path d="M204 110 C208 130 200 150 206 172 C208 184 204 192 206 200"/>
+  </g>
+  <g fill="none" stroke="#2F7D4F" stroke-width="2.2" stroke-linecap="round">
+    <path d="M100 148 C103 164 97 178 101 194"/>
+    <path d="M113 136 C116 156 109 176 114 200 C116 210 112 218 114 226"/>
+    <path d="M131 130 C134 146 129 158 132 172"/>
+    <path d="M149 134 C152 154 146 172 151 192 C153 202 149 208 151 214"/>
+    <path d="M165 150 C168 162 163 172 166 184"/>
+    <path d="M58 120 C62 142 54 162 60 186"/>
+    <path d="M204 110 C208 130 200 150 206 172 C208 184 204 192 206 200"/>
+  </g>
+  <g fill="#58B368" stroke="#1F4D33" stroke-width="1.3">
+    <ellipse cx="104.5" cy="164" rx="5" ry="2.7" transform="rotate(28 104.5 164)"/>
+    <ellipse cx="96" cy="180" rx="5" ry="2.7" transform="rotate(-28 96 180)"/>
+    <ellipse cx="117.5" cy="154" rx="5" ry="2.7" transform="rotate(28 117.5 154)"/>
+    <ellipse cx="107.5" cy="176" rx="5" ry="2.7" transform="rotate(-28 107.5 176)"/>
+    <ellipse cx="118" cy="198" rx="5" ry="2.7" transform="rotate(28 118 198)"/>
+    <ellipse cx="109.5" cy="216" rx="5" ry="2.7" transform="rotate(-28 109.5 216)"/>
+    <ellipse cx="135.5" cy="146" rx="5" ry="2.7" transform="rotate(28 135.5 146)"/>
+    <ellipse cx="127" cy="160" rx="5" ry="2.7" transform="rotate(-28 127 160)"/>
+    <ellipse cx="153.5" cy="152" rx="5" ry="2.7" transform="rotate(28 153.5 152)"/>
+    <ellipse cx="144.5" cy="172" rx="5" ry="2.7" transform="rotate(-28 144.5 172)"/>
+    <ellipse cx="155" cy="192" rx="5" ry="2.7" transform="rotate(28 155 192)"/>
+    <ellipse cx="169" cy="164" rx="4.6" ry="2.5" transform="rotate(28 169 164)"/>
+    <ellipse cx="62" cy="140" rx="5" ry="2.7" transform="rotate(28 62 140)"/>
+    <ellipse cx="53" cy="160" rx="5" ry="2.7" transform="rotate(-28 53 160)"/>
+    <ellipse cx="208" cy="130" rx="5" ry="2.7" transform="rotate(28 208 130)"/>
+    <ellipse cx="199" cy="152" rx="5" ry="2.7" transform="rotate(-28 199 152)"/>
+    <ellipse cx="210" cy="176" rx="5" ry="2.7" transform="rotate(28 210 176)"/>
+  </g>
+  <!-- flowers -->
+  <g fill="#F4EFE3" stroke="#9C7350" stroke-width="1.2">
+    <circle cx="101" cy="196" r="4.2"/><circle cx="114" cy="228" r="4.6"/><circle cx="151" cy="216" r="4.4"/>
+    <circle cx="60" cy="188" r="4.2"/><circle cx="86" cy="96" r="3.8"/><circle cx="194" cy="98" r="3.8"/>
+  </g>
+  <g fill="#F5B841">
+    <circle cx="101" cy="196" r="1.7"/><circle cx="114" cy="228" r="1.9"/><circle cx="151" cy="216" r="1.8"/>
+    <circle cx="60" cy="188" r="1.7"/><circle cx="86" cy="96" r="1.5"/><circle cx="194" cy="98" r="1.5"/>
+  </g>
+  <g fill="#F5B841" stroke="#6B4A32" stroke-width="1.2">
+    <circle cx="132" cy="174" r="4"/><circle cx="166" cy="186" r="3.8"/><circle cx="206" cy="202" r="4"/><circle cx="118" cy="88" r="3.6"/>
+  </g>
+  <g fill="#E4572E">
+    <circle cx="132" cy="174" r="1.6"/><circle cx="166" cy="186" r="1.5"/><circle cx="206" cy="202" r="1.6"/><circle cx="118" cy="88" r="1.4"/>
+  </g>
+  <!-- canopy of the little tree -->
+  <path d="M114 44 C108 32 118 20 130 22 C134 8 158 4 166 14 C180 8 198 20 194 34 C204 42 198 58 186 56 C180 66 164 66 158 58 C150 66 132 66 128 56 C118 60 112 52 114 44 Z" fill="#2F7D4F" stroke="#1F4D33" stroke-width="2.25" stroke-linejoin="round"/>
+  <path d="M186 56 C180 66 164 66 158 58 C150 66 132 66 128 56 C118 60 112 52 114 44 C120 50 130 50 136 44 C144 52 158 52 164 44 C172 50 184 46 188 38 C192 36 194 36 195 34 C202 42 198 56 186 56 Z" fill="#1F4D33"/>
+  <path d="M120 38 C118 30 124 24 132 26 C136 14 152 10 162 16 C152 16 144 22 140 30 C132 28 124 32 120 38 Z" fill="#58B368"/>
+  <path d="M168 18 C178 14 190 22 190 32 C184 26 178 24 172 26 C172 22 170 20 168 18 Z" fill="#58B368" fill-opacity=".7"/>
+  <ellipse cx="146" cy="15" rx="8" ry="2.8" fill="#8FD694" transform="rotate(-10 146 15)"/>
+  <!-- boulders and grass at the feet -->
+  <g fill="#7B828C" stroke="#4A4F57" stroke-width="2">
+    <ellipse cx="22" cy="261" rx="12" ry="8"/><ellipse cx="98" cy="263" rx="9" ry="6"/>
+    <ellipse cx="238" cy="259" rx="10" ry="7"/><ellipse cx="166" cy="265" rx="9" ry="5.5"/>
+  </g>
+  <g fill="#B3B9C2" fill-opacity=".8">
+    <ellipse cx="19" cy="258" rx="5" ry="2.6"/><ellipse cx="96" cy="261" rx="3.6" ry="2"/>
+    <ellipse cx="235.5" cy="256.5" rx="4" ry="2.2"/><ellipse cx="164" cy="263" rx="3.6" ry="1.8"/>
+  </g>
+  <g stroke="#2F7D4F" stroke-width="2.4" stroke-linecap="round" fill="none">
+    <path d="M38 266 l-2 -9 M44 266 l2 -10 M50 264 l4 -8"/>
+    <path d="M204 264 l-2 -9 M210 264 l2 -10 M216 262 l4 -8"/>
+    <path d="M76 264 l-1 -8 M82 264 l3 -8"/>
+  </g>
+</svg>

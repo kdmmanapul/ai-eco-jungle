@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 96" width="128" height="96">
+  <title>Grass tile</title>
+  <!-- side faces: left mid tone, right darkest -->
+  <polygon points="0,32 64,64 64,96 0,64" fill="#6B4A32"/>
+  <polygon points="128,32 64,64 64,96 128,64" fill="#3B2A1E"/>
+  <path d="M0 55 L64 87" stroke="#3B2A1E" stroke-opacity=".4" stroke-width="1.5" fill="none"/>
+  <path d="M128 55 L64 87" stroke="#12181B" stroke-opacity=".3" stroke-width="1.5" fill="none"/>
+  <ellipse cx="34" cy="72" rx="3" ry="1.8" fill="#9C7350" fill-opacity=".7"/>
+  <ellipse cx="108" cy="62" rx="3" ry="1.8" fill="#6B4A32" fill-opacity=".8"/>
+  <!-- turf lip with hanging blades -->
+  <path d="M0 32 L64 64 L64 72 L60 68 L56 70 L51 64 L46 66 L41 59 L35 61 L30 54 L24 55 L19 48 L13 49 L8 42 L4 44 L0 40 Z" fill="#2F7D4F"/>
+  <path d="M128 32 L64 64 L64 72 L68 68 L72 70 L77 64 L82 66 L87 59 L93 61 L98 54 L104 55 L109 48 L115 49 L120 42 L124 44 L128 40 Z" fill="#1F4D33"/>
+  <polygon points="0,32 64,64 64,66 0,34" fill="#8FD694" fill-opacity=".5"/>
+  <polygon points="128,32 64,64 64,66 128,34" fill="#58B368" fill-opacity=".35"/>
+  <!-- top face -->
+  <polygon points="64,0 128,32 64,64 0,32" fill="#58B368"/>
+  <!-- light and dark sward patches -->
+  <ellipse cx="50" cy="24" rx="16" ry="7" fill="#8FD694" fill-opacity=".4"/>
+  <ellipse cx="82" cy="40" rx="15" ry="6.5" fill="#2F7D4F" fill-opacity=".3"/>
+  <ellipse cx="40" cy="40" rx="9" ry="4" fill="#2F7D4F" fill-opacity=".22"/>
+  <!-- tufts: dark blades -->
+  <g stroke="#2F7D4F" stroke-width="1.6" stroke-linecap="round" fill="none">
+    <path d="M40 30 l-3 -6 M40 30 l0 -8 M40 30 l3 -6"/>
+    <path d="M70 22 l-3 -6 M70 22 l0 -8 M70 22 l3 -6"/>
+    <path d="M88 36 l-3 -6 M88 36 l0 -8 M88 36 l3 -6"/>
+    <path d="M58 48 l-3 -6 M58 48 l0 -8 M58 48 l3 -6"/>
+    <path d="M28 36 l-2 -5 M28 36 l2 -5"/>
+    <path d="M76 52 l-2 -5 M76 52 l2 -5"/>
+  </g>
+  <!-- tufts: lit blades -->
+  <g stroke="#8FD694" stroke-width="1.4" stroke-linecap="round" fill="none">
+    <path d="M54 34 l-3 -5 M54 34 l0 -7 M54 34 l3 -5"/>
+    <path d="M78 30 l-3 -5 M78 30 l0 -7 M78 30 l3 -5"/>
+    <path d="M64 14 l-2 -4 M64 14 l2 -4"/>
+    <path d="M100 32 l-2 -4 M100 32 l2 -4"/>
+    <path d="M44 46 l-2 -4 M44 46 l2 -4"/>
+  </g>
+  <!-- two tiny flowers -->
+  <circle cx="66" cy="38" r="2.2" fill="#F4EFE3"/>
+  <circle cx="66" cy="38" r="0.9" fill="#F5B841"/>
+  <circle cx="92" cy="26" r="1.8" fill="#F4EFE3"/>
+  <circle cx="92" cy="26" r="0.8" fill="#F5B841"/>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Bone-white daisies</title>
+  <!-- ground shadow at the ground point (32,56) -->
+  <ellipse cx="32" cy="56" rx="15" ry="4.2" fill="#12181B" fill-opacity=".25"/>
+  <!-- stems, in an upright bunch -->
+  <g stroke="#1F4D33" stroke-width="1.7" stroke-linecap="round" fill="none">
+    <path d="M31 56 Q28 48 25 40"/>
+    <path d="M32 56 Q32.5 44 32 34"/>
+    <path d="M33 56 Q37 48 39.5 39"/>
+    <path d="M30 56 Q25 53 22 48.5"/>
+    <path d="M34 56 Q39 54 42.5 49"/>
+    <path d="M32 56 Q30 51 29.6 47"/>
+  </g>
+  <!-- narrow leaves -->
+  <path d="M30 56.4 Q23 56 18 52.4 Q25 52 31 55.4 Z" fill="#58B368" stroke="#1F4D33" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M34 56.4 Q41 56.6 46.5 53.4 Q40 52.4 33.5 55.4 Z" fill="#2F7D4F" stroke="#1F4D33" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M33.2 56 Q36.5 50.5 35.6 45 Q32.4 50.5 32.2 56 Z" fill="#2F7D4F" stroke="#1F4D33" stroke-width="1.1" stroke-linejoin="round"/>
+  <path d="M20 53 Q25 53.2 29.4 55.2" stroke="#8FD694" stroke-width="0.9" stroke-linecap="round" fill="none"/>
+  <!-- daisies: eight thin petals as crossed strokes, outline first -->
+  <g stroke="#9C7350" stroke-width="3.1" stroke-linecap="round" fill="none">
+    <path d="M28.6 32.5 h6.8 M32 29.6 v5.8 M29.6 30.4 l4.8 4.2 M29.6 34.6 l4.8 -4.2"/>
+    <path d="M21.6 38.5 h6.8 M25 35.6 v5.8 M22.6 36.4 l4.8 4.2 M22.6 40.6 l4.8 -4.2"/>
+    <path d="M36.1 37.5 h6.8 M39.5 34.6 v5.8 M37.1 35.4 l4.8 4.2 M37.1 39.6 l4.8 -4.2"/>
+    <path d="M18.8 47.5 h6.4 M22 44.8 v5.4 M19.8 45.6 l4.4 3.8 M19.8 49.4 l4.4 -3.8"/>
+    <path d="M39.3 48 h6.4 M42.5 45.3 v5.4 M40.3 46.1 l4.4 3.8 M40.3 49.9 l4.4 -3.8"/>
+  </g>
+  <g stroke="#F4EFE3" stroke-width="1.8" stroke-linecap="round" fill="none">
+    <path d="M28.6 32.5 h6.8 M32 29.6 v5.8 M29.6 30.4 l4.8 4.2 M29.6 34.6 l4.8 -4.2"/>
+    <path d="M21.6 38.5 h6.8 M25 35.6 v5.8 M22.6 36.4 l4.8 4.2 M22.6 40.6 l4.8 -4.2"/>
+    <path d="M36.1 37.5 h6.8 M39.5 34.6 v5.8 M37.1 35.4 l4.8 4.2 M37.1 39.6 l4.8 -4.2"/>
+    <path d="M18.8 47.5 h6.4 M22 44.8 v5.4 M19.8 45.6 l4.4 3.8 M19.8 49.4 l4.4 -3.8"/>
+    <path d="M39.3 48 h6.4 M42.5 45.3 v5.4 M40.3 46.1 l4.4 3.8 M40.3 49.9 l4.4 -3.8"/>
+  </g>
+  <!-- shaded lower-right petals -->
+  <g stroke="#9C7350" stroke-opacity=".35" stroke-width="1.8" stroke-linecap="round" fill="none">
+    <path d="M32 32.5 l2.4 2.1 M32 32.5 v2.9"/>
+    <path d="M25 38.5 l2.4 2.1 M25 38.5 v2.9"/>
+    <path d="M39.5 37.5 l2.4 2.1 M39.5 37.5 v2.9"/>
+    <path d="M22 47.5 l2.2 1.9 M22 47.5 v2.7"/>
+    <path d="M42.5 48 l2.2 1.9 M42.5 48 v2.7"/>
+  </g>
+  <!-- amber eyes -->
+  <g fill="#F5B841" stroke="#6B4A32" stroke-width="0.8">
+    <circle cx="32" cy="32.5" r="1.6"/>
+    <circle cx="25" cy="38.5" r="1.6"/>
+    <circle cx="39.5" cy="37.5" r="1.6"/>
+    <circle cx="22" cy="47.5" r="1.5"/>
+    <circle cx="42.5" cy="48" r="1.5"/>
+  </g>
+  <!-- closed bud -->
+  <path d="M29.6 47.6 Q27.4 45.4 29.4 42.2 Q31.8 45.2 29.6 47.6 Z" fill="#F4EFE3" stroke="#9C7350" stroke-width="1" stroke-linejoin="round"/>
+  <path d="M28.2 46.4 Q29.6 48.6 31 46.4 Q29.6 47.2 28.2 46.4 Z" fill="#2F7D4F" stroke="#1F4D33" stroke-width="0.8" stroke-linejoin="round"/>
+</svg>

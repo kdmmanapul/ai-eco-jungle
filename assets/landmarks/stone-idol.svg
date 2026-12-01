@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 288" width="256" height="288">
+  <title>Stone Idol</title>
+  <!-- ground shadow at the ground point (128,248) -->
+  <ellipse cx="128" cy="248" rx="100" ry="35" fill="#12181B" fill-opacity=".25"/>
+  <!-- the head leans a few degrees; everything carved is inside this group -->
+  <g transform="rotate(3.5 128 252)">
+    <!-- monolith: side plane on the left, face plane turned to the right -->
+    <path d="M82 256 L80 216 C72 212 70 202 72 192 L70 96 C70 64 80 42 100 38 L168 36 C182 38 190 52 190 70 L188 190 C188 204 182 212 176 216 L176 256 Z" fill="#7B828C" stroke="#4A4F57" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- lit side plane -->
+    <path d="M72 192 L70 96 C70 64 80 42 100 38 L100 196 C98 206 92 212 80 216 C72 212 70 202 72 192 Z" fill="#B3B9C2" fill-opacity=".7"/>
+    <path d="M100 40 V198" stroke="#4A4F57" stroke-opacity=".5" stroke-width="1.6" fill="none"/>
+    <!-- shadow side: right edge of the face, and the neck under the chin -->
+    <path d="M176 37.5 C184 42 190 54 190 70 L188 190 C188 204 182 212 176 216 L176 256 L164 256 L166 214 C172 208 176 200 176 190 Z" fill="#4A4F57" fill-opacity=".5"/>
+    <path d="M80 216 C92 212 98 206 100 198 C120 214 160 216 176 216 L176 232 C150 230 110 230 80.5 228 Z" fill="#4A4F57" fill-opacity=".5"/>
+    <!-- carved headband -->
+    <path d="M100 66 L190 63 M100 78 L190 75" stroke="#4A4F57" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M110 68.5 l6 6 l6 -6.3 l6 6 l6 -6.3 l6 6 l6 -6.3 l6 6 l6 -6.3 l6 6 l6 -6.3 l6 6" stroke="#4A4F57" stroke-opacity=".8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M71 70 L100 66 M70.5 82 L100 78" stroke="#4A4F57" stroke-opacity=".6" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    <!-- long ear on the side plane -->
+    <path d="M77 106 L92 104 V172 C92 181 78 181 77.5 172 Z" fill="#7B828C" stroke="#4A4F57" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M84.5 112 V168" stroke="#4A4F57" stroke-opacity=".7" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <!-- deep eye hollows under the brow, with closed lids -->
+    <path d="M102 106 L133 110 C133 121 127 128 117 128 C108 128 103 121 102 106 Z M157 110 L188 104 C188 119 183 127 174 128 C164 128 158 121 157 110 Z" fill="#4A4F57"/>
+    <path d="M102 106 L133 110 C133 116 131 120 128 123 C120 118 110 116 103 116 C102.5 113 102 110 102 106 Z M157 110 L188 104 C188 109 187.5 113 187 116 C179 116 168 118 161 123 C158.5 120 157 116 157 110 Z" fill="#12181B" fill-opacity=".5"/>
+    <path d="M105 121 C112 119.5 121 121 127 124.5 M163 124.5 C169 121 178 119.5 185 121" stroke="#B3B9C2" stroke-opacity=".75" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <!-- long nose -->
+    <path d="M137 106 L153 106 L160 158 C160 167 153 170 145 170 C137 170 130 167 130 158 Z" fill="#7B828C"/>
+    <path d="M137 106 L145 106 V170 C137 170 130 167 130 158 Z" fill="#B3B9C2" fill-opacity=".7"/>
+    <path d="M153 106 L160 158 C160 165 156 168.5 150 169.5 L147 106 Z" fill="#4A4F57" fill-opacity=".4"/>
+    <path d="M137 110 L130 158 C130 167 137 170 145 170 C153 170 160 167 160 158 L153 110" fill="none" stroke="#4A4F57" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M131 172 C138 175 152 175 159 172 L160 177 C152 179 138 179 130 177 Z" fill="#4A4F57" fill-opacity=".45"/>
+    <!-- heavy brow slab, overhanging -->
+    <path d="M94 90 L194 86 L194 102 L162 108 L145 113 L128 108 L94 106 Z" fill="#7B828C" stroke="#4A4F57" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M95.5 91.5 L192.5 87.5 L192.5 92 L95.5 96.5 Z" fill="#B3B9C2" fill-opacity=".8"/>
+    <path d="M172 87.5 L192.5 87 L192.5 101 L172 105 Z" fill="#4A4F57" fill-opacity=".4"/>
+    <!-- lines from nose to mouth -->
+    <path d="M126 152 C120 162 118 172 120 180 M164 152 C170 162 172 172 170 180" stroke="#4A4F57" stroke-opacity=".75" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    <!-- closed mouth: thin pressed lips -->
+    <path d="M114 186 C124 180 136 182 145 184 C154 182 166 180 176 186 C166 195 154 197 145 197 C136 197 124 195 114 186 Z" fill="#7B828C" stroke="#4A4F57" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M116 185.5 C125 181.5 136 183.5 145 185.5 C154 183.5 165 181.5 174 185.5 C160 187 130 187 116 185.5 Z" fill="#B3B9C2" fill-opacity=".7"/>
+    <path d="M114 186 C128 189.5 162 189.5 176 186" stroke="#4A4F57" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <path d="M124 199 C134 203 156 203 166 199 C158 206 132 206 124 199 Z" fill="#4A4F57" fill-opacity=".45"/>
+    <!-- cracks -->
+    <g stroke="#4A4F57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M172 38 l-5 12 l6 10 l-3 6"/>
+      <path d="M178 124 l-4 10 l5 8 l-3 10 l4 8"/>
+      <path d="M108 204 l8 8 l-2 10"/>
+      <path d="M150 232 l5 9 l-3 9"/>
+      <path d="M78 122 l-5 8 l3 9" stroke-opacity=".7"/>
+    </g>
+    <!-- lichen on the cheek -->
+    <ellipse cx="111" cy="150" rx="6" ry="4" fill="#7A9A3A" fill-opacity=".75"/>
+    <ellipse cx="118" cy="158" rx="3" ry="2" fill="#7A9A3A" fill-opacity=".6"/>
+    <ellipse cx="170" cy="204" rx="5" ry="3" fill="#7A9A3A" fill-opacity=".55"/>
+    <!-- moss cap -->
+    <path d="M73 78 C68 56 80 38 100 34 L168 32 C184 34 193 48 192 62 C186 68 180 62 176 56 C170 64 160 62 156 54 C148 62 136 60 132 52 C124 60 112 58 108 54 C104 64 94 66 90 60 C88 72 80 82 73 78 Z" fill="#7A9A3A" stroke="#4B5D3A" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M76 70 C74 54 84 42 100 38 L132 37 C112 40 92 46 84 62 C82 68 78 72 76 70 Z" fill="#8FD694" fill-opacity=".5"/>
+    <path d="M168 34 C182 36 191 48 190 61 C186 66 180 60 176 54 C172 60 164 60 160 56 C166 50 168 42 168 34 Z" fill="#1F4D33" fill-opacity=".3"/>
+    <!-- sprout on top -->
+    <path d="M128 36 C126 28 128 22 132 16" stroke="#1F4D33" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M131 18 C124 14 118 16 116 22 C122 24 128 22 131 18 Z M132 17 C138 10 146 12 148 18 C142 22 136 21 132 17 Z M129 28 C123 26 119 29 118 33 C123 34 127 32 129 28 Z" fill="#58B368" stroke="#1F4D33" stroke-width="1.4" stroke-linejoin="round"/>
+  </g>
+  <!-- grass around the base -->
+  <g stroke="#2F7D4F" stroke-width="2.4" stroke-linecap="round" fill="none">
+    <path d="M74 260 l-4 -10 M80 262 l0 -12 M86 262 l4 -10"/>
+    <path d="M176 262 l-3 -10 M182 262 l1 -12 M188 260 l5 -9"/>
+    <path d="M120 262 l-2 -8 M126 263 l2 -9"/>
+  </g>
+  <!-- offerings: fruit on a leaf, and a clay bowl of seeds -->
+  <path d="M68 268 C76 260 106 260 118 268 C106 276 78 276 68 268 Z" fill="#58B368" stroke="#1F4D33" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M72 268 H114" stroke="#1F4D33" stroke-opacity=".6" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+  <g fill="#E4572E" stroke="#E4572E" stroke-width="1.6">
+    <circle cx="84" cy="263" r="6.5"/><circle cx="100" cy="264" r="6"/>
+  </g>
+  <g fill="none" stroke="#12181B" stroke-opacity=".45" stroke-width="1.6">
+    <circle cx="84" cy="263" r="6.5"/><circle cx="100" cy="264" r="6"/>
+  </g>
+  <circle cx="92" cy="255" r="6" fill="#F5B841" stroke="#6B4A32" stroke-width="1.6"/>
+  <g fill="#F4EFE3" fill-opacity=".8">
+    <circle cx="82" cy="261" r="1.7"/><circle cx="98" cy="262" r="1.6"/><circle cx="90" cy="253" r="1.6"/>
+  </g>
+  <path d="M92 249 q1 -4 4 -5" stroke="#1F4D33" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  <!-- clay bowl -->
+  <g fill="#F5B841" stroke="#6B4A32" stroke-width="1.4">
+    <circle cx="160" cy="262" r="4.5"/><circle cx="168" cy="260" r="5"/><circle cx="176" cy="262" r="4.5"/>
+  </g>
+  <path d="M150 263 C150 278 186 278 186 263 Z" fill="#9C7350" stroke="#3B2A1E" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M170 264 H185.5 C185 272 180 275.5 172 276 C176 272 172 268 170 264 Z" fill="#3B2A1E" fill-opacity=".4"/>
+  <path d="M150 263 H186" stroke="#3B2A1E" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+  <path d="M154 268 l4 3 l4 -3 l4 3 l4 -3" stroke="#3B2A1E" stroke-opacity=".6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- one fruit that rolled away -->
+  <circle cx="134" cy="272" r="5" fill="#E4572E" stroke="#E4572E" stroke-width="1.5"/>
+  <circle cx="134" cy="272" r="5" fill="none" stroke="#12181B" stroke-opacity=".45" stroke-width="1.5"/>
+  <circle cx="132.5" cy="270.5" r="1.4" fill="#F4EFE3" fill-opacity=".8"/>
+</svg>

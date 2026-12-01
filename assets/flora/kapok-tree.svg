@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 192" width="128" height="192">
+  <title>Kapok tree</title>
+  <!-- ground shadow at the ground point (64,176) -->
+  <ellipse cx="64" cy="176" rx="40" ry="11" fill="#12181B" fill-opacity=".25"/>
+  <!-- branches fanning into the canopy -->
+  <g stroke="#3B2A1E" stroke-width="7" stroke-linecap="round" fill="none">
+    <path d="M62 84 L38 58"/>
+    <path d="M66 84 L92 56"/>
+    <path d="M64 84 L64 52"/>
+  </g>
+  <g stroke="#6B4A32" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M62 84 L38 58"/>
+    <path d="M66 84 L92 56"/>
+    <path d="M64 84 L64 52"/>
+  </g>
+  <!-- tall trunk with buttress fins -->
+  <path d="M57 70 C58 118 56 146 50 160 L32 177 L50 174 L57 166 L63 178 L69 166 L76 174 L96 177 L78 160 C72 146 70 118 71 70 Z" fill="#6B4A32" stroke="#3B2A1E" stroke-width="2" stroke-linejoin="round"/>
+  <!-- shadow side (right) -->
+  <path d="M65 70 L71 70 C70 118 72 146 78 160 L96 177 L76 174 L69 166 L66 172 C67 140 65 110 65 70 Z" fill="#3B2A1E" fill-opacity=".55"/>
+  <!-- lit side (left) -->
+  <path d="M58.5 72 C59.5 118 57.5 146 51.5 160 L38 173 L47 171 C56 150 61.5 120 61 72 Z" fill="#9C7350" fill-opacity=".55"/>
+  <!-- buttress creases and bark ticks -->
+  <path d="M57 166 C59 156 60 146 60 136 M69 166 C68 156 67 148 67 140" stroke="#3B2A1E" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  <path d="M61 96 h4 M62 112 h5 M60 126 h4" stroke="#3B2A1E" stroke-opacity=".6" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  <!-- hanging liana -->
+  <path d="M100 70 C102 84 96 92 99 106" stroke="#1F4D33" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <ellipse cx="99" cy="108" rx="2.5" ry="4" fill="#2F7D4F" stroke="#1F4D33" stroke-width="1"/>
+  <!-- wide umbrella canopy -->
+  <path d="M8 58 C2 44 14 34 24 34 C26 20 44 12 54 18 C62 6 84 6 90 18 C102 12 116 24 112 36 C126 40 126 58 116 62 C118 74 100 80 92 72 C84 82 66 82 62 72 C52 82 36 80 34 70 C22 76 8 70 8 58 Z" fill="#2F7D4F" stroke="#1F4D33" stroke-width="2" stroke-linejoin="round"/>
+  <!-- underside and right in shadow -->
+  <path d="M116 62 C118 74 100 80 92 72 C84 82 66 82 62 72 C52 82 36 80 34 70 C22 76 8 70 8 58 C20 66 34 62 40 58 C50 68 64 66 70 58 C80 68 96 64 100 54 C108 58 118 52 120 42 C126 50 124 58 116 62 Z" fill="#1F4D33"/>
+  <!-- lit top left -->
+  <path d="M24 36 C28 24 44 16 54 21 C60 11 78 10 86 19 C74 18 64 24 60 32 C50 26 36 30 32 40 C28 37 26 36 24 36 Z" fill="#58B368"/>
+  <path d="M12 54 C10 46 16 40 24 40 C20 46 20 52 22 58 C18 58 14 57 12 54 Z" fill="#58B368" fill-opacity=".8"/>
+  <path d="M88 22 C98 18 108 26 108 36 C102 30 96 28 90 30 C92 27 90 24 88 22 Z" fill="#58B368" fill-opacity=".7"/>
+  <!-- brightest highlights -->
+  <ellipse cx="40" cy="25" rx="8" ry="3.2" fill="#8FD694" transform="rotate(-18 40 25)"/>
+  <ellipse cx="70" cy="15" rx="9" ry="3" fill="#8FD694" transform="rotate(-6 70 15)"/>
+  <ellipse cx="17" cy="46" rx="3" ry="4.5" fill="#8FD694" fill-opacity=".8" transform="rotate(20 17 46)"/>
+  <!-- leaf clump creases -->
+  <g stroke="#1F4D33" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round" fill="none">
+    <path d="M42 48 q7 -7 16 -2"/>
+    <path d="M76 42 q9 -5 16 2"/>
+    <path d="M24 56 q6 -5 12 0"/>
+    <path d="M64 34 q6 -4 12 0"/>
+  </g>
+</svg>

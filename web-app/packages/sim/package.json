@@ -1,0 +1,17 @@
+{
+  "name": "@ecofight/sim",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "types": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@ecofight/shared": "workspace:*"
+  },
+  "devDependencies": {}
+}
