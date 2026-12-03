@@ -1,7 +1,16 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
   "files": {
-    "includes": ["**", "!**/node_modules", "!**/.next", "!**/dist", "!**/reports", "!**/next-env.d.ts"]
+    "includes": [
+      "**",
+      "!**/node_modules",
+      "!**/.next",
+      "!**/dist",
+      "!**/reports",
+      "!**/next-env.d.ts",
+      "!**/public/assets",
+      "!**/drizzle/meta"
+    ]
   },
   "formatter": {
     "enabled": true,
@@ -34,5 +43,10 @@
         }
       }
     }
-  ]
+  ],
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  }
 }

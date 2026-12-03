@@ -14,7 +14,7 @@ A **source** creates new Seeds. A **sink** destroys them. Winning a prediction i
 |---|---|---|
 | Signup bonus | 500 🌱 | Once per account. |
 | Daily claim | 100 🌱, plus 10 🌱 per streak day | The streak bonus is capped at +100, so the most one claim can give is 200 🌱. Missing a day resets the streak. |
-| Watch-time drip | 5 🌱 per 5 active minutes | Capped at 100 🌱 per day, which is 100 active minutes. |
+| Watch-time drip | 5 🌱 per 5 active minutes | Capped at 100 🌱 per day, which is 100 active minutes. The server checks once a minute who is active: signed in, watching, and has sent something (moved the view, inspected, spent) in the last five minutes. Time counts only between two checks in a row that found the spectator active; each full five minutes of it pays once and the count restarts. An unfinished count is kept through short breaks and forgotten after an hour away or a server restart. |
 
 This doc reads the streak rule as: the first day of a streak gives 100 🌱, the second 110 🌱, and so on up to 200 🌱 from the eleventh day.
 
@@ -112,7 +112,10 @@ Cases the rules need to handle:
 | Only one spectator staked, or stakes on one outcome only | Market voided, all stakes refunded, no cut. |
 | The subject of a `survive-the-night` market dies before the lock | Market voided, all stakes refunded. |
 | The season ends with a `next-to-fall` market unsettled | Market voided, all stakes refunded. |
-| The server restarts mid-market | Markets and stakes are in the database, so they resume. Settlement runs once per market and is safe to retry. |
+| A market is decided while it is still open (a Contender falls in a `next-to-fall` market's first two in-game hours, or the season ends before the `season-winner` lock) | It settles at once on that event. Stakes placed at or after the tick that decided it are returned in full, because they were placed once the answer was known; the earlier stakes share the pool as usual. |
+| Two Contenders fall in the same tick while a `next-to-fall` market is running | There is no single answer, so that market is voided and every stake returned in full. A new market opens for the Contenders still standing. |
+| The server restarts mid-market | Markets and stakes are in the database, so they resume. Settlement runs once per market and is safe to retry. The jungle restarts from its last snapshot and lives again through the moments since (at most about 45 real seconds when snapshots are being saved). Stakes are refused until it is past them, because spectators who watched those moments know how they end. |
+| A payout fails, or the server stops in the middle of one | How a market ended is written to the database before anything is paid, and never changes. A failed payout is retried until it goes through; after a restart the market is paid as it was decided, never decided again by what happens later in the replayed jungle. If the season ends first, ending it settles the market as decided. |
 
 ## 3. Drop pricing
 
@@ -138,7 +141,7 @@ Each recent purchase adds 15% of the base price. The cap is reached at 14 recent
 | 13 | 150 × 2.95 | 443 🌱 (442.5 rounded up) |
 | 14 or more | 150 × 3.10, capped at 3× | 450 🌱 |
 
-The spectator pays the price shown at the moment the server accepts the drop. The count covers purchases across the whole world, not per region, and fractions round up to a whole Seed.
+The spectator pays the price at the moment the server accepts the drop. The browser sends the most the spectator agreed to pay; if the price has risen past it, the drop is refused at no cost and the new price is shown. The count covers purchases across the whole world, not per region, and fractions round up to a whole Seed.
 
 ### Base prices and limits
 
@@ -155,6 +158,8 @@ The spectator pays the price shown at the moment the server accepts the drop. Th
 | `hornet-nest` | 500 🌱 | 1,500 🌱 | At most 3 per in-game day, worldwide |
 
 Limits that apply to every item: 1 drop per spectator every 20 real seconds, and 30 real seconds between drops of the same item in the same region. A drop refused by a limit costs nothing.
+
+A drop enters the jungle half a second after the server accepts it, at a tick fixed when it is accepted. If the payment takes longer than that to go through, the drop is not put in the world late. Its price comes straight back as a refund row and the spectator is asked to try again. A paid drop that the jungle itself refuses (a point at the very edge of the map) is refunded the same way.
 
 Demand pricing does two jobs. It makes a crowd's rescue attempt cost more for each next person, so one popular Contender cannot be kept alive cheaply. And it is the economy's main sink, taking the most Seeds exactly when spectators are most engaged.
 
@@ -180,10 +185,12 @@ Seeds have no money value, which keeps the incentive to cheat low. The counter-m
 |---|---|---|
 | Multi-accounting for claims | One person makes many accounts to collect signup bonuses and daily claims. | Seeds cannot be transferred, so extra accounts cannot feed a main one directly. Guests cannot hold Seeds. Verified email to claim. Signup rate limits per network address and device. |
 | Feeding a main account through a pool | Extra accounts stake on the losing side of a small market so the main account takes their Seeds. | The 1,000 🌱 stake maximum and the 5% cut limit the gain. Markets with stakes on one side only are voided. Flag accounts that repeatedly lose to the same account in thin markets. |
-| Bots farming watch time | A script keeps a tab open to collect the drip. | The drip counts active minutes only: a visible tab and recent input. One drip stream per account at a time. The 100 🌱 daily cap bounds the gain. |
+| Bots farming watch time | A script keeps a tab open to collect the drip. | The drip counts active minutes only, added up from check to check, so showing up briefly earns nothing. Active means a watching tab that has sent something in the last five minutes; the server cannot see whether a tab is visible, so a script that keeps moving the view still counts. One drip stream per account however many tabs are open. The 100 🌱 daily cap bounds the gain. |
 | Stake, then drop to help | A spectator stakes on a Contender and then drops items to help it, or hazards to hurt its rivals. | **None. This is intended.** See below. |
 | Griefing with hazards | Repeated hornet nests or smoke bombs on one creature. | Worldwide cap of 3 hornet nests per in-game day, region cooldowns, the per-spectator rate limit and demand pricing. |
-| Staking with late knowledge | Staking after the outcome is nearly decided. | Markets lock well before they settle. Stake requests are judged by the server's clock. |
+| Flooding the server to make others' drops late | One account sends hundreds of drop requests that are bound to be refused (too soon, or a top price of 1), so the database queues up and honest drops are paid after their tick and refunded. With a stake on the outcome, this could swing a market. | Each account has one spend in progress at a time, at most 3 drop requests and 20 spend requests (retries included) per 10 seconds, all checked before any database work. Database calls give up after a few seconds instead of queueing forever, and a refusal for a changed price refreshes the prices at most once a second. |
+| Phantom drops at the map edge | A drop aimed where the jungle refuses it is refunded, so it would cost nothing, yet while pending it would count toward region cooldowns, demand prices and daily caps, blocking others. | The server refuses before charging any point the jungle would refuse; both use the same check. |
+| Staking with late knowledge | Staking after the outcome is nearly decided. | Markets lock well before they settle. The exception is `next-to-fall`, which settles on the fall even inside its open window; stakes placed at or after the deciding tick are returned. After a server restart, stakes wait until the jungle is past the moments already shown. Stake requests are judged by the server's clock. |
 | Double spending | Retries or simultaneous requests charge once but act twice, or act once and charge nothing. | Idempotency keys and the single transaction per spend. |
 | Tampered requests | A modified client sends a lower price or a forbidden target. | Every message is validated on the server. Prices are computed on the server. |
 | Offensive names | Display names on sponsored creatures, and later auctioned creature names. | Name filter, report button, and manual review before a name is shown publicly. See the risks in the [roadmap](roadmap.md). |

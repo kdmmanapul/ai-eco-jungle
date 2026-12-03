@@ -55,6 +55,17 @@ export type SimEvent =
       readonly killerId: CreatureId | null;
       readonly legacyPoints: number;
     })
+  | (At & {
+      readonly type: "came-of-age";
+      readonly creatureId: CreatureId;
+      readonly speciesId: SpeciesId;
+      /** The mother, or null when she is unknown (the first generation). */
+      readonly parentId: CreatureId | null;
+    })
+  | (At & { readonly type: "colony-collapsed"; readonly colonyId: EntityId; readonly speciesId: SpeciesId })
+  | (At & { readonly type: "colony-founded"; readonly colonyId: EntityId; readonly speciesId: SpeciesId })
+  /** The safety net: a species close to dying out got a small group of newcomers at the map edge. */
+  | (At & { readonly type: "newcomers-arrived"; readonly speciesId: SpeciesId; readonly count: number })
   | (At & { readonly type: "lightning" })
   | (At & { readonly type: "migration"; readonly speciesId: SpeciesId; readonly count: number })
   | {
@@ -63,7 +74,14 @@ export type SimEvent =
       readonly regionId: RegionId;
       readonly weather: WeatherId;
     }
-  | { readonly type: "director-event"; readonly tick: number; readonly eventId: DirectorEventId }
+  | {
+      readonly type: "director-event";
+      readonly tick: number;
+      readonly eventId: DirectorEventId;
+      /** The region it was aimed at, or null when it covers the whole map. */
+      readonly regionId: RegionId | null;
+    }
+  | { readonly type: "species-extinct"; readonly tick: number; readonly speciesId: SpeciesId }
   | { readonly type: "flood-started"; readonly tick: number; readonly finale: boolean }
   | { readonly type: "flood-level"; readonly tick: number; readonly level: number }
   | { readonly type: "flood-ended"; readonly tick: number }

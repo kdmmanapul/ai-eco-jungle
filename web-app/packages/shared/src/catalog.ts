@@ -48,6 +48,8 @@ export interface SpeciesDef {
   readonly startingCount: number;
   /** Species it hunts. */
   readonly prey: readonly string[];
+  /** Species it takes only while they are young (canon: the python). */
+  readonly youngPrey?: readonly string[];
   /** Plants and fungi it eats on purpose. */
   readonly plants: readonly string[];
   readonly art: "large" | "small";
@@ -78,6 +80,7 @@ export const SPECIES = {
     group: "predator",
     startingCount: 105,
     prey: ["frog", "toucan"],
+    youngPrey: ["monkey", "capybara"],
     plants: [],
     art: "large",
     nocturnal: true,
@@ -211,6 +214,28 @@ export const ITEMS = {
 } as const satisfies Record<string, ItemDef>;
 export type ItemId = keyof typeof ITEMS;
 export const ITEM_IDS = keys(ITEMS);
+
+// ---------- prediction markets (canon section 6) ----------
+export const MARKET_KINDS = ["season-winner", "survive-the-night", "next-to-fall", "population-over-under"] as const;
+export type MarketKind = (typeof MARKET_KINDS)[number];
+export const MARKET_STATUSES = ["open", "locked", "settled", "void"] as const;
+export type MarketStatus = (typeof MARKET_STATUSES)[number];
+
+/** Why a ledger row exists (documentation/architecture/data-model.md, `ledger_entries.reason`). */
+export const LEDGER_REASONS = [
+  "signup-bonus",
+  "daily-claim",
+  "watch-drip",
+  "drop",
+  "drop-refund",
+  "stake",
+  "stake-award",
+  "stake-refund",
+  "vote-boost",
+  "sponsorship",
+  "admin-adjust",
+] as const;
+export type LedgerReason = (typeof LEDGER_REASONS)[number];
 
 // ---------- the director (canon section 7) ----------
 export const DIRECTOR_EVENTS = {

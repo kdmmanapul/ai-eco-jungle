@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+/* The canon palette (assets/brand/palette.json) as theme tokens: bg-canopy-900, text-amber-400 and so on. */
+@theme {
+  --color-canopy-900: #0f2a1d;
+  --color-canopy-700: #1f4d33;
+  --color-canopy-500: #2f7d4f;
+  --color-leaf-400: #58b368;
+  --color-leaf-300: #8fd694;
+  --color-moss-500: #7a9a3a;
+  --color-soil-800: #3b2a1e;
+  --color-soil-600: #6b4a32;
+  --color-soil-400: #9c7350;
+  --color-sand-300: #d9c08a;
+  --color-water-700: #145c73;
+  --color-water-500: #2396b0;
+  --color-water-300: #7fd1de;
+  --color-rock-700: #4a4f57;
+  --color-rock-500: #7b828c;
+  --color-rock-300: #b3b9c2;
+  --color-swamp-600: #4b5d3a;
+  --color-swamp-400: #76875a;
+  --color-ember-500: #e4572e;
+  --color-amber-400: #f5b841;
+  --color-glow-400: #5ce1c6;
+  --color-crimson-500: #c8324b;
+  --color-bone-100: #f4efe3;
+  --color-ink-900: #12181b;
+  --color-night-800: #1b2440;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--color-ink-900);
+  color: var(--color-bone-100);
+}

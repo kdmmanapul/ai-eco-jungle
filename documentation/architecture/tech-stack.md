@@ -2,7 +2,7 @@
 
 Every technology choice for EcoFight, why it was made, and the main alternative that was rejected. The structure these pieces form is described in [overview.md](overview.md).
 
-**Versions.** This document names major versions only where the choice depends on one (PixiJS v8, Node 24). Exact versions of every dependency are pinned at scaffold time in Phase 1 (see [roadmap.md](../product/roadmap.md)) through `pnpm-lock.yaml`, and installs in CI and on Render use `--frozen-lockfile`. Do not copy version numbers from memory into `package.json`; install the current release and let the lockfile record it.
+**Versions.** This document names major versions only where the choice depends on one (Node 24). Exact versions of every dependency are pinned at scaffold time in Phase 1 (see [roadmap.md](../product/roadmap.md)) through `pnpm-lock.yaml`, and installs in CI and on Render use `--frozen-lockfile`. Do not copy version numbers from memory into `package.json`; install the current release and let the lockfile record it.
 
 ## 1. The framework decision: Next.js plus a game server
 
@@ -16,7 +16,7 @@ With that settled, the comparison for the website itself:
 | Link previews when sharing ("Kira the Jaguar survived day 12!") | Yes: `next/og` generates share images | No: needs a separate service |
 | Auth, pages that read the database, API routes | Built in | Must be built on the game server |
 | Dev speed, simplicity, bundle size | Heavier, more conventions | Better: very fast, minimal |
-| Live canvas (PixiJS) | Works as a client-only component | Better: natural fit |
+| Live canvas (WebGL) | Works as a client-only component | Better: natural fit |
 | Render hosting | Web service (`next start`) on a paid instance that never sleeps | Static site (free CDN) |
 
 **Decision: Next.js.** EcoFight is a spectator and social product: shareable creature and season pages and search visibility drive growth, and Next.js does those well. Its weak spots (WebSockets, long-running loops) are covered by the game server. Vite would be the better pick only for a pure game client with no public pages. Recorded in [ADR 0001](adr/0001-nextjs-plus-game-server.md).
@@ -35,7 +35,7 @@ With that settled, the comparison for the website itself:
 |---|---|---|
 | **Next.js (App Router) + React** | See section 1. Server components do the read-only database queries for public pages. | Vite SPA (table above). |
 | **Tailwind CSS** | Utility classes keep styling next to markup and make the canon palette available as theme tokens (`canopy-900`, `amber-400`, ...). | CSS Modules: fine, but slower to iterate and harder to keep consistent with the palette. |
-| **PixiJS v8 + pixi-viewport** | A 2D WebGL/WebGPU renderer that draws thousands of sprites at 60 fps, with pan/zoom/follow handled by pixi-viewport. Loaded as a client-only component with `next/dynamic` and `ssr: false`, because it needs a browser graphics context. See [ADR 0004](adr/0004-isometric-2d-with-pixijs.md). | Three.js (true 3D): far more asset and camera work for no gain in a fixed isometric view. Phaser: a full game framework whose scene/physics model the client does not need, since the server owns all game logic. |
+| **Three.js** | A 3D WebGL renderer that draws thousands of the same model in one call (instancing), with real light, shadow and a camera that can turn and tilt. Loaded as a client-only component with `next/dynamic` and `ssr: false`, because it needs a browser graphics context. Chosen after comparing 2D and 3D prototypes ([ADR 0006](adr/0006-full-3d-with-threejs.md)). | PixiJS (2D): the first choice (ADR 0004), dropped because a fixed camera hides the action and depth has to be faked. A game engine such as Babylon.js or PlayCanvas: more than the client needs. |
 | **Better Auth** with the **anonymous** plugin and the **JWT/JWKS** plugin | Runs inside the Next.js app with its tables in our own Postgres, so there is no external auth vendor. The anonymous plugin gives guests a session so they can watch; the JWT plugin signs the game token and publishes public keys the game server uses to verify it. | Auth.js (NextAuth): no built-in anonymous users or JWKS issuing. A hosted provider (Clerk, Auth0): monthly cost and user data outside our database. |
 
 ## 4. Game server (`@ecofight/game-server`)
@@ -59,7 +59,7 @@ With that settled, the comparison for the website itself:
 
 | Choice | Why | Main alternative rejected |
 |---|---|---|
-| **Postgres (Render Postgres)** | Transactions for the ledger, unique constraints for idempotency keys, advisory locks for the single-instance guarantee, `jsonb` for flexible event payloads. One database for both apps. | SQLite on a disk: one writer only and no managed backups on Render. MongoDB: weaker fit for ledger invariants. |
+| **Postgres on Supabase** | Transactions for the ledger, unique constraints for idempotency keys, advisory locks for the single-instance guarantee, `jsonb` for flexible event payloads. One database for both apps. Hosted by Supabase (only its Postgres: no Supabase Auth, Realtime or Data API), chosen by the owner over Render Postgres ([ADR 0007](adr/0007-database-on-supabase.md)). Tests and offline work use a throwaway local PostgreSQL from `embedded-postgres`, with no Docker. | Render Postgres: the first plan, private network to the services. SQLite on a disk: one writer only and no managed backups. MongoDB: weaker fit for ledger invariants. |
 | **Drizzle ORM** in `@ecofight/db` | Schema written in TypeScript, SQL-like queries with full types, plain SQL migration files that are reviewed and committed. Light enough to use from both apps. | Prisma: heavier runtime and a separate schema language. Raw SQL only: no shared types. |
 | **Render Key Value + Socket.IO Redis adapter: later** | Needed only when one game server process cannot fan out to all spectators (Phase 5). Not part of the MVP. | Adding it now: cost and moving parts without a measured need. |
 

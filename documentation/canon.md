@@ -35,7 +35,9 @@ Do not use real-money or gambling words in the product: no "bet", "wager", "odds
 | `glowcap-grove` | Glowcap Grove | Swamp and fungi. Both mushroom species concentrate here. |
 | `stone-teeth` | Stone Teeth | Rock outcrops, sparse food, python dens. |
 
-- **Elevation is drawn as steps.** Each level raises the ground by 32px (the depth of a tile's side face), so higher ground shows as terraces with cliff faces. Rivers run one or two levels below the plateaus they cross, and fall where the ground steps down.
+- **Elevation.** In the 3D view each level raises the ground by 0.9 of a tile, and the steps between levels are smoothed into slopes, so higher ground shows as hills and ridges; rivers run one or two levels below the plateaus they cross, in gorges, and run white where the ground drops. The shape of the hills comes from the season seed, so it is the same for every spectator. (In the 2D reference art each level is a 32px step with a cliff face.)
+- **Shares of the map** are the same for every seed: about 8% water (one river from edge to edge, lakes, and watering holes everywhere), 10% rock, 12% swamp, 22% grass, mud along the banks, jungle floor for the rest; 24% of the map is at elevation 1 or higher, 12% at 2 or higher, 5% at 3.
+- **Flood order.** Every land tile has a flood key, `elevation × 60 + min(steps to water, 59)`; water is 0. A tile is under water when its key is at or below the flood level, so a whole elevation level goes under, nearest the water first, before the next begins.
 - Landmarks are one-off places that spectators can recognise and name. The 500 × 500 map has one of each. They are scenery: they do not change the simulation. Art is in `assets/landmarks/<id>.svg`.
 
 | Landmark id | Names (the first is the default; the others are used when a map has several) |
@@ -106,10 +108,46 @@ The loop: plants → herbivores → predators → carcasses → ants and fungi �
 - Actions (what it has decided to do): `forage`, `hunt`, `flee`, `drink`, `rest`, `mate`, `flock`, `wander`.
 - Activities (what its body is doing, which is what the renderer draws): `idle`, `walk`, `run`, `eat`, `drink`, `sleep`, `hide`, `fight`, `strike`, `swim`.
 - Needs are stored as whole numbers in hundredths (0 to 10,000) and shown as 0 to 100.
+- A creature is **young** until it is 15 in-game hours old (`LIFE.adultAgeTicks`).
+
+### Tuned numbers (Phase 1)
+
+These were set with the simulation harness. The code reads them from `TUNING` in `web-app/packages/shared/src/tuning.ts`, which also holds the smaller numbers (scores, ranges, damage) not repeated here. Change both together.
+
+| Id | Walk / sprint (tiles per real second) | Sight (tiles) | Sprint lasts (s) | Hunger per in-game hour (points) | Thirst per hour | Looks for food at hunger | Body (points of food) | Lifespan (in-game days, ±20%) | Litter | Carries young (hours) | Hours between litters, at least | Crowded above (of its kind, within tiles) | Carrying capacity |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `jaguar` | 1.5 / 4.4 | 7 | 7 | 1.1 | 4.5 | 50 (30 at night) | 160 | 20 | 1–2 | 40 | 20 | 4 within 28 | 87 |
+| `python` | 0.5 / 2.5 | 7 | 5 | 0.3 | 2.5 | 50 | 60 | 28 | 1–2 | 36 | 16 | 4 within 18 | 131 |
+| `crocodile` | 0.6 / 3.4 | 4 | 3 | 0.3 | 2.0 | 50 | 140 | 32 | 1–2 | 36 | 16 | 5 within 14 | 112 |
+| `harpy-eagle` | 2.6 / 6.0 | 8 | 6 | 1.7 | 4.5 | 50 | 60 | 20 | 1–2 | 40 | 20 | 4 within 30 | 87 |
+| `capybara` | 1.0 / 3.3 | 6 | 12 | 8.5 | 7.5 | 48 | 120 | 14 | 2–4 | 30 | 12 | 16 within 14 | 875 |
+| `tapir` | 0.9 / 3.1 | 5 | 12 | 8.5 | 7.5 | 48 | 200 | 22 | 1 | 40 | 20 | 8 within 16 | 350 |
+| `monkey` | 1.4 / 3.7 | 7 | 12 | 8.5 | 7.5 | 48 | 80 | 16 | 1–2 | 30 | 14 | 12 within 12 | 662 |
+| `toucan` | 2.0 / 4.6 | 7 | 12 | 7.0 | 7.0 | 48 | 40 | 12 | 2–3 | 24 | 12 | 9 within 12 | 525 |
+| `frog` | 0.6 / 2.4 | 3 | 10 | 5.0 | 4.0 | 48 | 40 | 10 | 3–5 | 20 | 10 | 12 within 8 | 1,312 |
+
+How the numbers are used:
+
+- **Hunger and thirst** rise at the hourly rate (40% of it asleep, 60% for the young). At 100 the creature loses health instead: 2.86 times the hourly rate per hour, so a capybara starves in about 4 hours and a python in about 5 days. Health comes back at 15 points per hour when hunger and thirst are both under 70, twice that asleep.
+- **Thirst** sends a creature to water at 62 (70 for the two birds). Rain takes thirst away; drought multiplies it by 1.7 and a heatwave by 1.35.
+- **A meal:** a graze takes 35 points off hunger, a portion of berries, figs or bamboo 70, a bite of meat up to 40, a meal of insects up to 40. A hunter eats from its kill until it is full and leaves the rest. Jaguars and crocodiles also eat carcasses they come across, the young of every hunter eat from their mother's kills, and any hunter scavenges once its hunger passes 80.
+- **Bodies are food.** A carcass holds the body value in the table and lasts 5 in-game hours. A newborn has 35% of an adult's body and grows the rest by eating; its belly holds 20 in-game hours of its own needs (40 points at most). A mother pays for each of her young out of what she eats, so pregnancy takes the hours in the table only when she is well fed.
+- **Sleep.** Day animals sleep at night unless hunger is above 60 or thirst above 55, and wake at 85 or 70. The night animals (jaguar, python, crocodile, frog) doze through the day only while hunger is under 25.
+- **Breeding** needs an adult female with health 60 or more and hunger 60 or less, a male within reach, no crowding (the table), and room: a species stops breeding at **125% of its starting count**, counting young not yet born. That is what the jungle can carry of the species.
+- **Traits** start within 8 of the species' baseline and each newborn's are the average of its parents', plus or minus 3. Baselines for strength / stealth / aggression: jaguar 80/70/75, python 55/75/50, crocodile 85/65/80, harpy eagle 60/50/65, capybara 35/45/20, tapir 75/40/55, monkey 35/50/35, toucan 20/45/20, frog 10/55/10. Speed and perception start at 50 for all.
+- **A strike** kills 62% of the time, wounds (40 health) 23%, and misses the rest; each point of strength the hunter has over its prey adds 0.3% to the kill, catching prey asleep or busy adds 15%, a young hunter loses 20%. A tapir that sees it coming throws the hunter off 20% of the time and costs it 30 health.
+- **The python and the crocodile ambush:** they lie still (and are then noticed only from under a tile away), strike at what comes within 1.5 tiles or is asleep or busy within reach, and go looking for prey only when hunger passes 60 (a pregnant one, feeding her young, is soon that hungry). The crocodile also takes any creature of strength 40 or less that drinks, swims or stands on the bank within 4.5 tiles.
+- **Rivals:** grown jaguars and crocodiles of the same sex that meet within 2.2 tiles fight now and then; the loser takes 28 health and runs.
+- **Plants:** a berry bush carries 2 portions and grows one back in about 14 in-game hours; bamboo 2 portions, 8 hours; a fig tree 3 portions, all back at once about 30 hours after the last is eaten; a glowcap or crimson cap 1 portion, 24 hours. Grass carries 2 grazes per tile and has a 6% chance per hour of growing one back. Rich soil is quicker (fertilized soil three times), rain 2.5 times quicker, drought half as quick. A kapok is never food.
+- **Fungi:** a glowcap gives back 50 health and cures poison; the hurt (health under 60) and the poisoned look for one within 4 tiles. A crimson cap takes 62.5 health over 2.5 in-game hours; each hungry decision a walking plant eater of average perception is tempted with a chance of 1.2% (6% in a spore bloom), nothing at perception 100.
+- **Colonies:** an ant colony starts at 3,000 insects and tops out at 5,000, a bee swarm 2,400 and 4,000; 15% of the top is the nest, which nothing can eat. A frog takes up to 200 insects (40 points) from the nearest colony within 30 tiles. Ants carry off carcasses within 6 tiles and enrich the soil 2 tiles around the nest; bees do better near plants in fruit and bring forward the regrowth of bare plants within 2 tiles. A honey thief is stung for 8 health.
+- **The safety net:** once an in-game day, a species below 15% of its starting count is sent up to 6 newcomers at the edge of the map (one new colony for the insects), reported as a `newcomers-arrived` event. It is there for the live show; the harness counts any use of it as an extinction.
 
 ### Contenders and legacy points
 
-12 Contenders per season, chosen at season start across species (never colonies). The winner is the last Contender alive; if several survive The Flood, the highest **legacy points** wins:
+12 Contenders per season, chosen at season start from the grown animals (never colonies): one jaguar, python, crocodile, harpy eagle, toucan and frog, and two each of capybara, tapir and monkey. A Contender gets no stat bonus, but does not die of old age during its season. Names come from a list per species, starting at a place the seed picks: jaguar Kira, Onyx, Sable; python Sombra, Coil, Vine; crocodile Old Snap, Gravel, Mudjaw; harpy eagle Zephyr, Talon, Gale; capybara Biscuit, Mossy, Pebble, Dumpling; tapir Tank, Dozer, Bramble, Juniper; monkey Pip, Mango, Fidget, Coco; toucan Beaky, Kiwi, Papaya; frog Hopper, Blip, Puddle.
+
+The winner is the last Contender alive; if several survive The Flood, the highest **legacy points** wins (ties go to the earlier in the lineup; if none survives, the last to fall wins):
 
 - +1 per in-game hour survived
 - +25 per offspring that reaches adulthood
@@ -136,6 +174,8 @@ Drop rules:
 - Price: `base × (1 + 0.15 × purchases of that item in the last 10 real minutes)`, capped at 3× base.
 - Per spectator: 1 drop every 20 real seconds.
 - Per region: 30 real seconds between drops of the same item.
+- A creature notices a landed drop it has a use for within 9 tiles and claims it from 0.6 tiles. Unclaimed, a drop lasts 6 in-game hours (the canteen 3). Hunters want meat, plant eaters fruit (both when hunger is above 25), the thirsty the canteen (thirst above 35), the hurt or poisoned the first aid kit (health under 80), and anyone not already painted the camo paint. A portion of meat or fruit takes 70 points off hunger.
+- Smoke lasts 20 real seconds and also calls off hunts within 9 tiles. Hornets take 3 health per real second from anything in the swarm and drive it out.
 
 ## 6. Economy (free Seeds only in the MVP)
 
@@ -168,7 +208,13 @@ Rules that go with the numbers above:
 - **Accounts.** Staking, dropping, voting and sponsoring need an account. Sponsoring is free and ends when the creature dies or the season ends.
 - **Needs.** `hunger`, `thirst`, `fear` and `mateUrge` are pressures (100 is most urgent). `energy` and `health` are reserves (0 is worst).
 
-Not yet decided (settle before the phase that builds them): the price and effect of a vote boost, cosmetics, the newborn-naming auction, drop claim radius and unclaimed lifetime, life-stage ages and lifespans, the stages of The Flood, what each director event does in numbers, and two things tried out in the world demo: spectator reactions (five emotes) with a live watching count, and a records board (top hunter, most young, eldest). The open questions are listed in `product/game-design.md`.
+Starting values chosen when the server was built (2026-12-03), open to change:
+
+- **Vote boost.** A ballot may add extra votes at 25 Seeds each, up to 250 Seeds (10 extra votes). The daily vote opens at dawn and closes 6 in-game hours later.
+- **Sponsoring.** One creature per spectator at a time.
+- **Population market.** One species a day, taking turns through the nine animal species; the line is the count at dawn plus one half.
+
+Not yet decided (settle before the phase that builds them): cosmetics, the newborn-naming auction, whether a winner's line carries into the next season, and two things tried out in the world demo: spectator reactions (five emotes) with a live watching count, and a records board (top hunter, most young, eldest). The open questions of `product/game-design.md` section 11 that Phase 1 settled are answered in sections 2, 3, 4, 5 and 7 of this file; its questions 12 to 14 (votes, sponsor limits, carry-over) wait for Phases 3 and 4.
 
 ## 7. Director events
 
@@ -180,7 +226,42 @@ Old Kapok may only pick from this list. The server enforces the limits.
 
 Daily vote: once per in-game day the director proposes 3 events; spectators vote (1 free vote each, Seeds can boost).
 
+What each event does (the simulation picks the region for the one-region events):
+
+| Event | Effect |
+|---|---|
+| `rain-burst` | Rain over one region for 4 in-game hours. |
+| `fog-bank` | Fog over one region for 5 hours: everything sees half as far. |
+| `fruit-bloom` | Every fig tree and berry bush in one region is ripe at once, and for 6 hours unborn young there grow twice as fast. |
+| `spore-bloom` | Every glowcap and crimson cap in one region is up at once; for 6 hours crimson caps tempt five times as often and the hurt look for glowcaps within 7 tiles. |
+| `migration` | Three herds of the prey species furthest below its starting count walk in at the edge of the map. |
+| `heatwave` | For 6 hours thirst rises 1.35 times as fast everywhere and sprinting by day costs half as much energy again. |
+| `drought` | Drought over every region for 24 hours. |
+| `storm` | Storm over every region for 5 hours: lightning every 2 to 6 real seconds somewhere, which takes 25 health from what it hits and scatters everything within 5 tiles; fliers move at half speed. |
+| `river-surge` | The water rises 3 flood levels over 1 real minute, holds for 3 minutes, and goes back in 36 seconds. Only the lowest banks go under. |
+| `the-flood` | The finale. It rises for the first 60% of its 6 real hours to the level that leaves 2% of the land dry, holds for 30%, and recedes in the last 10%; the season ends when the water is back. Land animals that stay in the water more than 3 seconds lose 3 health a tick. |
+
+Weather also turns by itself: each in-game hour a clear region has a 4.5% chance of rain (65%) or fog (35%) for 2 to 6 hours. Storm and drought only come from the director.
+
 ## 8. Art direction
+
+The jungle is drawn in **full 3D** (ADR 0006). The 2D art below is used in the interface and is the reference for how each thing should look; the 3D models follow the same palette and ids.
+
+### 3D models
+
+- One model per canon id: the 11 fauna, the 6 flora and fungi, the 14 decor pieces, the 8 landmarks, the 9 items and `drop-crate`. Trees also have a simpler far-away model (`kapok-tree-far`, `fig-tree-far`).
+- Style: realistic. Animals, landmarks and props are textured models; the land is photographic ground, grass that moves in the wind, clear water and tree crowns of photographed leaves. The owner chose this over the first low-poly look on 2026-12-02. A thing without a model file falls back to a code-built low-poly shape in palette colors.
+- Files: models in `assets/models/`, ground, bark and leaf pictures in `assets/textures/`, each listed in its `manifest.js`. A bird has a second model, `<id>-flying`, used while it is in the air.
+- Conventions: y is up; the model stands on y = 0 at the origin; animals face +X; one unit is one tile. A capybara is about 0.7 long, a kapok tree about 2.8 tall, a landmark about 2.5 across.
+- Sources: built in code (`assets/world-demo/models3d.js`) or a `.glb` file listed in `assets/models/manifest.js`, which replaces the code-built one.
+- Animal parts that move are labelled 1–4 legs, 5 head, 6 tail, 7 jaw, 8–9 wings; the python's body is labelled along its length. In a model file the pieces are named instead: `leg_fl`, `leg_fr`, `leg_bl`, `leg_br`, `head`, `tail`, `jaw`, `wing_l`, `wing_r`, each with its origin at its joint.
+
+### Sound
+
+Sounds are made in the browser unless a recording is listed in `assets/audio/manifest.js`. Sound names: `hit`, `whiff`, `roar`, `growl`, `screech`, `squeak`, `splash`, `thunder`, `rumble`, `thud`, `whistle`, `chime`, `sting`, `fanfare`, `chirp`, `cricket`, `croak`. Music moods: `day`, `night`, `storm`, `flood`.
+
+### 2D art
+
 
 Style: flat vector, 2.5D isometric, light from the top-left. Two or three tones per surface, no photographic gradients. Outlines are a darker tone of the same hue (1.5–2px), never pure black. Creatures and items sit on a soft ground shadow: an ellipse filled `#12181B` at 25% opacity.
 
@@ -246,7 +327,8 @@ UI icon ids: `seed-coin`, `health`, `hunger`, `thirst`, `energy`, `fear`, `map-p
 
 | Thing | Name |
 |---|---|
-| Render services | `ecofight-web`, `ecofight-game`, `ecofight-db` |
+| Render services | `ecofight-web`, `ecofight-game` |
+| Database | `ecofight-db`: a Supabase project (production), another for development ([ADR 0007](architecture/adr/0007-database-on-supabase.md)) |
 | Workspace packages | `@ecofight/web`, `@ecofight/game-server`, `@ecofight/sim`, `@ecofight/shared`, `@ecofight/db`, `@ecofight/sim-harness` |
 | Workspace paths | `web-app/apps/web`, `web-app/apps/game-server`, `web-app/packages/{sim,shared,db}`, `web-app/tools/sim-harness` |
 
@@ -259,6 +341,7 @@ Environment variables:
 | Variable | Used by | Purpose |
 |---|---|---|
 | `DATABASE_URL` | both | Postgres connection string |
+| `DATABASE_CA_CERT` | both | The database server's root certificate (PEM), to verify TLS |
 | `NEXT_PUBLIC_GAME_WS_URL` | web | Public address of the game server |
 | `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` | web | Auth |
 | `GAME_JWKS_URL` | game | Where the game server fetches the web app's public keys to verify game tokens |

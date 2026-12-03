@@ -1,0 +1,97 @@
+# Checks every push and pull request (documentation/product/roadmap.md, Phase 1: "The harness runs in continuous
+# integration and fails the build when a balance rule breaks").
+#   checks:   typecheck, lint and the unit tests of every package (the database tests start their own PostgreSQL)
+#   balance:  a short harness run on the standard seeds, when the simulation or its numbers changed
+#   nightly:  the full season on 20 seeds, once a night (it takes a few hours)
+name: ci
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 18 * * *" # 02:00 in Manila
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: web-app/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          cache-dependency-path: web-app/pnpm-lock.yaml
+      - run: pnpm -C web-app install --frozen-lockfile
+      - run: pnpm -C web-app typecheck
+      - run: pnpm -C web-app lint
+      - run: pnpm -C web-app test
+
+  balance:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Did the simulation change?
+        id: changed
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || git diff --name-only HEAD~1 HEAD | grep -qE '^web-app/(packages/(sim|shared)|tools/sim-harness)/'; then
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=no" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: pnpm/action-setup@v4
+        if: steps.changed.outputs.run == 'yes'
+        with:
+          package_json_file: web-app/package.json
+      - uses: actions/setup-node@v4
+        if: steps.changed.outputs.run == 'yes'
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          cache-dependency-path: web-app/pnpm-lock.yaml
+      - if: steps.changed.outputs.run == 'yes'
+        run: pnpm -C web-app install --frozen-lockfile
+      - name: Harness, 8 seeds for 15 in-game days
+        if: steps.changed.outputs.run == 'yes'
+        run: pnpm -C web-app sim:harness run --seeds 1..8 --days 15 --out reports/ci
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.changed.outputs.run == 'yes'
+        with:
+          name: harness-report
+          path: web-app/reports/ci
+
+  nightly:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: web-app/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+          cache-dependency-path: web-app/pnpm-lock.yaml
+      - run: pnpm -C web-app install --frozen-lockfile
+      - name: Harness, full season on 20 seeds
+        run: pnpm -C web-app sim:harness run --seeds 1..20 --season --quick --out reports/nightly
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nightly-harness-report
+          path: web-app/reports/nightly

@@ -25,3 +25,10 @@ Thumbs.db
 
 # personal Claude Code settings (the shared ones in .claude/settings.json are committed)
 .claude/settings.local.json
+
+# the local development database (web-app/.local/pg, started by `pnpm -C web-app --filter @ecofight/db local`)
+.local/
+
+# art copied from assets/ by apps/web/scripts/sync-assets.mjs
+web-app/apps/web/public/assets/
+next-env.d.ts

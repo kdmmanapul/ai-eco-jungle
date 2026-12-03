@@ -17,7 +17,7 @@ Related documents: [tech-stack.md](tech-stack.md), [simulation.md](simulation.md
      │                                   │ SQL (reads; auth tables read/write)
      │                                   ▼
      │                   ┌──────────────────────────────────────────────┐
-     │                   │ ecofight-db  (Render Postgres, Drizzle ORM)  │
+     │                   │ ecofight-db  (Postgres on Supabase, Drizzle) │
      │                   └──────────────────────────────────────────────┘
      │                                   ▲
      │                                   │ SQL (ledger, markets, drops, snapshots, ...)
@@ -42,9 +42,9 @@ The one decision everything else follows from: **the simulation runs in a single
 
 | Service | Workspace package | Path | Responsible for | Not responsible for |
 |---|---|---|---|---|
-| `ecofight-web` | `@ecofight/web` | `web-app/apps/web` | Pages (App Router), sign-in and guest sessions (Better Auth), issuing the game token, the JWKS endpoint, server-rendered public pages (seasons, creature profiles, leaderboards), share images, the PixiJS canvas as a client-only component | Any game rule, any Seeds change, any write to game tables |
+| `ecofight-web` | `@ecofight/web` | `web-app/apps/web` | Pages (App Router), sign-in and guest sessions (Better Auth), issuing the game token, the JWKS endpoint, server-rendered public pages (seasons, creature profiles, leaderboards), share images, the Three.js canvas as a client-only component | Any game rule, any Seeds change, any write to game tables |
 | `ecofight-game` | `@ecofight/game-server` | `web-app/apps/game-server` | The tick loop, applying drops and director events, opening/locking/settling prediction markets, the Seeds ledger, votes, sponsorships, narrator and director calls, world snapshots, streaming the world to browsers | Rendering pages, sign-in flows |
-| `ecofight-db` | n/a | n/a | Durable state: accounts, ledger, seasons, markets, drops, snapshots, narrations | n/a |
+| `ecofight-db` | n/a | n/a | Durable state: accounts, ledger, seasons, markets, drops, snapshots, narrations. A Supabase project ([ADR 0007](adr/0007-database-on-supabase.md)) | n/a |
 
 ### Packages
 
@@ -75,7 +75,7 @@ Dependency direction: `shared` ← `sim` ← `game-server`; `shared` ← `web`; 
 ### (a) A guest opens the site and sees the live jungle
 
 1. The browser requests `/` from `ecofight-web`. Next.js server-renders the page shell (header, season summary read from Postgres, feed placeholders). No session is created during server rendering, so crawlers do not create database rows.
-2. The page hydrates. The canvas component is loaded with `next/dynamic` and `ssr: false`, because PixiJS needs the browser's WebGL/WebGPU context.
+2. The page hydrates. The canvas component is loaded with `next/dynamic` and `ssr: false`, because Three.js needs the browser's WebGL/WebGPU context.
 3. The client has no session, so it calls Better Auth's anonymous sign-in. This creates a guest user (flagged anonymous) and a session cookie on the web origin.
 4. The client asks the web app for a **game token**: a short-lived JWT signed with the web app's private key, with claims for the user id and whether the user is a guest.
 5. The client opens a Socket.IO connection (WebSocket transport, msgpack parser) to `NEXT_PUBLIC_GAME_WS_URL`, passing the token in the handshake `auth` field.

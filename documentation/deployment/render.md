@@ -1,6 +1,6 @@
-# Deploying EcoFight on Render
+# Deploying EcoFight on Render (with the database on Supabase)
 
-How EcoFight runs on [Render](https://render.com): which services exist, what each needs, how deploys and shutdowns work, and how to operate it. Service names and environment variables come from [canon.md](../canon.md); every variable is described in [env-vars.md](env-vars.md); the draft Blueprint is [render.yaml.example](render.yaml.example). The system itself is described in [architecture/overview.md](../architecture/overview.md).
+How EcoFight runs on [Render](https://render.com), with its database on [Supabase](https://supabase.com) ([ADR 0007](../architecture/adr/0007-database-on-supabase.md)): which services exist, what each needs, how deploys and shutdowns work, and how to operate it. Service names and environment variables come from [canon.md](../canon.md); every variable is described in [env-vars.md](env-vars.md); the draft Blueprint is [render.yaml.example](render.yaml.example). The system itself is described in [architecture/overview.md](../architecture/overview.md).
 
 Render facts in this document were checked against Render's documentation on 2026-12-01. Items marked **verify at deploy time** were not confirmed or are likely to change (prices above all). The first deploy happens in Phase 2 ([roadmap.md](../product/roadmap.md)).
 
@@ -12,10 +12,18 @@ A Render **web service** is a long-running process with a public HTTPS address; 
 |---|---|---|---|
 | `ecofight-web` | Web service, Node | Smallest **paid** instance to start | Free web services spin down after 15 minutes without traffic and take about a minute to wake, which is a poor first impression and breaks the JWKS endpoint the game server depends on. Paid also allows more than the free tier's limits. |
 | `ecofight-game` | Web service, Node, **exactly 1 instance** | **Paid**, never free. Start with the smallest paid instance; move up one size if tick time or memory alerts fire | A free instance spinning down would freeze the simulation. The pre-deploy command (migrations) is only available on paid instances. The simulation is single-threaded, so more CPU cores do not help; a faster or less shared core does. |
-| `ecofight-db` | Render Postgres | **Paid** | Free Postgres databases expire 30 days after creation and have no backups or recovery. Paid databases have point-in-time recovery. |
+| `ecofight-db` | A Supabase project (not on Render) | **Paid** for production | The free plan pauses a project after 7 days of low activity and is for development only. A paid plan has backups and no pausing. Use a second, free project for development. |
 | Render Key Value | not in the MVP | n/a | Added in Phase 5 with the Socket.IO Redis adapter when one process can no longer fan out to all spectators. |
 
-Put all three in the **same region** so the services reach the database over Render's private network. The region cannot be changed after creation.
+Put the two services in one Render region and the Supabase project in the nearest Supabase region: every query crosses the internet between them, over TLS. Neither region can be changed after creation.
+
+### Setting up the Supabase project
+
+1. Create the project (paid plan for production). Note the Postgres major version it runs and pin `embedded-postgres` in `web-app/packages/db` to the same major, so the tests run on what production runs.
+2. **Database settings:** turn on "Enforce SSL on incoming connections" and download the root certificate; it becomes `DATABASE_CA_CERT` on both services.
+3. **Data API settings:** turn the Data API off. EcoFight never uses it, and with it on, Supabase serves the tables in `public` over REST. The migrations also enable row level security on every table and revoke the `anon` and `authenticated` roles, as a second lock on the same door.
+4. **Connection strings** (Connect button): the **session-mode pooler** (port 5432, user `postgres.<project-ref>`) for `ecofight-game`, and the **transaction-mode pooler** (port 6543) for `ecofight-web`. Add `?sslmode=verify-full` to both. The game server must not use the transaction-mode pooler: the world lock lives in its session, and transaction mode hands sessions around.
+5. Connection budget: the smallest sizes allow 60 Postgres connections and a pooler pool of 15. The game server uses up to 11, the web app up to 5.
 
 ## 2. Repository layout and build commands
 
@@ -39,8 +47,8 @@ The repository root is `ecofight/`; the pnpm workspace is in `web-app/`. The Blu
 1. **Prerequisites.** The code is in a Git repository on a provider Render can read. Phase 2 code exists: both apps build, `/api/health` and `/health` respond, migrations exist. Have the Anthropic API key ready (optional for a first deploy: without it the narrator uses templates).
 2. **Create the Blueprint.** Copy `documentation/deployment/render.yaml.example` to the repository root as `render.yaml`. Choose the region and plan values, then commit and push.
 3. **Validate it.** Check the file against Render's current Blueprint specification (field names and plan identifiers change over time). Render validates the file when you create the Blueprint and reports errors before anything is created.
-4. **Create the Blueprint in the Render Dashboard** (New → Blueprint, select the repository). Render lists `ecofight-web`, `ecofight-game` and `ecofight-db` and asks for the values marked `sync: false` (`ANTHROPIC_API_KEY`). Note that Render prompts for these only on initial creation.
-5. **Let the first deploy run.** The database is created, both services build, the game server's pre-deploy command applies migrations, and both services start.
+4. **Create the Blueprint in the Render Dashboard** (New → Blueprint, select the repository). Render lists `ecofight-web` and `ecofight-game` and asks for the values marked `sync: false`: `DATABASE_URL` and `DATABASE_CA_CERT` for each (section 1, "Setting up the Supabase project") and `ANTHROPIC_API_KEY`. Note that Render prompts for these only on initial creation.
+5. **Let the first deploy run.** Both services build, the game server's pre-deploy command applies migrations, and both services start.
 6. **Fix the cross-service URLs.** Each service gets an address of the form `https://<name>.onrender.com`; if the name was taken, Render adds a suffix. Compare the real addresses with the four URL variables (`BETTER_AUTH_URL`, `NEXT_PUBLIC_GAME_WS_URL`, `GAME_JWKS_URL`, `WEB_ORIGIN`) and correct them in `render.yaml`. `NEXT_PUBLIC_GAME_WS_URL` is compiled into the browser bundle at build time, so the web app must be **rebuilt**, not just restarted, after it changes.
 7. **Check health.** Open `https://<web>/api/health` and `https://<game>/health`. The game server's response should report `role: "live"` and a rising tick.
 8. **Check the world.** Open the site as a guest: the jungle should appear and move. In the game server logs, confirm "advisory lock acquired", "season created" (first boot) and a "snapshot saved" line every 30 seconds.
@@ -70,7 +78,7 @@ What spectators experience during a deploy: those already connected stay on the 
 
 Rules that keep the lock sound:
 
-- The lock connection is a **direct** connection (the `connectionString` property), never a pooled one: a connection pooler can hand the session to someone else.
+- The lock connection keeps its session: Supabase's session-mode pooler or a direct connection, never the transaction-mode pooler, which hands the session to someone else between transactions.
 - If the lock connection drops, the server pauses the tick loop immediately and behaves as standby until it holds the lock again. Before resuming from memory it checks that no newer snapshot was written by another instance; if one was, it reloads from the database.
 - `numInstances` stays at 1 and autoscaling stays off. A second permanent instance would sit in standby forever while receiving half the connections.
 - A possible later improvement: the standby asks the live instance to hand over as soon as it receives its first spectator connection, which shortens the waiting banner. Not needed for the MVP.
@@ -150,7 +158,7 @@ Prices change; fill this in from [Render's pricing page](https://render.com/pric
 |---|---|---|
 | `ecofight-web` web service | `<plan>` | `<verify>` |
 | `ecofight-game` web service | `<plan>` | `<verify>` |
-| `ecofight-db` Postgres compute | `<plan>` | `<verify>` |
+| `ecofight-db` Supabase plan and compute | `<plan>` | `<verify>` on Supabase's pricing page |
 | `ecofight-db` storage | `<GB>` | `<verify>` |
 | Workspace plan (affects recovery window, rollback history, team seats) | `<plan>` | `<verify>` |
 | Outbound bandwidth beyond the included amount | world deltas to all spectators, 5 per second | `<verify>` |
@@ -179,7 +187,7 @@ At the defaults, the Claude API is likely the largest line by a wide margin, and
 3. Change `WORLD_SEED` if a different world is wanted, and `SEASON_LENGTH_HOURS` if needed.
 4. Restart `ecofight-game`. With no running season it creates the next one from the seed.
 
-**Restore the database** (data loss or corruption in Postgres itself). Use point-in-time recovery from the database's Recovery page: it creates a **new** database instance at the chosen time. Check it, point `DATABASE_URL` of both services at it, and redeploy. The recovery window depends on the workspace plan (**verify at deploy time**).
+**Restore the database** (data loss or corruption in Postgres itself). Use Supabase's backups or point-in-time recovery (Database → Backups; what is available depends on the plan). A restore to a new project gives new connection strings. Check it, point `DATABASE_URL` of both services at it, and redeploy. The recovery window depends on the workspace plan (**verify at deploy time**).
 
 **Rotate a secret.** Change the value in the Dashboard and redeploy the affected service. Rotating `BETTER_AUTH_SECRET` signs everyone out. `ANTHROPIC_API_KEY` can be rotated at any time.
 

@@ -71,6 +71,51 @@ export const ECONOMY = {
   predictionCutPercent: 5,
 } as const;
 
+/** Extra limits on two items (canon section 5). An in-game day is 24 real minutes. */
+export const ITEM_LIMITS = { rainTotemPerRegionPerDay: 1, hornetNestPerDay: 3 } as const;
+
+/** The daily vote and sponsoring (canon section 6; the boost numbers are starting values). */
+export const VOTE = {
+  options: 3,
+  /** The vote opens at dawn and closes this many in-game hours later. */
+  openHours: 6,
+  /** Seeds per extra vote when boosting, and the most Seeds one ballot may add. */
+  boostSeedsPerVote: 25,
+  boostMaxSeeds: 250,
+} as const;
+export const SPONSOR = { perSpectator: 1, nameMaxLength: 24 } as const;
+
+/** Limits the game server applies to each spectator's requests (realtime-protocol.md section 6). */
+export const RATE_LIMITS = {
+  /** Drop requests, refused ones included. Separate from the 1 purchase per 20 seconds that the ledger enforces. */
+  dropPlace: { count: 3, perMs: 10_000 },
+  /** Every spend message together, retries included, counted before any database work. */
+  spendRequests: { count: 20, perMs: 10_000 },
+  predictionPlace: { count: 5, perMs: 10_000 },
+  voteCast: { count: 3, perMs: 10_000 },
+  sponsorSet: { count: 1, perMs: 10_000 },
+  subscribe: { count: 1, perMs: 2_000 },
+  view: { count: 20, perMs: 1_000 },
+  inspect: { count: 10, perMs: 1_000 },
+  connectionsPerIp: 10,
+  connectionMaxMs: 12 * 60 * 60 * 1000,
+} as const;
+
+/**
+ * The price of a drop right now (canon section 5): the base price, plus 15% for each purchase of the same item anywhere in
+ * the last ten real minutes, capped at three times the base, rounded up to a whole Seed.
+ */
+export function dropPrice(basePrice: number, recentPurchases: number): number {
+  const raised = Math.ceil((basePrice * (100 + DROPS.priceStepPercent * recentPurchases)) / 100);
+  return Math.min(raised, basePrice * DROPS.priceCapMultiple);
+}
+
+/** What the daily claim pays on a given day of a streak (day 1 pays the base). */
+export function dailyClaimAmount(streakDay: number): number {
+  const bonus = Math.min(ECONOMY.dailyStreakBonusCap, ECONOMY.dailyStreakStep * Math.max(0, streakDay - 1));
+  return ECONOMY.dailyClaim + bonus;
+}
+
 /** The in-game hour (0 to 24, with a fraction) at a tick. */
 export function hourAtTick(tick: number): number {
   return (((tick / TIME.ticksPerHour + TIME.startHour) % 24) + 24) % 24;

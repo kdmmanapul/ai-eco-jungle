@@ -222,13 +222,21 @@ export function creatureDetail(c: Creature): CreatureDetail {
   };
 }
 
-/** The ground, which never changes in a season: terrain, elevation, region and plant type, one byte per tile each, back to back. */
+/** How many one-byte-per-tile arrays `gridBytes` writes. */
+export const GRID_LAYERS = 5;
+
+/**
+ * The ground, which never changes in a season: terrain, elevation, region, plant type and flood key, one byte per tile
+ * each, back to back. The flood key is what lets a browser draw The Flood from the single flood level in `world:delta`:
+ * a tile is under water when its key is at or below that level.
+ */
 export function gridBytes(world: World): Uint8Array {
   const n = world.meta.size * world.meta.size;
-  const out = new Uint8Array(n * 4);
+  const out = new Uint8Array(n * GRID_LAYERS);
   out.set(world.tiles.terrain, 0);
   out.set(world.tiles.elevation, n);
   out.set(world.tiles.region, n * 2);
   out.set(world.tiles.flora, n * 3);
+  out.set(world.tiles.floodKey, n * 4);
   return out;
 }

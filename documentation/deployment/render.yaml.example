@@ -1,4 +1,6 @@
-# DRAFT Render Blueprint for EcoFight.
+# DRAFT Render Blueprint for EcoFight. The database is a Supabase project, not a Render
+# resource (ADR 0007), so it is not declared here: its connection strings and CA
+# certificate are secrets entered in the Dashboard.
 #
 # This file is a draft. At first deploy (Phase 2), copy it to the repository
 # root as `render.yaml` (Render only reads a Blueprint from the root) and
@@ -26,7 +28,8 @@ services:
   - type: web
     name: ecofight-web
     runtime: node
-    region: frankfurt            # choose once; all three resources must share it
+    region: frankfurt            # choose once; both services share it, and the
+                                 # Supabase project should be in the nearest region
     plan: 0.5c-512mb             # smallest PAID instance; verify the identifier.
                                  # Not `free`: free instances spin down when idle.
     buildCommand: corepack enable && pnpm -C web-app install --frozen-lockfile && pnpm -C web-app --filter @ecofight/web build
@@ -46,9 +49,9 @@ services:
         - render.yaml
     envVars:
       - key: DATABASE_URL
-        fromDatabase:
-          name: ecofight-db
-          property: connectionString   # internal, direct connection
+        sync: false              # Supabase TRANSACTION-mode pooler (port 6543), ?sslmode=verify-full
+      - key: DATABASE_CA_CERT
+        sync: false              # Supabase root certificate, PEM text
       - key: BETTER_AUTH_SECRET
         generateValue: true            # created once, kept on later syncs
       - key: BETTER_AUTH_URL
@@ -98,11 +101,12 @@ services:
         - render.yaml
     envVars:
       - key: DATABASE_URL
-        fromDatabase:
-          name: ecofight-db
-          # Use the direct connection string, NOT connectionPoolString:
-          # the advisory lock needs a real session that stays open.
-          property: connectionString
+        # Supabase SESSION-mode pooler (port 5432, user postgres.<ref>) or the
+        # direct connection, ?sslmode=verify-full. NEVER the transaction-mode
+        # pooler: the advisory lock needs a session that stays open.
+        sync: false
+      - key: DATABASE_CA_CERT
+        sync: false
       - key: WEB_ORIGIN
         value: https://ecofight-web.onrender.com        # REPLACE; exact origin, no trailing slash
       - key: GAME_JWKS_URL
@@ -123,22 +127,6 @@ services:
       - key: SEASON_LENGTH_HOURS
         value: "120"
       # PORT and NODE_ENV are provided by Render. Do not set them here.
-
-databases:
-  # --------------------------------------------------------------------------
-  # ecofight-db: Postgres for accounts, the Seeds ledger, markets, snapshots.
-  # --------------------------------------------------------------------------
-  - name: ecofight-db
-    region: frankfurt
-    plan: 0.1c-256mb             # smallest PAID plan; verify the identifier.
-                                 # Not `free`: free databases expire after 30
-                                 # days and have no backups.
-    databaseName: ecofight
-    user: ecofight
-    postgresMajorVersion: "18"   # pin; cannot be changed after creation
-    # Empty list = reachable only from Render's private network. To run admin
-    # SQL from a workstation, add that IP address here temporarily.
-    ipAllowList: []
 
 # Later (Phase 5), not part of the MVP:
 #   - type: keyvalue

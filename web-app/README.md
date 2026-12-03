@@ -2,14 +2,23 @@
 
 The EcoFight code: a pnpm workspace in TypeScript.
 
-**Status:** layout only. Each folder holds a `CLAUDE.md` describing what belongs there; the code is scaffolded in Phase 1 (see [the roadmap](../documentation/product/roadmap.md)).
+**Status (2026-12-03):** every package is built and tested.
+
+- **Simulation and harness:** complete.
+- **Game server:** runs the world with snapshots and crash replay, streams it, checks game tokens, and handles stakes, drops, votes, sponsoring, the daily claim and the watch reward. Old Kapok's narrator and director are wired in.
+- **Database package:** holds the ledger, markets, drops, votes, seasons and snapshots.
+- **Web app:** sign-in, the 3D jungle with its panels, and the public season, creature and leaderboard pages with link previews.
+
+Nothing has been deployed yet. The roadmap's done-when checks for Phases 2 to 4 still need a deployed run; see [the roadmap](../documentation/product/roadmap.md).
+
+Each folder has a `CLAUDE.md` describing what belongs there.
 
 ## Layout
 
 ```
 web-app/
 ├─ apps/
-│  ├─ web/            @ecofight/web          Next.js site and the isometric spectator view
+│  ├─ web/            @ecofight/web          Next.js site, sign-in, public pages and the 3D spectator view
 │  └─ game-server/    @ecofight/game-server  The authoritative server: simulation loop, sockets, ledger, narrator
 ├─ packages/
 │  ├─ sim/            @ecofight/sim          The deterministic simulation engine (pure, no I/O)
@@ -32,28 +41,35 @@ What may import what:
 
 How the pieces work together is in [architecture/overview.md](../documentation/architecture/overview.md). The technology choices are in [architecture/tech-stack.md](../documentation/architecture/tech-stack.md).
 
-## Phase 1 scaffold, in order
+## Running everything on your machine
 
-Phase 1 builds the simulation and its harness first, with no server and no interface, because everything else depends on a jungle that stays alive.
+There is no Docker. The local database is a real PostgreSQL started from Node (`embedded-postgres`), with its files in `web-app/.local/pg`. Production uses Supabase ([ADR 0007](../documentation/architecture/adr/0007-database-on-supabase.md)).
 
-1. Workspace root: `package.json`, `pnpm-workspace.yaml`, a shared `tsconfig.base.json` (strict), Biome config, Vitest. Pin exact versions at this point.
-2. `packages/shared`: the catalogs from [canon](../documentation/canon.md) and the id types generated from them.
-3. `packages/sim`: seeded random generator, world generation, the tick pipeline, creature needs and decisions, flora and fungi, events, snapshots.
-4. `tools/sim-harness`: the tool described in [sim-harness-spec.md](../documentation/claude/harness/sim-harness-spec.md).
-5. Tune until the harness passes on the standard seeds, and update canon with the tuned numbers.
+1. **Install:** `pnpm -C web-app install` (Node 24, pinned in `.node-version`).
+2. **Env files:** copy `apps/web/.env.example` to `apps/web/.env.local` and `apps/game-server/.env.example` to `apps/game-server/.env.local`.
+   - In the web app's file, set `BETTER_AUTH_SECRET` to 32 or more random characters (the file shows a command that makes one).
+   - In the game server's file, uncomment `DATABASE_URL` and `GAME_JWKS_URL`. `SEASON_LENGTH_HOURS=1` lets you watch a season end.
+   - Never commit these files.
+3. **Database** (first terminal; leave it running): `pnpm -C web-app --filter @ecofight/db local`. It listens on port 5433 and applies the migrations on every start.
+4. **Web app** (second terminal), on port 3000: `pnpm -C web-app dev:web`.
+5. **Game server** (third terminal), on port 4000: `pnpm -C web-app dev:game`. It waits for the world lock, loads or creates the season, then logs `jungle is live`.
+6. **Try it:** open http://localhost:3000. Create an account on `/sign-up` to receive 500 Seeds, then stake from the Predict panel or drop an item. The public pages are `/seasons`, `/season/1`, `/creature/<season>/<creature id>` and `/leaderboard`.
 
-`apps/game-server`, `apps/web` and `packages/db` follow in Phases 2 and 3.
+Variations:
 
-## Commands (available once step 1 is done)
+- **Watch only.** Without `DATABASE_URL` the game server runs a jungle that nobody can spend in and nothing saves. The web app is still needed for its pages.
+- **Narration from Claude.** Set `ANTHROPIC_API_KEY` in the game server's file. Without it, Old Kapok speaks from templates and no API calls are made.
+- **Start over.** Stop the database and delete `web-app/.local/pg` to wipe every account, season and Seed.
+
+## Commands
 
 Run from the repo root:
 
 ```
-pnpm -C web-app install
 pnpm -C web-app typecheck
 pnpm -C web-app test
 pnpm -C web-app lint
 pnpm -C web-app sim:harness run
 ```
 
-Node 24 is pinned in the repo's `.node-version`.
+Some tests start a throwaway PostgreSQL of their own (a few seconds each). They need no running database and leave nothing behind.

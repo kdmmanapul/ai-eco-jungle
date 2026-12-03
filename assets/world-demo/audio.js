@@ -44,21 +44,30 @@ const SOUNDS = { // name -> how to make it, at volume v
   cricket: v => { for (let k = 0; k < 3; k++) tone("sine", 4300, 4300, 0.035, 0.022 * v, k * 0.055); },
   croak: v => { tone("square", 175, 150, 0.11, 0.03 * v); tone("square", 165, 140, 0.13, 0.03 * v, 0.17); },
 };
+// Recorded sounds and music, when assets/audio/manifest.js lists them, take the place of the ones made here.
+const FILES = typeof AUDIO_FILES === "object" ? AUDIO_FILES : { sounds: {}, music: {} }, tracks = {};
+function playFile(name, vol) { const src = FILES.sounds[name]; if (!src) return false; const a = new Audio(src); a.volume = Math.min(1, vol * 0.8); a.play().catch(() => {}); return true; }
+function updateMusic(step) { // one track for the mood of the moment, faded in while the others fade out
+  const want = floodPhase && FILES.music.flood ? "flood" : weather === "storm" && FILES.music.storm ? "storm" : sceneNight() > 0.6 && FILES.music.night ? "night" : FILES.music.day ? "day" : "";
+  for (const name in FILES.music) { let t = tracks[name]; if (!t) { if (name !== want || !soundOn) continue; t = tracks[name] = new Audio(FILES.music[name]); t.loop = true; t.volume = 0; }   // nothing is downloaded until the sound is turned on
+    const goal = soundOn && name === want ? 0.32 : 0, v = t.volume + Math.max(-step * 0.25, Math.min(step * 0.25, goal - t.volume)); t.volume = Math.max(0, Math.min(1, v));
+    if (t.volume > 0.001 && t.paused) t.play().catch(() => {}); else if (t.volume <= 0.001 && !t.paused) t.pause(); }
+}
 function sfx(name, x, y) { // play a sound for something that happened; things off screen stay silent
-  if (!soundOn || !SOUNDS[name]) return; if (x !== undefined && !onScreen(x, y)) return;
+  if (!soundOn || !(SOUNDS[name] || FILES.sounds[name])) return; if (x !== undefined && !onScreen(x, y)) return;
   if (realNow - (lastPlay[name] || 0) < 90) return; lastPlay[name] = realNow;
-  SOUNDS[name](x === undefined ? 1 : Math.max(0.2, Math.min(1, zoom * 1.3)));
+  const vol = x === undefined ? 1 : Math.max(0.2, Math.min(1, closeness() * 1.3));
+  if (!playFile(name, vol)) SOUNDS[name](vol);
 }
 function updateAudio() { // ambience follows the weather, the hour and how much water is in view
-  if (!soundOn || realNow - audioAt < 200) return; const step = (realNow - audioAt) / 1000; audioAt = realNow;
-  const t = AC.currentTime, near = Math.max(0.25, Math.min(1, zoom * 1.5)), set = (g, v) => g.gain.setTargetAtTime(v, t, 0.5), night = sceneStats.night;
+  if (realNow - audioAt < 200) return; const step = (realNow - audioAt) / 1000; audioAt = realNow; updateMusic(step); if (!soundOn) return;
+  const t = AC.currentTime, near = Math.max(0.25, Math.min(1, closeness() * 1.5)), set = (g, v) => g.gain.setTargetAtTime(v, t, 0.5), night = sceneNight();
   set(amb.wind, 0.04 + (weather === "storm" ? 0.13 : weather === "rain" ? 0.05 : 0)); set(amb.rain, weather === "storm" ? 0.3 : weather === "rain" ? 0.18 : 0);
-  set(amb.water, Math.min(0.14, sceneStats.water * 0.5) * near); set(amb.rumble, floodPhase ? 0.5 : 0);
-  if (speed === 0) return;
-  const wet = weather === "rain" || weather === "storm", land = 1 - sceneStats.water;
+  set(amb.water, Math.min(0.14, sceneWater() * 0.5) * near); set(amb.rumble, floodPhase ? 0.5 : 0);
+  const wet = weather === "rain" || weather === "storm", land = 1 - sceneWater();
   if (Math.random() < step * 1.5 * (1 - night) * (wet ? 0.25 : 1) * land) SOUNDS.chirp(near);
   if (Math.random() < step * 3 * night * land) SOUNDS.cricket(near);
-  if ((night > 0.5 || wet) && sceneStats.water > 0.04 && Math.random() < step * 0.7) SOUNDS.croak(near);
+  if ((night > 0.5 || wet) && sceneWater() > 0.04 && Math.random() < step * 0.7) SOUNDS.croak(near);
 }
 $("sound").onclick = () => {
   if (!AC) { try { initAudio(); } catch (err) { $("sound").textContent = "Sound: unavailable"; return; } }

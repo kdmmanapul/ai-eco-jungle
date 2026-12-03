@@ -123,6 +123,20 @@ These exist to stop the jungle looking like wallpaper and to make the animals mo
 - **Landmarks** (`landmarks/`): large one-off set pieces. The ground shadow is about 200 wide and 70 tall, outlines are 2 to 2.5px, and a file may run to about 180 lines.
 - **Creature poses** (`fauna/<species>-<pose>.svg`): the renderer swaps the base file and its poses in place, so anything that differs between two files appears to move. Start each pose as a copy of the base file and change only what the pose needs. Keep the `viewBox`, ground point, colors, outline weights and markings. In `step` (the second walk frame) the head and torso stay within 1 to 2px of the base; only the limbs and tail change. In the two bird flight frames the body stays where it is in the perched file and only the wings move.
 
+## 3D models
+
+The jungle itself is drawn in 3D (canon section 8, ADR 0006). The drawings in this folder are the reference for each model's shape and colors.
+
+- **Look:** realistic. Animals, landmarks and props are textured models that look like the real thing; the land is photographic ground, moving grass, clear water and leafy crowns. A model must still read from the default camera distance, where an animal is about 60 pixels long, so keep silhouettes clean and markings bold. The palette and the 2D drawings in this folder now govern the interface, not the jungle; the code-built low-poly shapes remain only as the fallback for anything without a file.
+- **Leaves:** a tree's or bush's crown is a set of flat cards carrying a picture of leaves, round a dark solid heart. The pictures (a spray of broad leaves, a spray of small ones, a frond) are painted in code in near-white, so the card's own palette color decides the green. A model file may do the same with its own single texture; cut-out edges need an alpha channel.
+- **Conventions:** glTF binary (`.glb`); y up; standing on y = 0 at the origin; animals face +X; one unit is one tile. Sizes: capybara about 0.7 long, jaguar 0.9, kapok tree 2.8 tall, landmarks about 2.5 across (Old Kapok about 8 tall).
+- **Triangle budgets:** small plants and clutter up to 650, trees up to 600, animals up to 2,500, items up to 400, landmarks up to 16,000 (there are only eight). Everything else is drawn by the hundred or the thousand.
+- **One mesh and one material per model**, with a single base-colour picture: 256 px for clutter, 512 px for animals, 1024 px for landmarks, in WebP. No shine or bump maps: the game lights every model the same simple way.
+- **Animals:** no skeleton. Supply the legs, head, tail, jaw and wings as separate pieces of the same model, each named for what it is (`leg_fl`, `leg_fr`, `leg_bl`, `leg_br`, `head`, `tail`, `jaw`, `wing_l`, `wing_r`; "Leg Front Left" and "hindLegR" are read the same way) and each with its origin at the joint it turns about. Anything inside a named group moves with it, so ears go in `head`. Pieces without such a name move with the body. A snake has no pieces: list it with `slither: true` and its body bends along its length.
+- **Animals that come as one fused piece** (generated models do): list them with `walk: "four"` and the legs, head and tail are found from where they are; `cuts` tunes where (`legTop`, `tail`, `head` as fractions of height and length, `legOut` for a low-slung animal). Generate four-legged animals standing square, side-on, legs straight and apart, tail out behind; a snake stretched straight. A bird needs two files: `<id>` standing with its wings folded, and `<id>-flying` with them spread level, listed with `walk: "wings"`.
+- **Placing a file:** `length` or `height` sizes it and stands it on the ground; `turn` (degrees) faces it along +X; `tip` lays down one that came standing on end. Check the result on `models-preview.html`.
+- **Adding a file:** put it in `assets/models/` and list it in `assets/models/manifest.js` under its canon id. It replaces the code-built model in `assets/world-demo/models3d.js`.
+
 ## Naming
 
 - kebab-case, lower case, `.svg`.

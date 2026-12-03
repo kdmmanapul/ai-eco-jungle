@@ -64,11 +64,11 @@ What gets built:
 
 Done when:
 
-- [ ] Running the same seed twice produces the identical world state at the end, checked by comparing a hash of the state.
-- [ ] The simulation package has no network, file, database, wall-clock or unseeded-random calls. The determinism hook and a test both enforce it.
-- [ ] The harness runs a full 300-in-game-day season on at least 20 different seeds, and on every seed no species is extinct before The Flood begins.
+- [x] Running the same seed twice produces the identical world state at the end, checked by comparing a hash of the state.
+- [x] The simulation package has no network, file, database, wall-clock or unseeded-random calls. The determinism hook and a test both enforce it.
+- [ ] The harness runs a full 300-in-game-day season on at least 20 different seeds, and on every seed no species is extinct before The Flood begins. *(2026-12-02: passes on 4 seeds, about 56 minutes for the four; pythons ran low in one of them. The 20-seed run has not been done.)*
 - [ ] On those runs the predator-to-prey ratio stays inside the range written in the harness spec.
-- [ ] One simulation tick at starting population takes, on average, well under the 100 ms that 10 ticks per second allows. The target is written in [simulation architecture](../architecture/simulation.md) and measured by the harness.
+- [x] One simulation tick at starting population takes, on average, well under the 100 ms that 10 ticks per second allows (measured 2026-12-02: about 0.4 to 0.5 ms). The target is written in [simulation architecture](../architecture/simulation.md) and measured by the harness.
 - [ ] A season on fast-forward finishes quickly enough to run 20 seeds in a routine check. The time is recorded in the harness report.
 - [ ] Each rule in [game design](game-design.md) sections 3 to 5 has at least one unit test.
 - [ ] The Phase 1 open questions in [game design](game-design.md) each have an answer recorded in canon, or a note saying why it is deferred.
@@ -84,7 +84,7 @@ What gets built:
 - `@ecofight/db`: the Postgres schema and migrations for world snapshots. The world is saved every 30 real seconds and on shutdown, and loaded on start.
 - The single-instance guard: the game server takes a database lock before it starts ticking, so two copies never run the world at once during a deploy.
 - `@ecofight/web`: the isometric canvas with correct depth sorting, smooth movement between updates, the day and night overlay, weather visuals, free camera and follow camera, the creature panel, and the event feed with template text.
-- The first deploy to Render: `ecofight-web`, `ecofight-game` and `ecofight-db`, with health checks.
+- The first deploy: `ecofight-web` and `ecofight-game` on Render, the database on Supabase, with health checks.
 
 Done when:
 

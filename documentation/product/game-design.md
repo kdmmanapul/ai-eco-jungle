@@ -8,7 +8,7 @@ Where this doc describes an effect that canon does not put a number on (for exam
 
 ### Grid, terrain and elevation
 
-The jungle is a 64 × 64 grid of isometric tiles. Each tile has one terrain, one elevation level from 0 to 3, a soil fertility value and belongs to exactly one region.
+The jungle is a 500 × 500 grid of tiles (the size is in [canon](../canon.md) section 2), drawn in 3D. Each tile has one terrain, one elevation level from 0 to 3, a soil fertility value and belongs to exactly one region. Tiles only describe the ground: creatures move freely across them.
 
 | Terrain id | What it is for |
 |---|---|
@@ -328,7 +328,7 @@ The systems are meant to collide. A drought sends every herd to Fang River, wher
 
 These are settled with the simulation harness (a command-line tool that fast-forwards whole seasons across many world seeds and reports population curves). Answers go into [canon](../canon.md).
 
-1. **Balance.** Do the starting counts stay stable for 300 in-game days across seeds? With only 4 jaguars and 4 harpy eagles, one bad week can end a species. Do predators need a minimum-population safeguard, and does `migration` bring in new animals from outside the map?
+1. **Balance.** Do the starting counts stay stable for 300 in-game days across seeds? Predators are few next to their prey (70 jaguars and 70 harpy eagles on the full map), so a bad stretch can thin a species badly. Do predators need a minimum-population safeguard, and does `migration` bring in new animals from outside the map? *Answered in part (2026-12-02):* the engine sends a few newcomers to any species that falls far below its starting count, and four full-season runs kept every species alive to The Flood. Pythons were the weak species in one of them, and the 20-seed run the roadmap asks for is still to do.
 2. **Life spans.** Age of adulthood, gestation, litter size and maximum age per species.
 3. **Need rates.** How fast hunger, thirst and energy change per species, and the health loss at the extremes.
 4. **Mutation size.** How much traits drift per generation without producing runaway creatures.

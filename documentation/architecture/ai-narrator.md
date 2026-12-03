@@ -116,8 +116,9 @@ Keep the JSON schemas simple (types, enums, `required`, `additionalProperties: f
 | Field | Type | Server-side limit |
 |---|---|---|
 | `event` | enum: `rain-burst`, `fog-bank`, `fruit-bloom`, `spore-bloom`, `migration`, `heatwave`, `drought`, `storm`, `river-surge`, `none` | Must pass the limits in section 5 |
-| `region` | enum of the six canon region ids, or `null` | Required for events that target a region |
 | `reason` | string | One line, at most 160 characters; shown in the feed |
+
+The director does not choose a region: for the events that cover one region, the simulation picks it (canon section 7), so the command carries only the event id.
 
 `the-flood` is **not** in the enum: it is scheduled by the season clock and can never be picked. `none` is a valid and common answer.
 
@@ -139,7 +140,10 @@ Claude's output is a suggestion. The game server decides.
 | Gap between any two director events | At least 10 real minutes | starting value |
 | Same event again | Not within 1 in-game day | starting value |
 | During The Flood | No director events | starting value |
-| Conflicting weather | No `drought` or `heatwave` in a region where a `rain-totem` is active | starting value |
+| Conflicting weather | No `drought` or `heatwave` while a `rain-totem` is active anywhere (six in-game hours after one lands) | starting value |
+| Season over | No director events once the season has ended | starting value |
+
+The code is in `apps/game-server/src/narrator/`: `digest.ts` (scoring and the digest), `prompt.ts` (the cached block and the three tasks), `claude.ts` (the one API call), `filter.ts`, `breaker.ts`, `narrator.ts` and `director.ts` (`checkPick` is the table above).
 
 Limits are counted in simulation ticks, so they behave the same when the world was paused. The winning event of the daily vote goes through the same checks.
 
@@ -204,7 +208,7 @@ Stated in the cached system block and enforced again by the server on the output
 
 ## 9. Fallback templates and circuit breaker
 
-**Templates.** `@ecofight/shared` holds a few short Old Kapok lines per event type with slots for names and regions ("{name} did not see the river move. The river noticed {name}."). The fallback narrator picks the top event of the digest and a template for it, avoiding the last few used. The template director never picks events. The template vote proposal picks three minor events at random.
+**Templates.** `@ecofight/shared` (`narration.ts`) holds a few short Old Kapok lines per event type with slots for names and regions ("{name} did not see the river move. The river noticed {name}."). The fallback narrator picks the top event of the digest and a template for it, avoiding the last few used. The template director never picks events. The template vote proposal picks three minor events at random.
 
 **Circuit breaker**, per call type:
 

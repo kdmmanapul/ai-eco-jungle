@@ -7,6 +7,19 @@
 // Nothing in this file changes what the animals do, so Math.random is fine.
 // ---------------------------------------------------------------------------
 
+// ---------- drawing helpers both views use ----------
+function label(text, sx, sy, color, size) { ctx.font = "600 " + (size || 12) + "px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.lineWidth = 3; ctx.strokeStyle = "rgba(18,24,27,.85)"; ctx.strokeText(text, sx, sy); ctx.fillStyle = color; ctx.fillText(text, sx, sy); }
+function bubble(x, y, kind) { // a small speech bubble with its tail on the animal
+  const w = 22, hh = 18, bx = x - w / 2, by = y - hh - 7, hot = kind === "hunt" || kind === "fight";
+  ctx.fillStyle = hot ? "#E4572E" : "#F4EFE3"; ctx.strokeStyle = "rgba(18,24,27,.6)"; ctx.lineWidth = 1.5; ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(bx, by, w, hh, 6); else ctx.rect(bx, by, w, hh);
+  ctx.moveTo(x - 4, by + hh - 0.5); ctx.lineTo(x, by + hh + 6); ctx.lineTo(x + 4, by + hh - 0.5); ctx.fill(); ctx.stroke();
+  if (kind === "fear" || kind === "hunt" || kind === "fight") { ctx.font = "800 13px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.fillStyle = hot ? "#F4EFE3" : "#E4572E"; ctx.fillText(kind === "fight" ? "#!" : kind === "hunt" ? "!" : "!!", x, by + 13.5); }
+  else if (kind === "poison") { ctx.fillStyle = "#C8324B"; ctx.beginPath(); ctx.arc(x, by + 9, 5, 0, 6.283); ctx.fill(); ctx.strokeStyle = "#F4EFE3"; ctx.beginPath(); ctx.moveTo(x - 2.5, by + 6.5); ctx.lineTo(x + 2.5, by + 11.5); ctx.moveTo(x + 2.5, by + 6.5); ctx.lineTo(x - 2.5, by + 11.5); ctx.stroke(); }
+  else ctx.drawImage(spriteCanvas(SPRITES[kind === "hurt" ? "health" : kind], 1, false), x - 7, by + 2, 14, 14);
+}
+const nameOf = i => aname[i] >= 0 && contenders[aname[i]] ? contenders[aname[i]].name : "The " + SPEC[asp[i]].label;
+
 // ---------- where the action is ----------
 const hot = [];        // the liveliest things going on, best first: { id (animal, or -1 for a place), x, y, text, score }
 const recent = [];     // things that just happened and are still worth a look: the same, plus `until`
@@ -45,7 +58,7 @@ function goAction(k) { // k is an index into the list, or -1 for "the best one; 
   hotIndex = k; hotPressAt = realNow; hideHint();
   let h = hot[k];
   if (!h) { const alive = contenders.filter(c => c.alive); if (!alive.length) return; const c = alive[(Math.random() * alive.length) | 0]; h = { id: c.id, x: ax[c.id], y: ay[c.id] }; }
-  if (h.id >= 0 && astate[h.id] !== S_FREE && astate[h.id] !== S_DEAD) watch(h.id); else { manual(); if (zoom < 0.6) zoom = 0.85; centerOn(h.x, h.y); }
+  if (h.id >= 0 && astate[h.id] !== S_FREE && astate[h.id] !== S_DEAD) watch(h.id); else lookAt(h.x, h.y);
 }
 function drawArrows() { // when the action is off screen, an arrow at the edge points to it; click it to go
   arrows.length = 0; const cx = W / 2, cy = H / 2;
@@ -122,6 +135,6 @@ function updateShow(now) {
   viewers = Math.max(40, Math.round(1150 + 260 * Math.sin(now / 47000) + 90 * Math.sin(now / 9000) + viewerBoost + (floodPhase ? 600 : 0)));
   $("watching").textContent = viewers.toLocaleString() + " watching";
   refreshHot();
-  if (speed > 0 && Math.random() < 0.18) react(REACT[(Math.random() * REACT.length) | 0], false);   // a crowd is never completely quiet
+  if (Math.random() < 0.18) react(REACT[(Math.random() * REACT.length) | 0], false);   // a crowd is never completely quiet
   if (now - legendAt > 1500) { legendAt = now; refreshLegends(); }
 }

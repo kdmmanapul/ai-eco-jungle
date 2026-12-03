@@ -1,7 +1,7 @@
 # ADR 0004: 2.5D isometric view rendered with PixiJS
 
 - **Date:** 2026-12-01
-- **Status:** Accepted
+- **Status:** Superseded by [ADR 0006](0006-full-3d-with-threejs.md)
 
 ## Context
 

@@ -1,7 +1,7 @@
 "use strict";
 // ---------------------------------------------------------------------------
 // EcoFight world demo: everything the eye sees.
-// Loaded by world-demo.html after the simulation code and before start().
+// The 2D view's drawing. Loaded by world-demo.html after sim.js and view2d.js, and before start().
 // Nothing in this file changes what the animals do; it only draws them, so
 // Math.random is fine here. The sections, in order:
 //   extra art · scenery setup · light · sprites and tiles · particles and
@@ -12,28 +12,8 @@
 function defOptional(key, dir, w, h, gx, gy) { defSprite(key, dir, w, h, gx, gy); SPRITES[key].optional = true; }
 const TILE_VARIANTS = { "grass": ["grass-2", "grass-3"], "jungle-floor": ["jungle-floor-2", "jungle-floor-3"], "mud": ["mud-2"], "rock": ["rock-2"], "swamp": ["swamp-2"], "water": ["water-2"] };
 for (const k in TILE_VARIANTS) TILE_VARIANTS[k].forEach(v => defOptional(v, "tiles", 128, 96, 64, 0));
-// decor per terrain: [cumulative chance out of 1000, id]; the sprite is filled in once the art has loaded
-const DECOR_TABLE = [
-  [[70, "fern"], [100, "flowers-ember"], [120, "flowers-bone"], [135, "mossy-stone"], [150, "fallen-log"], [160, "tree-stump"], [180, "pebbles"]],       // jungle floor
-  [[110, "tall-grass"], [160, "flowers-amber"], [200, "flowers-bone"], [220, "flowers-ember"], [240, "pebbles"], [246, "termite-mound"]],             // grass
-  [[45, "lily-pad"]],                                                                                                                                  // water
-  [[50, "pebbles"], [110, "reeds"], [130, "driftwood"], [140, "bones"]],                                                                              // mud
-  [[70, "pebbles"], [110, "mossy-stone"], [130, "bones"]],                                                                                            // rock
-  [[100, "reeds"], [150, "fern"], [170, "mossy-stone"], [190, "driftwood"]],                                                                          // swamp
-];
 const DECOR_SWAY = { "fern": 0.03, "tall-grass": 0.07, "reeds": 0.06, "flowers-amber": 0.04, "flowers-bone": 0.04, "flowers-ember": 0.04 };
 DECOR_TABLE.forEach(tb => tb.forEach(e => { if (!SPRITES[e[1]]) defOptional(e[1], "decor", 64, 64, 32, 56); }));
-// landmark names are in documentation/canon.md section 2; "on" is the ground each one prefers
-const LANDMARK_TYPES = [
-  { type: "old-kapok", names: ["Old Kapok"], on: [T_JUNGLE, T_GRASS], glow: 0.5 },
-  { type: "skull-rock", names: ["Skull Rock", "Grin Rock", "Hollow Eyes"], on: [T_ROCK, T_JUNGLE] },
-  { type: "sunken-ruins", names: ["Sunken Ruins", "The Lost Steps", "Moss Temple"], on: [T_JUNGLE, T_SWAMP] },
-  { type: "stone-idol", names: ["Stone Idol", "The Watcher", "Old Stoneface"], on: [T_GRASS, T_JUNGLE] },
-  { type: "hollow-log", names: ["Hollow Log", "The Long Bridge", "Fallen Giant"], on: [T_JUNGLE] },
-  { type: "elder-bones", names: ["Elder Bones", "The Ribcage", "Whitecage"], on: [T_GRASS, T_ROCK, T_MUD] },
-  { type: "vine-arch", names: ["Vine Arch", "The Green Gate", "Needle's Eye"], on: [T_ROCK, T_JUNGLE] },
-  { type: "glow-pool", names: ["Glow Pool", "Lantern Spring", "The Teal Well"], on: [T_SWAMP, T_JUNGLE], glow: 1 },
-];
 LANDMARK_TYPES.forEach(t => defOptional(t.type, "landmarks", 256, 288, 128, 248));
 for (const s of SPEC) { if (s.colony) continue; (s.flies ? ["fly-up", "fly-down", "sleep"] : ["step", "sleep", "eat"]).forEach(p => defOptional(s.key + "-" + p, "fauna", s.sprite.w, s.sprite.h, s.sprite.gx, s.sprite.gy)); }
 // where the eyes are in the base art, for the night-time eye shine
@@ -41,7 +21,6 @@ const EYES = { jaguar: [[72.5, 55], [80, 54.5]], python: [[72, 33.5]], crocodile
 
 // ---------- scenery setup ----------
 const tileSprites = [];            // per terrain: the base sprite (twice, so it stays the most common) and its variants
-const landmarks = [];              // { type, name, x, y, sprite, glow }
 const PRI = [4, 5, 0, 1, 3, 2];   // which ground spills over which at a border, by terrain id: grass over jungle floor over rock over swamp over mud
 const EDGE_P = [[64, 0, 128, 32], [128, 32, 64, 64], [64, 64, 0, 32], [0, 32, 64, 0]];   // the diamond's edges: north-east, south-east, south-west, north-west
 const EDGE_N = [[0, -1], [1, 0], [0, 1], [-1, 0]];                                      // the neighbor (column, row) across each edge
@@ -52,30 +31,8 @@ function initScene() {
   for (let t = 0; t < 6; t++) { const base = SPRITES[TILE_KEYS[t]], arr = [base, base]; (TILE_VARIANTS[TILE_KEYS[t]] || []).forEach(k => { if (SPRITES[k]) arr.push(SPRITES[k]); }); tileSprites[t] = arr.length > 2 ? arr : [base]; }
   for (const s of SPEC) { const g = n => SPRITES[s.key + "-" + n] || null; s.pose = { step: g("step"), sleep: g("sleep"), eat: g("eat"), flyUp: g("fly-up"), flyDown: g("fly-down") }; s.eyes = EYES[s.key] || null; }
   DECOR_TABLE.forEach(tb => tb.forEach(e => { e[2] = SPRITES[e[1]] || null; e[3] = DECOR_SWAY[e[1]] || 0; }));
-  placeLandmarks(); buildEdges(); buildClouds(); buildGlows(); buildPlaces();
-}
-function placeLandmarks() {
-  const R = mulberry32(SEED ^ 0x51f15e), gap = Math.max(14, N / 16), edge = Math.min(16, N / 8);
-  const fits = (x, y, on) => {
-    const c = x | 0, r = y | 0, i = r * N + c; if (on.indexOf(terrain[i]) < 0 || waterDist[i] < 3) return false;
-    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const j = i + dr * N + dc; if (terrain[j] === T_WATER || level[j] !== level[i]) return false; }   // flat, dry footing
-    for (const m of landmarks) if (Math.hypot(m.x - x, m.y - y) < gap) return false;
-    return true;
-  };
-  for (const t of LANDMARK_TYPES) {
-    if (!SPRITES[t.type]) continue; const count = t.type === "old-kapok" ? 1 : Math.max(1, Math.min(3, Math.round(N / 420)));
-    for (let k = 0; k < count; k++) for (let tries = 0; tries < 800; tries++) {
-      const span = t.type === "old-kapok" ? Math.min(1, 0.12 + tries / 300) : 1;                    // Old Kapok stands as near the middle as the ground allows
-      const x = N / 2 + (R() - 0.5) * (N - 2 * edge) * span, y = N / 2 + (R() - 0.5) * (N - 2 * edge) * span; if (!fits(x, y, t.on)) continue;
-      const c = x | 0, r = y | 0; landmarks.push({ type: t.type, name: t.names[k % t.names.length], x: c + 0.5, y: r + 0.5, sprite: SPRITES[t.type], glow: t.glow || 0 });
-      for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) clearTile[(r + dr) * N + c + dc] = 1;                                              // nothing grows through a landmark
-      break;
-    }
-  }
-}
-function buildPlaces() {
-  const box = $("placesbody"); $("plsub").textContent = landmarks.length ? landmarks.length + " landmarks" : "";
-  for (const m of landmarks) { const b = document.createElement("button"); b.textContent = m.name; b.onclick = () => { manual(); if (zoom < 0.55) zoom = 0.75; centerOn(m.x, m.y); }; box.appendChild(b); }
+  for (const m of landmarks) m.sprite = SPRITES[m.type] || null;
+  buildEdges(); buildClouds(); buildGlows();
 }
 function edgeCanvas(drawFn) { // a 2x picture of one tile top, clipped to the diamond
   const cv = document.createElement("canvas"); cv.width = 256; cv.height = 128; const g = cv.getContext("2d"); g.scale(2, 2);
@@ -115,7 +72,6 @@ function buildGlows() {
   const make = rgb => { const cv = document.createElement("canvas"); cv.width = cv.height = 64; const g = cv.getContext("2d"), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, "rgba(" + rgb + ",.95)"); gr.addColorStop(0.35, "rgba(" + rgb + ",.4)"); gr.addColorStop(1, "rgba(" + rgb + ",0)"); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return cv; };
   glowCv.teal = make("92,225,198"); glowCv.amber = make("245,184,65"); glowCv.white = make("244,239,227");
 }
-function decorAt(c, r, t) { const tb = DECOR_TABLE[t], p = hash2(c + 4001, r + 9973) % 1000; for (let i = 0; i < tb.length; i++) if (p < tb[i][0]) return tb[i]; return null; }
 function tileSprite(t, c, r) { const a = tileSprites[t]; return a.length === 1 ? a[0] : a[(hash2(c + 77, r + 191) >>> 9) % a.length]; }
 const effTerrain = j => (floodInt > 0 && floodKey[j] <= floodInt) ? T_WATER : terrain[j];
 
@@ -137,11 +93,6 @@ function setLight(h) {
 
 // ---------- sprites and tiles ----------
 let vt = 0, vdt = 0, inPip = false, shake = 0;
-// Detail level: 2 = everything, 1 = no cast shadows or cloud shadows, 0 = also no blended borders, decor or swaying. It drops by itself when frames run slow; ?gfx=0|1|2 pins it.
-let gfx = 2, gfxPinned = false, slowFor = 0, fastFor = 0; const GFX_NAME = ["low", "medium", "high"];
-if (Q.get("gfx")) { gfx = Math.max(0, Math.min(2, +Q.get("gfx") || 0)); gfxPinned = true; }
-function watchFrameTime(real) { if (gfxPinned || real <= 0) return; if (real > 0.03) { slowFor += real; fastFor = 0; } else if (real < 0.019) { fastFor += real; slowFor = 0; } else { slowFor = Math.max(0, slowFor - real); fastFor = 0; }
-  if (slowFor > 1.5 && gfx > 0) { gfx--; slowFor = 0; } else if (fastFor > 12 && gfx < 2) { gfx++; fastFor = 0; } }                 // vt is the visual clock in real seconds; it runs even when the simulation is paused
 const pool = []; let poolN = 0; const order = [];
 function pushItem() { let o = pool[poolN]; if (!o) o = pool[poolN] = {}; poolN++; return o; }
 function pushSprite(sprite, wx, wy, elev, flip, scale, alpha, lift, key) {
@@ -205,7 +156,6 @@ function drawBlock(o, tier) { // a raised tile: its cliff faces down to the lowe
   if (tier > 0) tileTop(idx, c, r, t, L, o.x, o.y);
   if (t === T_WATER) { if (fr < L && c < N - 1 && effTerrain(idx + 1) === T_WATER) waterfall(o, true, (L - fr) * LIFT); if (fl < L && r < N - 1 && effTerrain(idx + N) === T_WATER) waterfall(o, false, (L - fl) * LIFT); }
 }
-function label(text, sx, sy, color, size) { ctx.font = "600 " + (size || 12) + "px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.lineWidth = 3; ctx.strokeStyle = "rgba(18,24,27,.85)"; ctx.strokeText(text, sx, sy); ctx.fillStyle = color; ctx.fillText(text, sx, sy); }
 const scrX = (x, y) => (isoX(x, y) - camX) * zoom, scrY = (x, y) => (isoY(x, y) - levelAt(x, y) * LIFT - camY) * zoom;
 
 // ---------- particles and ambient life ----------
@@ -340,7 +290,7 @@ function drawWorld() {
   sceneStats.water = tilesSeen ? waterSeen / tilesSeen : 0; sceneStats.night = nightF;
 
   // landmarks
-  for (const m of landmarks) { const lv = tileMode ? levelAt(m.x, m.y) : 0, sx = (isoX(m.x, m.y) - camX) * zoom, sy = (isoY(m.x, m.y) - camY) * zoom; if (sx < -300 * zoom - 60 || sx > W + 300 * zoom + 60 || sy < -60 || sy > H + 320 * zoom + 60) continue;
+  for (const m of landmarks) { if (!m.sprite) continue; const lv = tileMode ? levelAt(m.x, m.y) : 0, sx = (isoX(m.x, m.y) - camX) * zoom, sy = (isoY(m.x, m.y) - camY) * zoom; if (sx < -300 * zoom - 60 || sx > W + 300 * zoom + 60 || sy < -60 || sy > H + 320 * zoom + 60) continue;
     const o = pushSprite(m.sprite, m.x, m.y, lv * LIFT, false, Math.max(1, 0.11 / zoom), 1, 0, m.x + m.y + (lv > 0 ? 1 : 0) + 0.3); o.shadow = treeShade;
     if (m.glow && (nightF > 0.35 || m.type === "glow-pool")) { glowX.push(sx, sx); glowY.push(sy - (lv * LIFT + 40) * zoom, sy - (lv * LIFT + (m.type === "old-kapok" ? 150 : 40)) * zoom); } }
   // drops: a crate falling toward its mark, then the item on the ground
@@ -454,15 +404,6 @@ function drawLight(tier) {
   // darker toward the corners, more so at night
   const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.42, W / 2, H / 2, Math.max(W, H) * 0.78); vg.addColorStop(0, "rgba(6,12,16,0)"); vg.addColorStop(1, "rgba(6,12,16," + (0.38 + 0.22 * nightF).toFixed(2) + ")"); ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
 }
-function bubble(x, y, kind) { // a small speech bubble with its tail on the animal
-  const w = 22, hh = 18, bx = x - w / 2, by = y - hh - 7, hot = kind === "hunt" || kind === "fight";
-  ctx.fillStyle = hot ? "#E4572E" : "#F4EFE3"; ctx.strokeStyle = "rgba(18,24,27,.6)"; ctx.lineWidth = 1.5; ctx.beginPath();
-  if (ctx.roundRect) ctx.roundRect(bx, by, w, hh, 6); else ctx.rect(bx, by, w, hh);
-  ctx.moveTo(x - 4, by + hh - 0.5); ctx.lineTo(x, by + hh + 6); ctx.lineTo(x + 4, by + hh - 0.5); ctx.fill(); ctx.stroke();
-  if (kind === "fear" || kind === "hunt" || kind === "fight") { ctx.font = "800 13px system-ui, sans-serif"; ctx.textAlign = "center"; ctx.fillStyle = hot ? "#F4EFE3" : "#E4572E"; ctx.fillText(kind === "fight" ? "#!" : kind === "hunt" ? "!" : "!!", x, by + 13.5); }
-  else if (kind === "poison") { ctx.fillStyle = "#C8324B"; ctx.beginPath(); ctx.arc(x, by + 9, 5, 0, 6.283); ctx.fill(); ctx.strokeStyle = "#F4EFE3"; ctx.beginPath(); ctx.moveTo(x - 2.5, by + 6.5); ctx.lineTo(x + 2.5, by + 11.5); ctx.moveTo(x + 2.5, by + 6.5); ctx.lineTo(x - 2.5, by + 11.5); ctx.stroke(); }
-  else ctx.drawImage(spriteCanvas(SPRITES[kind === "hurt" ? "health" : kind], 1, false), x - 7, by + 2, 14, 14);
-}
 function drawMarkers(tileMode, dots, tier) {
   for (let k = 0; k < bubK.length; k++) bubble(bubX[k], bubY[k], bubK[k]);
   for (const m of landmarks) { const sx = (isoX(m.x, m.y) - camX) * zoom, sy = (isoY(m.x, m.y) - (tileMode ? levelAt(m.x, m.y) * LIFT : 0) - camY) * zoom; if (sx < -80 || sy < -20 || sx > W + 80 || sy > H + 260) continue; label(m.name, sx, sy - 232 * zoom * Math.max(1, 0.11 / zoom) - 6, "#F4EFE3", 12); }
@@ -499,7 +440,6 @@ function drawPip() { // the same renderer, pointed somewhere else, into the smal
   const keep = [ctx, W, H, DPR, zoom, camX, camY]; ctx = pipCtx; W = 300; H = 180; DPR = 2; zoom = 0.62; centerOn(pip.x, pip.y); inPip = true;
   try { drawWorld(); } finally { inPip = false; ctx = keep[0]; W = keep[1]; H = keep[2]; DPR = keep[3]; zoom = keep[4]; camX = keep[5]; camY = keep[6]; }
 }
-const nameOf = i => aname[i] >= 0 && contenders[aname[i]] ? contenders[aname[i]].name : "The " + SPEC[asp[i]].label;
 let farThunderAt = 0;
 function emit(type, a, b, c) { // the simulation says what just happened; this decides how to show it
   showEvent(type, a, b, c);
